@@ -19,6 +19,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
 ENGINE_VERSION = "v2.6.0"
+# Grounded search + weekly audit + 7-day history can take several minutes on one call.
+GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
 EVENT_TYPE_ALIASES = {
     "TCE": "TCE",
@@ -299,7 +301,7 @@ def query_gemini_single_attempt(
         headers={"Content-Type": "application/json"},
     )
 
-    with urllib.request.urlopen(req, timeout=120) as resp:
+    with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT_SECONDS) as resp:
         resp_body = resp.read().decode("utf-8")
         result = json.loads(resp_body)
 
@@ -337,6 +339,11 @@ def query_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str)
                 break
         except (json.JSONDecodeError, ValueError) as e:
             last_error = f"Response/JSON error ({model}, temp={temp}): {e}"
+            print(f"Warning: {last_error}", file=sys.stderr)
+            continue
+        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+            # Transient network/timeout failures retry against the same locked model.
+            last_error = f"Network/timeout error ({model}, temp={temp}): {e}"
             print(f"Warning: {last_error}", file=sys.stderr)
             continue
         except Exception as e:
