@@ -4,6 +4,19 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.6.0] — 2026-12-01
+
+### Changed
+- **Locked judge model**: `judgeModel` (`gemini-2.5-flash`) is now a canonical rule. The engine no longer falls back to other models; `GEMINI_MODEL` is ignored. Each entry records `judgeModel` and the API-reported `judgeModelVersion`.
+- **Grounded sources only**: `sourceUrl` must be a page the model retrieved through Google Search (grounding redirects are resolved and compared by host + path). Allowlisted-but-unretrieved URLs are zeroed with `[UNVERIFIED SOURCE ZEROED]`. A response with under `minVerifiedItemShare` (50%) grounded sources is discarded and retried up to `maxIngestionAttempts` (3); if none qualify, the run fails without writing.
+- **Prong 2 memory**: the trailing `historyLookbackDays` (7) of scored items are passed to the model. Sources already scored in that window, or cited twice in one day, are zeroed with `[ALREADY SCORED ZEROED]`.
+- **Weekly hindsight audit**: audits the actual prior items; `auditedItems` outside the audit window are discarded.
+- **Locked event ranges**: `eventDeltaRanges` (TCE `+2.0..+5.0`, TFE `-15.0..-3.0`) and `parityBounds` moved from code into the lock. A TCE/TFE now needs all four prongs plus a structural `eventSector`, a correctly signed `eventDelta` (clamped to the range), and `eventMinIndependentSources` (2) grounded outlets in `eventSourceUrls`. Previously the event magnitude came from per-item-capped sector sums, which made the TFE floor unreachable.
+- **Dashboard**: all model- and search-derived text is HTML-escaped before rendering.
+- **Anti-Tampering Engine Lock v2.6.0**: `engineSha256` `79fd42dad89b5afbf9c23003822913ffc81d29308b1302925b8458a2f9514348`, `promptTemplateSha256` `22307cbd074fc7db8828ddb31349ebc6c9e912f93d658583f177f4a2132e7a40`.
+
+---
+
 ## [2.5.0] — 2026-11-23
 
 ### Added

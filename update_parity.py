@@ -18,7 +18,14 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-DEFAULT_MODEL = "gemini-2.5-flash"
+ENGINE_VERSION = "v2.6.0"
+GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
+EVENT_TYPE_ALIASES = {
+    "TCE": "TCE",
+    "TEMPORAL_CONVERGENCE_EVENT": "TCE",
+    "TFE": "TFE",
+    "TEMPORAL_FRACTURE_EVENT": "TFE",
+}
 
 
 def compute_prompt_template_sha256(canonical_rules: dict) -> str:
@@ -82,13 +89,17 @@ def build_system_rules_prompt(rules: dict, is_weekly_audit: bool = False, target
     rev_cap = rules.get("weeklyHindsightMaxReversionDelta", 0.30)
     allowed_domains = ", ".join(rules.get("allowedSourceDomains", []))
     allowed_meme_domains = ", ".join(rules.get("allowedMemeDomains", []))
+    tce_lo, tce_hi = rules.get("eventDeltaRanges", {}).get("TCE", [2.0, 5.0])
+    tfe_hi, tfe_lo = rules.get("eventDeltaRanges", {}).get("TFE", [-15.0, -3.0])
+    min_event_sources = rules.get("eventMinIndependentSources", 2)
 
     weekly_instructions = ""
     if is_weekly_audit:
         weekly_instructions = f"""
---- WEEKLY HINDSIGHT AUDIT (CANONICAL ENGINE LOCK v2.5.0) ---
+--- WEEKLY HINDSIGHT AUDIT (CANONICAL ENGINE LOCK {ENGINE_VERSION}) ---
 Day {target_day} marks a 7-day Weekly Hindsight Audit milestone (Cycle {target_day // 7})!
 In addition to daily wire ingestion, you MUST perform a retrospective audit of structural events (excluding MEME) scored across the trailing 7 days (Days {target_day - 6} to {target_day - 1}).
+Audit ONLY the items listed under PREVIOUSLY SCORED ITEMS in the user message. Each auditedItems entry must copy its originalDay, sector, headline and originalDelta from that list.
 Identify whether any previously scored developments have since been stayed by courts, walked back by officials, debunked, or failed Prong 3 (Irreversible Structural Permanence) in hindsight.
 You must populate the "weeklyHindsight" object:
   "cycle": {target_day // 7},
@@ -113,7 +124,7 @@ You must populate the "weeklyHindsight" object:
     return f"""You are the autonomous telemetry engine for The Picard Index (Temporal Parity & Reality Audit).
 Your role is to ingest the past 24 hours of global news, evaluate it under strict temporal audit rules, and produce the next day's telemetry entry in valid JSON format.
 
---- CANONICAL ENGINE RULES (LOCKED v2.5.0) ---
+--- CANONICAL ENGINE RULES (LOCKED {ENGINE_VERSION}) ---
 - Sovereign Anchor: Picard's Final Act (PFA) on 2026-10-28 set a non-repeatable dynamic sovereign baseline at {pfa_base}%.
 - Baseline Waterline: {pfa_base}%.
 - Standard daily cap: Net daily delta is strictly capped between -{daily_cap}% and +{daily_cap}%. Individual standard sector items are capped at +/-{item_cap}%. Low signal days hold at 0.0% (Noise Floor).
@@ -122,7 +133,8 @@ Your role is to ingest the past 24 hours of global news, evaluate it under stric
 - Weekly Hindsight Audit: 7-day retrospective permanence reconciliation bounded to +/-{rev_cap}% (applies to the 7 structural sectors; MEME is ephemeral and excluded).
 {weekly_instructions}
 --- 4-PRONG STRICT SCRUTINY GATEKEEPER ---
-Any candidate attempting to bypass the +/-{daily_cap}% daily cap (Temporal Convergence Event +2.0% to +5.0%, or Temporal Fracture Event -3.0% to -15.0%) MUST CLEAR ALL FOUR PRONGS. Failing even one prong downgrades the event to capped daily scoring (<= +/-{daily_cap}%) or 0.0%:
+Any candidate attempting to bypass the +/-{daily_cap}% daily cap (Temporal Convergence Event "TCE" +{tce_lo}% to +{tce_hi}%, or Temporal Fracture Event "TFE" {tfe_lo}% to {tfe_hi}%) MUST CLEAR ALL FOUR PRONGS. Failing even one prong downgrades the event to capped daily scoring (<= +/-{daily_cap}%) or 0.0%.
+A TCE/TFE day must also name the single triggering structural sector ("eventSector", never MEME), your judged magnitude ("eventDelta", which Python clamps to the locked range), and at least {min_event_sources} "eventSourceUrls" from different allowlisted outlets that appear in your search results. Otherwise Python downgrades it to a STANDARD_DAY:
 1. Prong 1 — The 2014 Test (Baseline Survival Filter): Would this qualify as normal constitutional governance, routine election turnover, standard court procedure, or ordinary market fluctuation in 2014? If yes -> automatic 0.0% (no bonus points for baseline survival; no panic multiplier for routine political friction). NOTE: MEME is EXEMPT from Prong 1 because meme/internet culture is inherently fickle and 2014 memes are not valid today.
 2. Prong 2 — Causal Independence (No Double-Counting): Is this an independent structural catalyst or rupture, or merely a predictable second-order reaction to an already-scored event?
 3. Prong 3 — Irreversible Structural Permanence: Does it enact binding law, permanent structural reform, or irreversible systemic fallout—rather than a committee vote, PR pledge, temporary executive order, or 24-hour outrage cycle?
@@ -136,13 +148,21 @@ You must evaluate and cite at least 2 verified headlines per sector (at least 16
   - SUB-CAPS: Each MEME item delta is strictly bounded to +/-{meme_cap}%, and total MEME net contribution is bounded to +/-{meme_net_cap}%. MEME events CANNOT trigger a TCE or TFE.
   - MEME allowed domains: {allowed_meme_domains}
 
+--- SOURCE INTEGRITY (ENFORCED BY PYTHON) ---
+- Every sourceUrl MUST be the exact URL of a page returned by your Google Search results. Never construct, guess, template or shorten a URL.
+- Python resolves your search results and zeroes any item whose sourceUrl is not among them.
+- Python also zeroes any item whose sourceUrl was already scored in the trailing window listed under PREVIOUSLY SCORED ITEMS (Prong 2: no double-counting).
+
 --- REQUIRED JSON OUTPUT SCHEMA ---
 Output ONLY a single valid JSON object representing the new log entry with EXACTLY these fields:
 {{
   "day": <integer: next day number>,
   "date": "<YYYY-MM-DD: date of target day>",
   "label": "<UPPERCASE SHORT SUMMARY: e.g. DAY N: TOP TOPIC & TOP TOPIC>",
-  "eventType": "STANDARD_DAY",
+  "eventType": "STANDARD_DAY" | "TCE" | "TFE",
+  "eventSector": <null, or the triggering structural sector for a TCE/TFE>,
+  "eventDelta": <null, or float: your judged TCE/TFE magnitude>,
+  "eventSourceUrls": [<empty, or {min_event_sources}+ exact search-result URLs from different outlets confirming the TCE/TFE>],
   "strictScrutiny": {{
     "prong1_2014TestPassed": false,
     "prong2_causalIndependence": false,
@@ -293,44 +313,42 @@ def query_gemini_single_attempt(
         raise ValueError(f"Malformed Gemini API response: {result}") from e
 
     grounding_info = extract_grounding_info(candidate)
+    grounding_info["modelVersion"] = result.get("modelVersion") or model
     return _parse_json_lenient(text_content), grounding_info
 
 
-def query_gemini(api_key: str, requested_model: str, system_prompt: str, user_prompt: str) -> tuple[dict, dict]:
-    models_to_try = [requested_model, "gemini-2.5-flash", "gemini-3.8-flash", "gemini-3.1-pro-preview"]
-    seen = set()
-    models = []
-    for m in models_to_try:
-        if m and m not in seen:
-            seen.add(m)
-            models.append(m)
-
+def query_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str) -> tuple[dict, dict]:
+    """Queries ONLY the locked judge model. There is deliberately no fallback to other models:
+    a different model is a different judge, so changing it requires an audited engine lock change."""
     last_error = None
-    for model in models:
-        # googleSearch tool use does not support responseMimeType='application/json';
-        # retry on JSONDecodeError or empty/missing parts with slight temperature increments.
-        for temp in [0.0, 0.1, 0.2]:
-            try:
-                print(f"Attempting query with model={model}, temperature={temp}...")
-                return query_gemini_single_attempt(
-                    api_key, model, system_prompt, user_prompt, use_json_mime=False, temperature=temp
-                )
-            except urllib.error.HTTPError as e:
-                err_body = e.read().decode("utf-8", errors="replace")
-                last_error = f"HTTP {e.code} ({model}): {err_body}"
-                print(f"Warning: {last_error}", file=sys.stderr)
-                if e.code in (400, 404):
-                    break
-            except (json.JSONDecodeError, ValueError) as e:
-                last_error = f"Response/JSON error ({model}, temp={temp}): {e}"
-                print(f"Warning: {last_error}", file=sys.stderr)
-                continue
-            except Exception as e:
-                last_error = str(e)
-                print(f"Warning: Attempt failed ({model}): {e}", file=sys.stderr)
+    # googleSearch tool use does not support responseMimeType='application/json';
+    # retry on JSONDecodeError or empty/missing parts with slight temperature increments.
+    for temp in [0.0, 0.1, 0.2]:
+        try:
+            print(f"Attempting query with locked judge model={model}, temperature={temp}...")
+            return query_gemini_single_attempt(
+                api_key, model, system_prompt, user_prompt, use_json_mime=False, temperature=temp
+            )
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            last_error = f"HTTP {e.code} ({model}): {err_body}"
+            print(f"Warning: {last_error}", file=sys.stderr)
+            if e.code in (400, 404):
                 break
+        except (json.JSONDecodeError, ValueError) as e:
+            last_error = f"Response/JSON error ({model}, temp={temp}): {e}"
+            print(f"Warning: {last_error}", file=sys.stderr)
+            continue
+        except Exception as e:
+            last_error = str(e)
+            print(f"Warning: Attempt failed ({model}): {e}", file=sys.stderr)
+            break
 
-    raise RuntimeError(f"All Gemini query attempts failed. Last error: {last_error}")
+    raise RuntimeError(
+        f"Locked judge model '{model}' failed; no fallback is permitted. "
+        f"If the model was retired, change judgeModel in engine_lock.json via an Objectivity Audit. "
+        f"Last error: {last_error}"
+    )
 
 
 def _domain_matches(host: str, allowlist: list[str]) -> bool:
@@ -358,7 +376,50 @@ def _resolve_grounding_redirect(url: str) -> str:
         return url
 
 
+def normalize_url(url: str) -> str:
+    """Normalizes a URL for identity comparison: lowercase host without www/port, path without trailing slash.
+    Query strings and fragments are dropped."""
+    parsed = urllib.parse.urlparse((url or "").strip())
+    host = parsed.netloc.lower().split(":")[0]
+    if host.startswith("www."):
+        host = host[4:]
+    path = parsed.path.rstrip("/")
+    return f"{host}{path}"
+
+
+def resolve_grounding_index(grounding_info: dict) -> dict:
+    """Resolves every grounding redirect URI to its publisher URL (network, concurrent) and builds the
+    set of normalized URLs the model actually retrieved. Mutates and returns grounding_info."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    uris = sorted(grounding_info.get("uris", set()))
+    redirect_uris = [u for u in uris if urllib.parse.urlparse(u).netloc.lower() == GROUNDING_REDIRECT_HOST]
+    redirects = {}
+    if redirect_uris:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for uri, resolved in zip(redirect_uris, pool.map(_resolve_grounding_redirect, redirect_uris)):
+                redirects[uri] = resolved if resolved != uri else None
+    grounding_info["redirects"] = redirects
+
+    resolved_urls = set()
+    for uri in uris:
+        final = redirects.get(uri, uri) if uri in redirects else uri
+        if final:
+            resolved_urls.add(normalize_url(final))
+    grounding_info["resolvedUrls"] = resolved_urls
+    print(f"Grounding index: {len(uris)} search-result URIs, {len(resolved_urls)} resolved publisher URLs.")
+    return grounding_info
+
+
+def _allowlist_for(sector: str, canonical_rules: dict) -> list[str]:
+    if sector == "MEME":
+        return canonical_rules.get("allowedMemeDomains", [])
+    return canonical_rules.get("allowedSourceDomains", [])
+
+
 def _is_source_verified(item: dict, canonical_rules: dict, grounding_info: dict | None) -> bool:
+    """An item is verified only if its sourceUrl (a) is on the sector's domain allowlist and
+    (b) when requireGroundedSourceUrl is set, is a page the model actually retrieved via Google Search."""
     url = (item.get("sourceUrl") or "").strip()
     if not url:
         return False
@@ -366,37 +427,25 @@ def _is_source_verified(item: dict, canonical_rules: dict, grounding_info: dict 
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return False
 
-    sector = item.get("sector")
-    if sector == "MEME":
-        allowlist = canonical_rules.get("allowedMemeDomains", [])
-    else:
-        allowlist = canonical_rules.get("allowedSourceDomains", [])
+    allowlist = _allowlist_for(item.get("sector"), canonical_rules)
+    require_grounded = bool(canonical_rules.get("requireGroundedSourceUrl", True))
+    grounding_info = grounding_info or {}
 
-    # Resolve Gemini grounding redirect URLs to the real publisher domain
-    if parsed.netloc.lower() == "vertexaisearch.cloud.google.com":
-        resolved_url = _resolve_grounding_redirect(url)
-        if resolved_url != url:
-            item["sourceUrl"] = resolved_url
-            url = resolved_url
-            parsed = urllib.parse.urlparse(url)
-        elif grounding_info:
-            grounded_title = grounding_info.get("uri_to_title", {}).get(url, "")
-            if _domain_matches(grounded_title, allowlist):
-                return True
+    # The model cited a grounding redirect URI directly: it must be one of the returned search results.
+    if parsed.netloc.lower() == GROUNDING_REDIRECT_HOST:
+        if url not in grounding_info.get("uris", set()):
             return False
+        resolved = grounding_info.get("redirects", {}).get(url)
+        if resolved:
+            item["sourceUrl"] = resolved
+            return _domain_matches(urllib.parse.urlparse(resolved).netloc, allowlist)
+        return _domain_matches(grounding_info.get("uri_to_title", {}).get(url, ""), allowlist)
 
     if not _domain_matches(parsed.netloc, allowlist):
         return False
 
-    # If grounding metadata was returned by Gemini, verify either the URI or the grounded domain title appears.
-    if grounding_info and (grounding_info.get("uris") or grounding_info.get("titles")):
-        host = parsed.netloc.lower().split(":")[0]
-        bare_host = host[4:] if host.startswith("www.") else host
-        uri_match = any(bare_host in u.lower() for u in grounding_info["uris"])
-        title_match = any(bare_host in t or t in bare_host for t in grounding_info["titles"])
-        if not (uri_match or title_match):
-            print(f"Info: sourceUrl {url} passed domain allowlist; grounding chunks did not directly list {bare_host}.")
-
+    if require_grounded:
+        return normalize_url(url) in grounding_info.get("resolvedUrls", set())
     return True
 
 
@@ -456,6 +505,7 @@ def validate_and_clamp_log_entry(
     canonical_rules: dict,
     grounding_info: dict | None = None,
     active_tce_window: dict | None = None,
+    history_urls: set[str] | None = None,
 ) -> dict:
     required_keys = [
         "day", "date", "label", "eventType", "previous", "current",
@@ -494,15 +544,30 @@ def validate_and_clamp_log_entry(
     tce_sectors = set(active_tce_window.get("matchingSectors", [])) if tce_active else set()
     tce_excludes_meme = bool(canonical_rules.get("tceWindowExcludesMeme", True))
 
+    history_urls = history_urls or set()
+    seen_today = set()
+    verified_count = 0
+
+    def _zero(item: dict, tag: str):
+        item["delta"] = 0.0
+        headline = item.get("headline", "")
+        if tag not in headline:
+            item["headline"] = f"{headline} {tag}".strip()
+
     for item in sector_feed:
         sector = item.get("sector")
         raw_val = float(item.get("delta", 0.0))
         if not _is_source_verified(item, canonical_rules, grounding_info):
-            item["delta"] = 0.0
-            headline = item.get("headline", "")
-            if "[UNVERIFIED SOURCE ZEROED]" not in headline:
-                item["headline"] = f"{headline} [UNVERIFIED SOURCE ZEROED]".strip()
+            _zero(item, "[UNVERIFIED SOURCE ZEROED]")
             continue
+
+        # Prong 2 (no double-counting): a source already scored in the trailing window, or twice today, scores 0.
+        norm = normalize_url(item.get("sourceUrl", ""))
+        if norm in history_urls or norm in seen_today:
+            _zero(item, "[ALREADY SCORED ZEROED]")
+            continue
+        seen_today.add(norm)
+        verified_count += 1
 
         cap = meme_item_cap if sector == "MEME" else std_item_cap
         clamped = round(max(-cap, min(cap, raw_val)), 2)
@@ -558,14 +623,29 @@ def validate_and_clamp_log_entry(
 
     cap_limit = float(canonical_rules.get("standardDailyCap", 0.5))
     pos_cap_limit = float(canonical_rules.get("tceWindowDailyPositiveCap", 0.63)) if tce_active else cap_limit
-    requested_event_type = entry.get("eventType", "STANDARD_DAY")
+    requested_event_type = EVENT_TYPE_ALIASES.get(str(entry.get("eventType", "")).upper().strip())
 
-    if all_prongs_cleared and requested_event_type != "STANDARD_DAY":
+    event_ok = False
+    event_reason = None
+    if requested_event_type:
+        event_ok, event_reason = _check_event_claim(entry, requested_event_type, canonical_rules, grounding_info)
+        if not all_prongs_cleared:
+            event_ok, event_reason = False, "not all four strictScrutiny prongs were true"
+        if not event_ok:
+            print(f"Info: {requested_event_type} claim downgraded to STANDARD_DAY: {event_reason}")
+            entry["eventDowngradeReason"] = event_reason
+
+    if event_ok:
+        lo, hi = sorted(canonical_rules["eventDeltaRanges"][requested_event_type])
         entry["eventType"] = requested_event_type
-        daily_delta = max(-15.0, min(5.0, raw_delta))
+        daily_delta = round(max(lo, min(hi, float(entry["eventDelta"]))), 2)
+        entry["eventDelta"] = daily_delta
         capped = False
     else:
         entry["eventType"] = "STANDARD_DAY"
+        entry["eventSector"] = None
+        entry["eventDelta"] = None
+        entry["eventSourceUrls"] = []
         if raw_delta > pos_cap_limit:
             daily_delta = pos_cap_limit
             capped = True
@@ -589,6 +669,19 @@ def validate_and_clamp_log_entry(
     reversion_delta = 0.0
     if weekly_hindsight and isinstance(weekly_hindsight, dict):
         max_rev = float(canonical_rules.get("weeklyHindsightMaxReversionDelta", 0.30))
+        # Audited items must refer to days inside the audit window; anything else is discarded.
+        target_day = entry["day"]
+        lookback = int(canonical_rules.get("weeklyHindsightLookbackDays", 7))
+        items = weekly_hindsight.get("auditedItems") or []
+        kept = [
+            it for it in items
+            if isinstance(it, dict)
+            and str(it.get("originalDay", "")).lstrip("-").isdigit()
+            and target_day - lookback < int(it["originalDay"]) < target_day
+        ]
+        if len(kept) != len(items):
+            print(f"Info: discarded {len(items) - len(kept)} weekly audit items outside the audit window.")
+        weekly_hindsight["auditedItems"] = kept
         raw_rev = float(weekly_hindsight.get("reversionDelta", 0.0))
         reversion_delta = max(-max_rev, min(max_rev, round(raw_rev, 2)))
         weekly_hindsight["reversionDelta"] = reversion_delta
@@ -604,12 +697,82 @@ def validate_and_clamp_log_entry(
     entry["rawDelta"] = raw_delta
     entry["capped"] = capped
     entry["capLimit"] = cap_limit
+    entry["verifiedItemCount"] = verified_count
+    entry["sourceItemCount"] = len(sector_feed)
 
+    floor, ceiling = canonical_rules.get("parityBounds", [0.0, 100.0])
     new_current = round(prev_current + total_delta, 2)
-    new_current = max(0.0, min(100.0, new_current))
+    new_current = max(float(floor), min(float(ceiling), new_current))
     entry["current"] = new_current
 
     return entry
+
+
+def _check_event_claim(entry: dict, event_type: str, canonical_rules: dict, grounding_info: dict | None) -> tuple[bool, str | None]:
+    """Checks the fixed preconditions for a TCE/TFE claim. The model judges whether the event qualifies;
+    Python only checks that the claim is well-formed, from a structural sector, correctly signed, and
+    backed by enough independent, search-grounded sources."""
+    ranges = canonical_rules.get("eventDeltaRanges", {})
+    if event_type not in ranges:
+        return False, f"{event_type} has no locked delta range"
+
+    sector = entry.get("eventSector")
+    if sector not in canonical_rules.get("requiredSectors", []):
+        return False, f"eventSector {sector!r} is not a known sector"
+    if sector == "MEME" and not canonical_rules.get("memeCanTriggerTceOrTfe", False):
+        return False, "MEME cannot trigger a TCE or TFE"
+
+    try:
+        magnitude = float(entry.get("eventDelta"))
+    except (TypeError, ValueError):
+        return False, "eventDelta missing or not a number"
+    if (event_type == "TCE" and magnitude <= 0) or (event_type == "TFE" and magnitude >= 0):
+        return False, f"eventDelta {magnitude} has the wrong sign for a {event_type}"
+
+    min_sources = int(canonical_rules.get("eventMinIndependentSources", 2))
+    verified_domains = set()
+    verified_urls = []
+    for url in entry.get("eventSourceUrls") or []:
+        probe = {"sector": sector, "sourceUrl": url}
+        if _is_source_verified(probe, canonical_rules, grounding_info):
+            host = urllib.parse.urlparse(probe["sourceUrl"]).netloc.lower()
+            verified_domains.add(host[4:] if host.startswith("www.") else host)
+            verified_urls.append(probe["sourceUrl"])
+    entry["eventSourceUrls"] = verified_urls
+    if len(verified_domains) < min_sources:
+        return False, f"only {len(verified_domains)} independent grounded outlet(s) confirm it; {min_sources} required"
+
+    return True, None
+
+
+def build_history_context(logs: list[dict], target_day: int, lookback: int) -> tuple[list[dict], set[str]]:
+    """Returns the trailing window's scored items (compact, for the prompt) and their normalized source URLs."""
+    history = []
+    urls = set()
+    for log in logs:
+        day = int(log.get("day", -999))
+        if not (target_day - lookback <= day < target_day) or day < 0:
+            continue
+        items = []
+        for it in log.get("sectorFeed", []):
+            # Items zeroed as unverified or duplicate never counted, so they do not block a later citation.
+            if it.get("sourceUrl") and "ZEROED]" not in (it.get("headline") or ""):
+                urls.add(normalize_url(it["sourceUrl"]))
+            items.append({
+                "sector": it.get("sector"),
+                "delta": it.get("delta"),
+                "headline": it.get("headline"),
+                "sourceUrl": it.get("sourceUrl"),
+            })
+        history.append({
+            "day": day,
+            "date": log.get("date"),
+            "eventType": log.get("eventType"),
+            "delta": log.get("delta"),
+            "current": log.get("current"),
+            "items": items,
+        })
+    return history, urls
 
 
 def run_dry_run_check(canonical_rules: dict):
@@ -658,7 +821,21 @@ def run_dry_run_check(canonical_rules: dict):
         "weeklyHindsight": None,
     }
 
-    validated = validate_and_clamp_log_entry(sample_entry, prev_log, canonical_rules)
+    pristine_sample = json.loads(json.dumps(sample_entry))
+
+    def grounding_for(urls):
+        urls = set(urls)
+        return {"uris": urls, "titles": set(), "uri_to_title": {}, "redirects": {},
+                "resolvedUrls": {normalize_url(u) for u in urls}}
+
+    sample_grounding = grounding_for(it["sourceUrl"] for it in sample_entry["sectorFeed"])
+
+    def fresh(**overrides):
+        e = json.loads(json.dumps(pristine_sample))
+        e.update(overrides)
+        return e
+
+    validated = validate_and_clamp_log_entry(sample_entry, prev_log, canonical_rules, grounding_info=sample_grounding)
     feed_sum = round(sum(float(x["delta"]) for x in validated["sectorFeed"]), 2)
     assert validated["rawDelta"] == feed_sum, f"rawDelta {validated['rawDelta']} != {feed_sum}"
     assert validated["eventType"] == "STANDARD_DAY", "eventType bypass was not blocked"
@@ -684,7 +861,9 @@ def run_dry_run_check(canonical_rules: dict):
     tce_sample = json.loads(json.dumps(sample_entry))
     # Reset sample deltas so LAW gets 0.20 -> 0.25 (1.25x) and positive cap is +0.63
     tce_sample["sectorFeed"][12]["delta"] = 0.20  # LAW
-    tce_validated = validate_and_clamp_log_entry(tce_sample, prev_log, canonical_rules, active_tce_window=active_win)
+    tce_validated = validate_and_clamp_log_entry(
+        tce_sample, prev_log, canonical_rules, grounding_info=sample_grounding, active_tce_window=active_win
+    )
     assert tce_validated["tceWindowActive"] is True
     assert tce_validated["sectorFeed"][12]["delta"] == 0.25, f"Expected 1.25x LAW boost 0.25, got {tce_validated['sectorFeed'][12]['delta']}"
     assert tce_validated["delta"] == 0.63, f"Expected TCE window positive cap 0.63, got {tce_validated['delta']}"
@@ -696,7 +875,8 @@ def run_dry_run_check(canonical_rules: dict):
     redirect_good = {"sector": "POL", "delta": 0.1, "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/good"}
     redirect_bad = {"sector": "POL", "delta": 0.1, "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/bad"}
     mock_grounding = {
-        "uris": set(),
+        "uris": {redirect_good["sourceUrl"], redirect_bad["sourceUrl"]},
+        "redirects": {},
         "titles": {"afp.com", "random-blog.example.com"},
         "uri_to_title": {
             redirect_good["sourceUrl"]: "afp.com",
@@ -706,7 +886,69 @@ def run_dry_run_check(canonical_rules: dict):
     assert _is_source_verified(redirect_good, canonical_rules, mock_grounding) is True
     assert _is_source_verified(redirect_bad, canonical_rules, mock_grounding) is False
 
-    print("DRY RUN PASSED: All deterministic caps, source allowlists, MEME bounds, TCE window, and math invariants verified.")
+    # A redirect URI the model invented (not among the returned search results) is rejected.
+    invented_redirect = {"sector": "POL", "delta": 0.1,
+                         "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/invented"}
+    assert _is_source_verified(invented_redirect, canonical_rules, mock_grounding) is False
+
+    # Fabricated URL on an allowlisted domain that was never in the search results is zeroed.
+    fab = fresh()
+    fab["sectorFeed"][0]["sourceUrl"] = "https://www.reuters.com/world/made-up-article-123456789/"
+    fab_v = validate_and_clamp_log_entry(fab, prev_log, canonical_rules, grounding_info=sample_grounding)
+    assert fab_v["sectorFeed"][0]["delta"] == 0.0 and "[UNVERIFIED SOURCE ZEROED]" in fab_v["sectorFeed"][0]["headline"]
+    assert fab_v["verifiedItemCount"] == 14, f"expected 14 verified, got {fab_v['verifiedItemCount']}"
+    # Without any grounding metadata nothing verifies.
+    none_v = validate_and_clamp_log_entry(fresh(), prev_log, canonical_rules, grounding_info=None)
+    assert none_v["verifiedItemCount"] == 0 and none_v["delta"] == 0.0
+
+    # Prong 2: a source scored in the trailing window, or cited twice today, is zeroed.
+    hist_urls = {normalize_url("https://www.bloomberg.com/news/b")}
+    dup = fresh()
+    dup["sectorFeed"][5]["sourceUrl"] = "https://www.bbc.com/news/d/"  # same page as TECH item 4, trailing slash
+    dup_v = validate_and_clamp_log_entry(dup, prev_log, canonical_rules, grounding_info=sample_grounding, history_urls=hist_urls)
+    assert dup_v["sectorFeed"][2]["delta"] == 0.0 and "[ALREADY SCORED ZEROED]" in dup_v["sectorFeed"][2]["headline"]
+    assert dup_v["sectorFeed"][5]["delta"] == 0.0 and "[ALREADY SCORED ZEROED]" in dup_v["sectorFeed"][5]["headline"]
+    hist, urls = build_history_context(
+        [{"day": 5, "date": "2026-11-22", "sectorFeed": [
+            {"sector": "POL", "delta": 0.1, "headline": "ok", "sourceUrl": "https://apnews.com/x"},
+            {"sector": "POL", "delta": 0.0, "headline": "bad [UNVERIFIED SOURCE ZEROED]", "sourceUrl": "https://apnews.com/y"}]},
+         {"day": -1, "date": "2026-11-16", "sectorFeed": []}],
+        target_day=7, lookback=7)
+    assert [h["day"] for h in hist] == [5] and urls == {"apnews.com/x"}
+
+    # Event claims: model judges magnitude; Python enforces locked range, sign, sector and independent sources.
+    prongs = {k: True for k in pristine_sample["strictScrutiny"]}
+    ev_urls = ["https://www.reuters.com/world/a", "https://apnews.com/article/c"]
+    tce_lo, tce_hi = sorted(canonical_rules["eventDeltaRanges"]["TCE"])
+    tfe_lo, tfe_hi = sorted(canonical_rules["eventDeltaRanges"]["TFE"])
+
+    def claim(**kw):
+        e = fresh(strictScrutiny=prongs, eventSourceUrls=list(ev_urls), **kw)
+        return validate_and_clamp_log_entry(e, prev_log, canonical_rules, grounding_info=sample_grounding)
+
+    big_tce = claim(eventType="TEMPORAL_CONVERGENCE_EVENT", eventSector="LAW", eventDelta=7.0)
+    assert big_tce["eventType"] == "TCE" and big_tce["delta"] == tce_hi, big_tce["delta"]
+    small_tce = claim(eventType="TCE", eventSector="LAW", eventDelta=0.8)
+    assert small_tce["eventType"] == "TCE" and small_tce["delta"] == tce_lo, small_tce["delta"]
+    big_tfe = claim(eventType="TFE", eventSector="GLOB", eventDelta=-20.0)
+    assert big_tfe["eventType"] == "TFE" and big_tfe["delta"] == tfe_lo, big_tfe["delta"]
+    assert claim(eventType="TCE", eventSector="MEME", eventDelta=3.0)["eventType"] == "STANDARD_DAY"
+    assert claim(eventType="TCE", eventSector="LAW", eventDelta=-3.0)["eventType"] == "STANDARD_DAY"
+    one_src = fresh(strictScrutiny=prongs, eventType="TCE", eventSector="LAW", eventDelta=3.0,
+                    eventSourceUrls=["https://www.reuters.com/world/a", "https://reuters.com/h"])
+    assert validate_and_clamp_log_entry(one_src, prev_log, canonical_rules, grounding_info=sample_grounding)["eventType"] == "STANDARD_DAY"
+    no_prongs = fresh(eventType="TFE", eventSector="GLOB", eventDelta=-5.0, eventSourceUrls=list(ev_urls))
+    assert validate_and_clamp_log_entry(no_prongs, prev_log, canonical_rules, grounding_info=sample_grounding)["eventType"] == "STANDARD_DAY"
+
+    # Weekly audit items must refer to days inside the audit window.
+    wk = fresh(weeklyHindsight={"reversionDelta": -0.9, "auditedItems": [
+        {"originalDay": 3, "verdict": "DISSOLVED"}, {"originalDay": 0, "verdict": "DISSOLVED"},
+        {"originalDay": 7, "verdict": "DISSOLVED"}, {"originalDay": "x", "verdict": "DISSOLVED"}]})
+    wk_v = validate_and_clamp_log_entry(wk, prev_log, canonical_rules, grounding_info=sample_grounding)
+    assert [i["originalDay"] for i in wk_v["weeklyHindsight"]["auditedItems"]] == [3]
+    assert wk_v["reversionDelta"] == -canonical_rules["weeklyHindsightMaxReversionDelta"]
+
+    print("DRY RUN PASSED: caps, grounded sources, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
 
 
 def main():
@@ -725,7 +967,13 @@ def main():
         print("ERROR: Neither GEMINI_API_KEY nor GEMINI environment variable is set.", file=sys.stderr)
         sys.exit(1)
 
-    model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
+    judge_model = canonical_rules.get("judgeModel")
+    if not judge_model:
+        print("ERROR: engine_lock.json canonicalRules has no judgeModel.", file=sys.stderr)
+        sys.exit(1)
+    env_model = os.environ.get("GEMINI_MODEL")
+    if env_model and env_model != judge_model:
+        print(f"Warning: ignoring GEMINI_MODEL={env_model}; the judge model is locked to {judge_model}.", file=sys.stderr)
 
     print(f"Loading telemetry state from: {TELEMETRY_PATH}")
     telemetry = load_telemetry(TELEMETRY_PATH)
@@ -761,9 +1009,12 @@ def main():
 
     system_prompt = build_system_rules_prompt(canonical_rules, is_weekly_audit=is_weekly_audit, target_day=target_day)
 
+    lookback = int(canonical_rules.get("historyLookbackDays", 7))
+    history, history_urls = build_history_context(logs, target_day, lookback)
+
     audit_req = ""
     if is_weekly_audit:
-        audit_req = f"""6. Perform the 7-day WEEKLY HINDSIGHT AUDIT (Cycle {target_day // 7}). Audit scored structural events (excluding MEME) from Days {target_day - 6} to {target_day - 1} against Prong 3 (Irreversible Structural Permanence) with explicit hindsight verdicts and reasoned adjustment deltas.
+        audit_req = f"""6. Perform the 7-day WEEKLY HINDSIGHT AUDIT (Cycle {target_day // 7}). Audit the structural items (excluding MEME) listed below for Days {target_day - 6} to {target_day - 1} against Prong 3 (Irreversible Structural Permanence) with explicit hindsight verdicts and reasoned adjustment deltas.
 """
 
     user_prompt = f"""Search global tier-1 news sources and cultural indices for events occurring between {latest_log['date']} and {target_date}.
@@ -773,24 +1024,52 @@ Target Date: {target_date}
 
 Generate the telemetry record for Day {target_day} strictly adhering to:
 1. The 4-Prong Strict Scrutiny Gatekeeper (apply the 2014 test rigorously to the 7 structural sectors; MEME is exempt from Prong 1).
-2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME with exact allowlisted sourceUrl citations; at least 16 items in sectorFeed).
+2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; every sourceUrl must be an exact URL from your search results; at least 16 items in sectorFeed).
 3. The MEME sector vibe rubric and bounds (+/- 0.15% max per item, +/- 0.20% max net sector delta; cannot trigger TCE/TFE).
 4. The 1.5x Cascading Nonsense Policy Multiplier if applicable.
-{audit_req}5. Output MUST be a single raw JSON object matching the required schema.
+5. Prong 2 (Causal Independence): do not re-score any development already listed under PREVIOUSLY SCORED ITEMS, including follow-up coverage of it; score only new, independent developments.
+{audit_req}7. Output MUST be a single raw JSON object matching the required schema.
+
+--- PREVIOUSLY SCORED ITEMS (trailing {lookback} days) ---
+{json.dumps(history, ensure_ascii=False, indent=1)}
 """
 
-    print(f"Querying Gemini ({model}) with Google Search grounding (temperature=0.0)...")
-    raw_entry, grounding_info = query_gemini(api_key, model, system_prompt, user_prompt)
-    print("Gemini response received. Validating schema, source allowlists, and enforcing caps...")
+    attempts = int(canonical_rules.get("maxIngestionAttempts", 3))
+    min_share = float(canonical_rules.get("minVerifiedItemShare", 0.5))
+    validated_entry = None
+    for attempt in range(1, attempts + 1):
+        print(f"[Attempt {attempt}/{attempts}] Querying locked judge {judge_model} with Google Search grounding...")
+        raw_entry, grounding_info = query_gemini(api_key, judge_model, system_prompt, user_prompt)
+        resolve_grounding_index(grounding_info)
+        print("Gemini response received. Validating schema, grounded sources, and enforcing caps...")
 
-    validated_entry = validate_and_clamp_log_entry(
-        raw_entry, latest_log, canonical_rules, grounding_info=grounding_info, active_tce_window=active_tce_window
-    )
+        candidate = validate_and_clamp_log_entry(
+            raw_entry, latest_log, canonical_rules,
+            grounding_info=grounding_info, active_tce_window=active_tce_window, history_urls=history_urls,
+        )
+        candidate["judgeModel"] = judge_model
+        candidate["judgeModelVersion"] = grounding_info.get("modelVersion")
+
+        share = candidate["verifiedItemCount"] / max(1, candidate["sourceItemCount"])
+        print(f"Verified sources: {candidate['verifiedItemCount']}/{candidate['sourceItemCount']} ({share:.0%}, minimum {min_share:.0%}).")
+        if share >= min_share:
+            validated_entry = candidate
+            break
+        print("Warning: too few grounded sources; discarding this response.", file=sys.stderr)
+
+    if validated_entry is None:
+        print(
+            f"ERROR: No response met the {min_share:.0%} grounded-source minimum after {attempts} attempts. "
+            f"Nothing was written; the next run will retry Day {target_day}.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
     telemetry["logs"].append(validated_entry)
 
     print(f"Atomic update: Writing Day {validated_entry['day']} -> Parity {validated_entry['current']}% (Delta: {validated_entry['delta']:+0.2f}%)")
     atomic_save_telemetry(TELEMETRY_PATH, telemetry)
-    print("Telemetry successfully updated and verified under Anti-Tampering Engine Lock v2.5.0.")
+    print(f"Telemetry successfully updated and verified under Anti-Tampering Engine Lock {ENGINE_VERSION}.")
 
 
 if __name__ == "__main__":

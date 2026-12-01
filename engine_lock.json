@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.5.0",
+  "schemaVersion": "2.6.0",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -60,7 +60,27 @@
     ],
     "weeklyHindsightAuditEnabled": true,
     "weeklyHindsightLookbackDays": 7,
-    "weeklyHindsightMaxReversionDelta": 0.3
+    "weeklyHindsightMaxReversionDelta": 0.3,
+    "judgeModel": "gemini-2.5-flash",
+    "eventDeltaRanges": {
+      "TCE": [
+        2.0,
+        5.0
+      ],
+      "TFE": [
+        -15.0,
+        -3.0
+      ]
+    },
+    "eventMinIndependentSources": 2,
+    "parityBounds": [
+      0.0,
+      100.0
+    ],
+    "historyLookbackDays": 7,
+    "requireGroundedSourceUrl": true,
+    "minVerifiedItemShare": 0.5,
+    "maxIngestionAttempts": 3
   },
   "objectivityAuditLog": [
     {
@@ -102,8 +122,17 @@
       "twentyFourteenNullCheckPassed": true,
       "thirtyDayDriftStressTestPassed": true,
       "auditor": "Joe / Engine Governance"
+    },
+    {
+      "date": "2026-12-01",
+      "changeSummary": "v2.6.0 judge-integrity hardening: locked judgeModel (no silent fallback; model recorded per entry); moved TCE/TFE delta ranges, parity bounds and source thresholds into canonicalRules; TCE/TFE claims require a structural eventSector, correctly signed eventDelta, and 2+ independent grounded sources; sourceUrls must be pages the model actually retrieved via Google Search; trailing 7-day scored items passed to the model and re-cited sources zeroed (Prong 2); weekly audit items restricted to the audit window; runs with <50% grounded sources are retried, then abort without writing.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
-  "engineSha256": "af466ddf00d1c449f61635c4f2c172f17ccf5ef1f495ee6713f32201a6b7c0f5",
-  "promptTemplateSha256": "532eaa286a0e9766d715020f74f558ab9746e1636dc574f292c7332c3ea5710c"
+  "engineSha256": "79fd42dad89b5afbf9c23003822913ffc81d29308b1302925b8458a2f9514348",
+  "promptTemplateSha256": "22307cbd074fc7db8828ddb31349ebc6c9e912f93d658583f177f4a2132e7a40"
 }
