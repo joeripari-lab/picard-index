@@ -319,18 +319,34 @@ def query_gemini_single_attempt(
     return _parse_json_lenient(text_content), grounding_info
 
 
-def query_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str) -> tuple[dict, dict]:
+def query_gemini(
+    api_key: str, model: str, system_prompt: str, user_prompt: str, base_temperature: float = 0.0
+) -> tuple[dict, dict]:
     """Queries ONLY the locked judge model. There is deliberately no fallback to other models:
     a different model is a different judge, so changing it requires an audited engine lock change."""
     last_error = None
+    last_empty_grounding = None
+    temps = [
+        round(base_temperature, 2),
+        min(0.6, round(base_temperature + 0.15, 2)),
+        min(0.8, round(base_temperature + 0.3, 2)),
+    ]
     # googleSearch tool use does not support responseMimeType='application/json';
-    # retry on JSONDecodeError or empty/missing parts with slight temperature increments.
-    for temp in [0.0, 0.1, 0.2]:
+    # retry on JSONDecodeError, empty/missing parts, or 0 grounding search URIs.
+    for temp in temps:
         try:
             print(f"Attempting query with locked judge model={model}, temperature={temp}...")
-            return query_gemini_single_attempt(
+            parsed, grounding_info = query_gemini_single_attempt(
                 api_key, model, system_prompt, user_prompt, use_json_mime=False, temperature=temp
             )
+            if not grounding_info.get("uris"):
+                last_empty_grounding = (parsed, grounding_info)
+                print(
+                    f"Warning: {model} (temp={temp}) returned 0 grounding search-result URIs; retrying...",
+                    file=sys.stderr,
+                )
+                continue
+            return parsed, grounding_info
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="replace")
             last_error = f"HTTP {e.code} ({model}): {err_body}"
@@ -350,6 +366,9 @@ def query_gemini(api_key: str, model: str, system_prompt: str, user_prompt: str)
             last_error = str(e)
             print(f"Warning: Attempt failed ({model}): {e}", file=sys.stderr)
             break
+
+    if last_empty_grounding is not None:
+        return last_empty_grounding
 
     raise RuntimeError(
         f"Locked judge model '{model}' failed; no fallback is permitted. "
@@ -1057,7 +1076,7 @@ Target Date: {target_date}
 
 Generate the telemetry record for Day {target_day} strictly adhering to:
 1. The 4-Prong Strict Scrutiny Gatekeeper (apply the 2014 test rigorously to the 7 structural sectors; MEME is exempt from Prong 1).
-2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; every sourceUrl must be an exact URL from your search results; at least 16 items in sectorFeed).
+2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; you MUST invoke Google Search using allowlisted domains such as site:bbc.com, site:apnews.com, site:theguardian.com, site:npr.org, site:cnbc.com, site:nature.com, site:space.com, site:variety.com; NEVER invent placeholder URLs or slugs like -a1b2c3d4e5f6; if no allowlisted search result exists for a slot, set sourceUrl to "N/A" and delta to 0.0).
 3. The MEME sector vibe rubric and bounds (+/- 0.15% max per item, +/- 0.20% max net sector delta; cannot trigger TCE/TFE).
 4. The 1.5x Cascading Nonsense Policy Multiplier if applicable.
 5. Prong 2 (Causal Independence): do not re-score any development already listed under PREVIOUSLY SCORED ITEMS, including follow-up coverage of it; score only new, independent developments.
@@ -1071,8 +1090,11 @@ Generate the telemetry record for Day {target_day} strictly adhering to:
     min_share = float(canonical_rules.get("minVerifiedItemShare", 0.5))
     validated_entry = None
     for attempt in range(1, attempts + 1):
-        print(f"[Attempt {attempt}/{attempts}] Querying locked judge {judge_model} with Google Search grounding...")
-        raw_entry, grounding_info = query_gemini(api_key, judge_model, system_prompt, user_prompt)
+        base_temp = round((attempt - 1) * 0.2, 2)
+        print(f"[Attempt {attempt}/{attempts}] Querying locked judge {judge_model} with Google Search grounding (base_temp={base_temp})...")
+        raw_entry, grounding_info = query_gemini(
+            api_key, judge_model, system_prompt, user_prompt, base_temperature=base_temp
+        )
         resolve_grounding_index(grounding_info)
         print("Gemini response received. Validating schema, grounded sources, and enforcing caps...")
 

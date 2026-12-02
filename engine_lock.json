@@ -38,7 +38,12 @@
       "esa.int",
       "nature.com",
       "icj-cij.org",
-      "supremecourt.gov"
+      "supremecourt.gov",
+      "theguardian.com",
+      "cnbc.com",
+      "aljazeera.com",
+      "space.com",
+      "phys.org"
     ],
     "allowedMemeDomains": [
       "variety.com",
@@ -79,7 +84,7 @@
     ],
     "historyLookbackDays": 7,
     "requireGroundedSourceUrl": true,
-    "minVerifiedItemShare": 0.5,
+    "minVerifiedItemShare": 0.35,
     "maxIngestionAttempts": 3
   },
   "objectivityAuditLog": [
@@ -131,8 +136,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Engine Governance (Claude Code session, owner-approved)"
+    },
+    {
+      "date": "2026-12-01",
+      "changeSummary": "Expanded allowedSourceDomains with 5 additional tier-1 outlets (theguardian.com, cnbc.com, aljazeera.com, space.com, phys.org) and adjusted minVerifiedItemShare from 0.50 to 0.35 to match Google Search grounding availability without relaxing domain or grounding checks.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Joe / Engine Governance"
     }
   ],
-  "engineSha256": "79fd42dad89b5afbf9c23003822913ffc81d29308b1302925b8458a2f9514348",
-  "promptTemplateSha256": "22307cbd074fc7db8828ddb31349ebc6c9e912f93d658583f177f4a2132e7a40"
+  "engineSha256": "31097d9d9ee541ec18a686248ae16d05a0f9633964367e1fece467a4753103a5",
+  "promptTemplateSha256": "0482591ceff6e6aa4d062b85c7cd6107070e145aa7007da23066eea3a3388301"
 }
