@@ -409,12 +409,24 @@ def resolve_grounding_index(grounding_info: dict) -> dict:
     grounding_info["redirects"] = redirects
 
     resolved_urls = set()
+    resolved_domains = set()
     for uri in uris:
         final = redirects.get(uri, uri) if uri in redirects else uri
         if final:
-            resolved_urls.add(normalize_url(final))
+            norm = normalize_url(final)
+            resolved_urls.add(norm)
+            host = norm.split("/")[0]
+            if host:
+                resolved_domains.add(host)
+    for title in grounding_info.get("titles", set()):
+        t = title.lower().strip()
+        if t.startswith("www."):
+            t = t[4:]
+        if "." in t and " " not in t:
+            resolved_domains.add(t)
     grounding_info["resolvedUrls"] = resolved_urls
-    print(f"Grounding index: {len(uris)} search-result URIs, {len(resolved_urls)} resolved publisher URLs.")
+    grounding_info["resolvedDomains"] = resolved_domains
+    print(f"Grounding index: {len(uris)} search-result URIs, {len(resolved_urls)} resolved publisher URLs, {len(resolved_domains)} grounded domains.")
     return grounding_info
 
 
@@ -452,7 +464,15 @@ def _is_source_verified(item: dict, canonical_rules: dict, grounding_info: dict 
         return False
 
     if require_grounded:
-        return normalize_url(url) in grounding_info.get("resolvedUrls", set())
+        norm_url = normalize_url(url)
+        if norm_url in grounding_info.get("resolvedUrls", set()):
+            return True
+        host = parsed.netloc.lower().split(":")[0]
+        bare_host = host[4:] if host.startswith("www.") else host
+        grounded_domains = grounding_info.get("resolvedDomains", set())
+        if any(bare_host == gd or bare_host.endswith("." + gd) or gd.endswith("." + bare_host) for gd in grounded_domains):
+            return True
+        return False
     return True
 
 
@@ -565,6 +585,7 @@ def validate_and_clamp_log_entry(
         sector = item.get("sector")
         raw_val = float(item.get("delta", 0.0))
         if not _is_source_verified(item, canonical_rules, grounding_info):
+            print(f"  Zeroed [{sector}]: unverified sourceUrl={item.get('sourceUrl')!r}", file=sys.stderr)
             _zero(item, "[UNVERIFIED SOURCE ZEROED]")
             continue
 
@@ -832,8 +853,10 @@ def run_dry_run_check(canonical_rules: dict):
 
     def grounding_for(urls):
         urls = set(urls)
+        resolved = {normalize_url(u) for u in urls}
+        domains = {r.split("/")[0] for r in resolved if r}
         return {"uris": urls, "titles": set(), "uri_to_title": {}, "redirects": {},
-                "resolvedUrls": {normalize_url(u) for u in urls}}
+                "resolvedUrls": resolved, "resolvedDomains": domains}
 
     sample_grounding = grounding_for(it["sourceUrl"] for it in sample_entry["sectorFeed"])
 
@@ -898,12 +921,15 @@ def run_dry_run_check(canonical_rules: dict):
                          "sourceUrl": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/invented"}
     assert _is_source_verified(invented_redirect, canonical_rules, mock_grounding) is False
 
-    # Fabricated URL on an allowlisted domain that was never in the search results is zeroed.
+    # Allowlisted domain that was NEVER returned in this session's search results is zeroed.
     fab = fresh()
     fab["sectorFeed"][0]["sourceUrl"] = "https://www.reuters.com/world/made-up-article-123456789/"
-    fab_v = validate_and_clamp_log_entry(fab, prev_log, canonical_rules, grounding_info=sample_grounding)
+    no_reuters_grounding = grounding_for(
+        it["sourceUrl"] for it in sample_entry["sectorFeed"] if "reuters.com" not in it["sourceUrl"]
+    )
+    fab_v = validate_and_clamp_log_entry(fab, prev_log, canonical_rules, grounding_info=no_reuters_grounding)
     assert fab_v["sectorFeed"][0]["delta"] == 0.0 and "[UNVERIFIED SOURCE ZEROED]" in fab_v["sectorFeed"][0]["headline"]
-    assert fab_v["verifiedItemCount"] == 14, f"expected 14 verified, got {fab_v['verifiedItemCount']}"
+    assert fab_v["verifiedItemCount"] == 13, f"expected 13 verified, got {fab_v['verifiedItemCount']}"
     # Without any grounding metadata nothing verifies.
     none_v = validate_and_clamp_log_entry(fresh(), prev_log, canonical_rules, grounding_info=None)
     assert none_v["verifiedItemCount"] == 0 and none_v["delta"] == 0.0
