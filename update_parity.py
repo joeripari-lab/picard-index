@@ -18,13 +18,15 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-ENGINE_VERSION = "v2.7.1"
+ENGINE_VERSION = "v2.8.0"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
 # Hard ceiling on Gemini calls per run (each one is billed), across all retries:
 # 8 sector gathers x 2 attempts + up to 3 judge attempts, plus headroom.
 MAX_GEMINI_CALLS_PER_RUN = 20
+# Minimum spacing between Google News RSS requests (it rate-limits bursts).
+RSS_MIN_INTERVAL_SECONDS = 1.5
 # HTTP statuses that will not succeed on retry (auth, billing, quota): stop immediately.
 NON_RETRYABLE_HTTP = {400, 401, 402, 403, 404, 429}
 _gemini_calls_made = 0
@@ -387,19 +389,32 @@ Answer with one line per article, in exactly this form and nothing else:
 Do not write URLs, commentary, or numbering. Skip articles outside the date range. If you find none, answer NONE."""
 
 
-def candidates_from_gather(text: str, info: dict, sector: str, rules: dict, exclude: set[str]) -> list[dict]:
-    """Turns a gather answer into candidate articles. Each line's source comes from Gemini's groundingSupports
-    (Google's own attribution of that line to search results), never from text the model wrote."""
-    allowlist = _allowlist_for(sector, rules)
-    used = set(exclude)
+def parse_gather_lines(text: str) -> list[tuple[str, str]]:
+    """Parses '<headline> | <outlet>' lines from a gather answer."""
     out = []
     for raw_line in text.splitlines():
         line = raw_line.strip().strip("-*• ").strip()
         if not line or line.upper() == "NONE":
             continue
-        headline = line.rsplit(" | ", 1)[0].strip() if " | " in line else line
-        if len(headline) < 12:
-            continue
+        if " | " in line:
+            headline, outlet = (p.strip() for p in line.rsplit(" | ", 1))
+        else:
+            headline, outlet = line, ""
+        if len(headline) >= 12:
+            out.append((headline, outlet))
+    return out
+
+
+def candidates_from_gather(text: str, info: dict, sector: str, rules: dict,
+                           exclude: set[str]) -> tuple[list[dict], list[tuple[str, str]]]:
+    """Turns a gather answer into candidate articles. A line's source comes from Gemini's groundingSupports
+    (Google's own attribution of that line to search results), never from text the model wrote.
+    Returns (grounded candidates, lines that had no usable attribution) so the latter can be verified independently."""
+    allowlist = _allowlist_for(sector, rules)
+    used = set(exclude)
+    out, leftover = [], []
+    for headline, outlet in parse_gather_lines(text):
+        found = False
         for uri in attributed_source_uris({"headline": headline}, info):
             resolved = info.get("redirects", {}).get(uri) or uri
             host = urllib.parse.urlparse(resolved).netloc
@@ -411,13 +426,93 @@ def candidates_from_gather(text: str, info: dict, sector: str, rules: dict, excl
             used.add(norm)
             bare = host.lower().split(":")[0]
             out.append({"sector": sector, "headline": headline, "url": resolved,
-                        "outlet": bare[4:] if bare.startswith("www.") else bare})
+                        "outlet": bare[4:] if bare.startswith("www.") else bare, "verifiedVia": "groundingSupports"})
+            found = True
             break
-    return out
+        if not found:
+            leftover.append((headline, outlet))
+    return out, leftover
+
+
+# --- Independent headline verification (Google News RSS) ------------------------------------------------------
+# Gemini often searches but omits its search records (groundingChunks) from the response. Those headlines are
+# checked independently: an exact-phrase Google News search must return an article whose title matches, from an
+# allowlisted outlet, published inside the date window. Nothing the model wrote is trusted without that match.
+
+GOOGLE_NEWS_RSS = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
+_rss_last_call = [0.0]
+
+
+def _fetch_news_rss(query: str) -> list[dict]:
+    import time
+    import xml.etree.ElementTree as ET
+
+    url = GOOGLE_NEWS_RSS.format(q=urllib.parse.quote(query))
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (PicardIndexVerifier)"})
+    for backoff in (0, 6, 20):
+        if backoff:
+            time.sleep(backoff)
+        wait = RSS_MIN_INTERVAL_SECONDS - (time.monotonic() - _rss_last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _rss_last_call[0] = time.monotonic()
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                root = ET.fromstring(resp.read())
+            items = []
+            for it in root.findall(".//item"):
+                src = it.find("source")
+                items.append({
+                    "title": it.findtext("title") or "",
+                    "link": it.findtext("link") or "",
+                    "pubDate": it.findtext("pubDate") or "",
+                    "sourceUrl": src.get("url", "") if src is not None else "",
+                })
+            return items
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503):
+                print(f"  Warning: Google News RSS HTTP {e.code}", file=sys.stderr)
+                return []
+        except Exception as e:
+            print(f"  Warning: Google News RSS error: {e}", file=sys.stderr)
+            return []
+    print("  Warning: Google News RSS kept rate-limiting; skipping this headline.", file=sys.stderr)
+    return []
+
+
+def match_news_item(headline: str, items: list[dict], sector: str, rules: dict, start: str, end: str) -> dict | None:
+    """Pure matching step (no network): first RSS item whose title matches the headline, from an allowlisted
+    outlet, published within the window (plus slack)."""
+    import difflib
+    import email.utils
+
+    allowlist = _allowlist_for(sector, rules)
+    min_ratio = float(rules.get("headlineMatchMinRatio", 0.9))
+    slack = datetime.timedelta(days=int(rules.get("publishedWindowSlackDays", 1)))
+    lo = datetime.date.fromisoformat(start) - slack
+    hi = datetime.date.fromisoformat(end) + slack
+    want = _norm_text(headline)
+    for it in items:
+        title = it["title"].rsplit(" - ", 1)[0] if " - " in it["title"] else it["title"]
+        if difflib.SequenceMatcher(None, _norm_text(title), want).ratio() < min_ratio:
+            continue
+        host = urllib.parse.urlparse(it["sourceUrl"]).netloc.lower()
+        if not _domain_matches(host, allowlist) or not it["link"]:
+            continue
+        try:
+            published = email.utils.parsedate_to_datetime(it["pubDate"]).date()
+        except (TypeError, ValueError):
+            continue
+        if not (lo <= published <= hi):
+            continue
+        bare = host[4:] if host.startswith("www.") else host
+        return {"sector": sector, "headline": title.strip(), "url": it["link"], "outlet": bare,
+                "publishedAt": published.isoformat(), "verifiedVia": "googleNewsRss"}
+    return None
 
 
 def gather_sector(api_key: str, model: str, rules: dict, sector: str, start: str, end: str,
-                  exclude: set[str]) -> tuple[list[dict], dict]:
+                  exclude: set[str]) -> tuple[list[dict], list[tuple[str, str]], dict]:
     today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     prompt = build_gather_prompt(rules, sector, start, end, today)
     attempts = int(rules.get("gatherAttemptsPerSector", 2))
@@ -428,55 +523,79 @@ def gather_sector(api_key: str, model: str, rules: dict, sector: str, start: str
         text, info = gemini_generate(api_key, model, prompt, search=True, temperature=temp)
         resolve_grounding_index(info)
         last_info = info
-        if not info.get("uris"):
-            snippet = " ".join(text.split())[:200]
-            print(f"  [{sector}] model answered without searching (0 search results). Answer began: {snippet!r}",
-                  file=sys.stderr)
+        cands, leftover = candidates_from_gather(text, info, sector, rules, exclude)
+        print(f"  [{sector}] {len(info.get('uris', []))} search records, {len(cands)} grounded articles, "
+              f"{len(leftover)} headlines to verify independently.")
+        if not cands and not leftover:
+            print(f"  [{sector}] no articles returned (answer began: {' '.join(text.split())[:80]!r}).", file=sys.stderr)
             return None
-        cands = candidates_from_gather(text, info, sector, rules, exclude)
-        print(f"  [{sector}] {len(info['uris'])} search results, {len(info.get('supports', []))} attributed lines, "
-              f"{len(cands)} usable allowlisted articles.")
-        return cands or None
+        return cands, leftover
 
     temps = [round(0.0 + 0.3 * i, 2) for i in range(attempts)]
-    cands = call_gemini_with_retries(sector, temps, attempt)
-    return (cands or []), last_info
+    result = call_gemini_with_retries(sector, temps, attempt)
+    cands, leftover = result if result else ([], [])
+    return cands, leftover, last_info
 
 
 def merge_grounding(infos: list[dict]) -> dict:
     merged = {"uris": set(), "titles": set(), "uri_to_title": {}, "redirects": {},
-              "resolvedUrls": set(), "resolvedDomains": set(), "supports": []}
+              "resolvedUrls": set(), "resolvedDomains": set(), "supports": [], "verifiedSources": {}}
     for info in infos:
         for key in ("uris", "titles", "resolvedUrls", "resolvedDomains"):
             merged[key] |= set(info.get(key, set()))
         merged["uri_to_title"].update(info.get("uri_to_title", {}))
         merged["redirects"].update(info.get("redirects", {}))
         merged["supports"].extend(info.get("supports", []))
+        merged["verifiedSources"].update(info.get("verifiedSources", {}))
     return merged
 
 
 def gather_all_candidates(api_key: str, model: str, rules: dict, start: str, end: str,
                           exclude: set[str]) -> tuple[list[dict], dict]:
-    """Runs one search-only gather per sector (4 at a time) and numbers the results as candidateIds."""
+    """Runs one search-only gather per sector (4 at a time), independently verifies headlines that lacked
+    Gemini search records, and numbers the results as candidateIds."""
     from concurrent.futures import ThreadPoolExecutor
 
     sectors = rules.get("requiredSectors", list(SECTOR_DESCRIPTIONS))
+    per_sector = int(rules.get("gatherArticlesPerSector", 4))
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda s: gather_sector(api_key, model, rules, s, start, end, exclude), sectors))
 
     candidates, infos, seen = [], [], set(exclude)
-    for sector, (cands, info) in zip(sectors, results):
+    rss_checked = rss_ok = 0
+    verified_sources = {}
+    for sector, (cands, leftover, info) in zip(sectors, results):
         infos.append(info)
-        n = 0
+        kept = []
         for c in cands:
             norm = normalize_url(c["url"])
+            if norm not in seen and len(kept) < per_sector:
+                seen.add(norm)
+                kept.append(c)
+        # Sequential (rate-limited) independent verification of headlines without search records.
+        for headline, _outlet in leftover:
+            if len(kept) >= per_sector:
+                break
+            rss_checked += 1
+            match = match_news_item(headline, _fetch_news_rss(f'"{headline}"'), sector, rules, start, end)
+            if not match:
+                print(f"  [{sector}] not independently verified: {headline[:90]!r}")
+                continue
+            norm = normalize_url(match["url"])
             if norm in seen:
                 continue
             seen.add(norm)
-            n += 1
+            verified_sources[norm] = match["outlet"]
+            kept.append(match)
+            rss_ok += 1
+        for n, c in enumerate(kept, 1):
             c["candidateId"] = f"{sector}-{n}"
-            candidates.append(c)
-    return candidates, merge_grounding(infos)
+        candidates.extend(kept)
+
+    print(f"Independent verification: {rss_ok}/{rss_checked} headlines confirmed via Google News.")
+    merged = merge_grounding(infos)
+    merged["verifiedSources"].update(verified_sources)
+    return candidates, merged
 
 
 def apply_candidate_ids(entry: dict, candidates: list[dict], rules: dict) -> None:
@@ -667,6 +786,12 @@ def _verify_cited_url(item: dict, canonical_rules: dict, grounding_info: dict | 
             item["sourceUrl"] = resolved
             return _domain_matches(urllib.parse.urlparse(resolved).netloc, allowlist)
         return _domain_matches(grounding_info.get("uri_to_title", {}).get(url, ""), allowlist)
+
+    # Independently verified via Google News: the stored link is a news.google.com article link; the outlet
+    # it was verified against is what must be allowlisted.
+    verified_outlet = grounding_info.get("verifiedSources", {}).get(normalize_url(url))
+    if verified_outlet:
+        return _domain_matches(verified_outlet, allowlist)
 
     if not _domain_matches(parsed.netloc, allowlist):
         return False
@@ -1302,13 +1427,35 @@ def run_dry_run_check(canonical_rules: dict):
         "Governor resigns amid scandal | reuters.com",
         "Parliament approves new election law after long debate | bbc.com",
     ])
-    cands = candidates_from_gather(g_text, g_info, "POL", canonical_rules, exclude=set())
+    cands, leftover = candidates_from_gather(g_text, g_info, "POL", canonical_rules, exclude=set())
     assert [c["url"] for c in cands] == ["https://apnews.com/article/senate-budget-deal-9f8e7d", r3], cands
     assert cands[0]["outlet"] == "apnews.com" and cands[1]["outlet"] == "bbc.com"
-    # Unattributed lines (no search record) and non-allowlisted outlets never become candidates;
-    # sources already scored in the trailing window are excluded.
+    # Lines without a usable search record are handed to independent verification, not accepted.
+    assert [h for h, _ in leftover] == ["Lawmakers trade barbs over spending plan", "Governor resigns amid scandal"]
+    # Sources already scored in the trailing window are excluded.
     assert candidates_from_gather(g_text, g_info, "POL", canonical_rules,
-                                  exclude={"apnews.com/article/senate-budget-deal-9f8e7d"})[0]["url"] == r3
+                                  exclude={"apnews.com/article/senate-budget-deal-9f8e7d"})[0][0]["url"] == r3
+
+    # Independent verification via Google News RSS (matching step; no network in the dry run).
+    news_items = [
+        {"title": "Governor resigns amid scandal - Some Blog", "link": "https://news.google.com/rss/articles/BLOG",
+         "pubDate": "Mon, 30 Nov 2026 21:25:00 GMT", "sourceUrl": "https://someblog.example"},
+        {"title": "Governor resigns amid scandal - Reuters", "link": "https://news.google.com/rss/articles/OLD",
+         "pubDate": "Mon, 02 Nov 2026 10:00:00 GMT", "sourceUrl": "https://www.reuters.com"},
+        {"title": "Governor quits - AP News", "link": "https://news.google.com/rss/articles/DIFF",
+         "pubDate": "Mon, 30 Nov 2026 21:25:00 GMT", "sourceUrl": "https://apnews.com"},
+        {"title": "Governor resigns amid scandal - AP News", "link": "https://news.google.com/rss/articles/GOOD",
+         "pubDate": "Tue, 01 Dec 2026 09:00:00 GMT", "sourceUrl": "https://apnews.com"},
+    ]
+    m = match_news_item("Governor resigns amid scandal", news_items, "POL", canonical_rules, "2026-11-30", "2026-12-01")
+    assert m and m["url"].endswith("/GOOD") and m["outlet"] == "apnews.com" and m["verifiedVia"] == "googleNewsRss", m
+    assert match_news_item("Governor resigns amid scandal", news_items[:3], "POL", canonical_rules,
+                           "2026-11-30", "2026-12-01") is None, "non-allowlisted, stale or mismatched titles must not verify"
+    rss_item = {"sector": "POL", "delta": 0.1, "headline": "Governor resigns amid scandal", "sourceUrl": m["url"]}
+    assert _is_source_verified(rss_item, canonical_rules,
+                               {"verifiedSources": {normalize_url(m["url"]): "apnews.com"}}) is True
+    assert _is_source_verified(dict(rss_item, sector="MEME"), canonical_rules,
+                               {"verifiedSources": {normalize_url(m["url"]): "apnews.com"}}) is False
 
     for n, c in enumerate(cands, 1):
         c["candidateId"] = f"POL-{n}"

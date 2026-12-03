@@ -4,6 +4,18 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.8.0] — 2026-12-03
+
+### Fixed
+- v2.7.1 diagnostics showed the gather calls *were* finding real, current news (e.g. AP's "How major US stock indexes fared Monday 11/30/2026", The Guardian's Anthropic encryption story) but often omitted Gemini's search records (`groundingChunks`), so the articles could not be attributed and runs failed.
+
+### Added
+- **Independent headline verification**: a headline without search records is checked with an exact-phrase Google News RSS search. It becomes a candidate only if a result's title matches (≥ `headlineMatchMinRatio`, 0.9), its outlet is allowlisted for the sector, and it was published within the window ± `publishedWindowSlackDays` (1). The stored link is the Google News article link; candidates record `verifiedVia` (`groundingSupports` or `googleNewsRss`) and `publishedAt`.
+- Google News requests are spaced 1.5 s apart with backoff on HTTP 429.
+- **Anti-Tampering Engine Lock v2.8.0**: added `independentHeadlineVerification`, `headlineMatchMinRatio`, `publishedWindowSlackDays`. `engineSha256` `bfc69a6bce1aa6f8b8ca033c298944b773a029b4540a134380f7a5132c9f2fd8`, `promptTemplateSha256` `bad07a8c3352e8abc87e3dc2cc764a5516740b9f10d93dcd08794976a76663de`.
+
+---
+
 ## [2.7.1] — 2026-12-03
 
 ### Fixed

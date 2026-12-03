@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.7.1",
+  "schemaVersion": "2.8.0",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -87,7 +87,10 @@
     "minVerifiedItemShare": 0.35,
     "maxIngestionAttempts": 3,
     "gatherArticlesPerSector": 4,
-    "gatherAttemptsPerSector": 2
+    "gatherAttemptsPerSector": 2,
+    "independentHeadlineVerification": "googleNewsRss",
+    "headlineMatchMinRatio": 0.9,
+    "publishedWindowSlackDays": 1
   },
   "objectivityAuditLog": [
     {
@@ -165,8 +168,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Engine Governance (Claude Code session, owner-approved)"
+    },
+    {
+      "date": "2026-12-03",
+      "changeSummary": "v2.8.0 independent headline verification. v2.7.1 diagnostics showed gather calls returning real, current headlines (e.g. AP 'How major US stock indexes fared Monday 11/30/2026') while omitting groundingChunks, so they could not be attributed. Headlines without search records are now verified independently via an exact-phrase Google News RSS search: title match >= headlineMatchMinRatio (0.9), allowlisted outlet, published within the window +/- publishedWindowSlackDays (1). Nothing the model writes is accepted without such a match. Scoring rules unchanged.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
-  "engineSha256": "6d491d557ef778add119563abf638e31a28c5b36d0388fbff368751d0d455487",
-  "promptTemplateSha256": "4d836a482a40a08c141fc12ddfc4864bcd01d3176bf88e94b3a1f51618440c56"
+  "engineSha256": "bfc69a6bce1aa6f8b8ca033c298944b773a029b4540a134380f7a5132c9f2fd8",
+  "promptTemplateSha256": "bad07a8c3352e8abc87e3dc2cc764a5516740b9f10d93dcd08794976a76663de"
 }
