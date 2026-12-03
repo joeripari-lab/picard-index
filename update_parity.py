@@ -22,6 +22,11 @@ ENGINE_VERSION = "v2.6.0"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
+# Hard ceiling on grounded Gemini calls per run (each one is billed), across all retries.
+MAX_GEMINI_CALLS_PER_RUN = 5
+# HTTP statuses that will not succeed on retry (auth, billing, quota): stop immediately.
+NON_RETRYABLE_HTTP = {400, 401, 402, 403, 404, 429}
+_gemini_calls_made = 0
 EVENT_TYPE_ALIASES = {
     "TCE": "TCE",
     "TEMPORAL_CONVERGENCE_EVENT": "TCE",
@@ -234,6 +239,14 @@ def extract_grounding_info(candidate: dict) -> dict:
     uris = set()
     titles = set()
     uri_to_title = {}
+    chunk_uris = [((c.get("web") or {}).get("uri") or "").strip() or None for c in chunks]
+    supports = []
+    for sup in candidate.get("groundingMetadata", {}).get("groundingSupports", []) or []:
+        seg_text = ((sup.get("segment") or {}).get("text") or "")
+        idxs = [i for i in sup.get("groundingChunkIndices", []) or [] if isinstance(i, int) and 0 <= i < len(chunk_uris)]
+        linked = [chunk_uris[i] for i in idxs if chunk_uris[i]]
+        if seg_text and linked:
+            supports.append({"text": seg_text, "uris": linked})
     for chunk in chunks:
         web = chunk.get("web", {})
         uri = (web.get("uri") or "").strip()
@@ -244,7 +257,7 @@ def extract_grounding_info(candidate: dict) -> dict:
             titles.add(title)
         if uri and title:
             uri_to_title[uri] = title
-    return {"uris": uris, "titles": titles, "uri_to_title": uri_to_title}
+    return {"uris": uris, "titles": titles, "uri_to_title": uri_to_title, "supports": supports}
 
 
 def _parse_json_lenient(text_content: str) -> dict:
@@ -266,6 +279,14 @@ def _parse_json_lenient(text_content: str) -> dict:
             except json.JSONDecodeError as e:
                 last_err = e
     raise last_err
+
+
+class GeminiBudgetExhausted(RuntimeError):
+    """Raised when the per-run Gemini call budget is used up."""
+
+
+class GeminiFatalError(RuntimeError):
+    """Raised for errors a retry cannot fix (billing, auth, quota, bad request)."""
 
 
 def query_gemini_single_attempt(
@@ -301,6 +322,10 @@ def query_gemini_single_attempt(
         headers={"Content-Type": "application/json"},
     )
 
+    global _gemini_calls_made
+    if _gemini_calls_made >= MAX_GEMINI_CALLS_PER_RUN:
+        raise GeminiBudgetExhausted(f"Per-run budget of {MAX_GEMINI_CALLS_PER_RUN} Gemini calls reached.")
+    _gemini_calls_made += 1
     with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT_SECONDS) as resp:
         resp_body = resp.read().decode("utf-8")
         result = json.loads(resp_body)
@@ -351,8 +376,14 @@ def query_gemini(
             err_body = e.read().decode("utf-8", errors="replace")
             last_error = f"HTTP {e.code} ({model}): {err_body}"
             print(f"Warning: {last_error}", file=sys.stderr)
-            if e.code in (400, 404):
-                break
+            if e.code in NON_RETRYABLE_HTTP:
+                hint = {
+                    402: "Gemini prepaid credits are depleted: top up billing in Google AI Studio.",
+                    429: "Gemini quota or rate limit exhausted.",
+                    401: "Gemini API key rejected.",
+                    403: "Gemini API key lacks permission for this model.",
+                }.get(e.code, "Request rejected by the Gemini API.")
+                raise GeminiFatalError(f"{hint} Not retrying. {last_error}") from e
         except (json.JSONDecodeError, ValueError) as e:
             last_error = f"Response/JSON error ({model}, temp={temp}): {e}"
             print(f"Warning: {last_error}", file=sys.stderr)
@@ -362,6 +393,10 @@ def query_gemini(
             last_error = f"Network/timeout error ({model}, temp={temp}): {e}"
             print(f"Warning: {last_error}", file=sys.stderr)
             continue
+        except GeminiBudgetExhausted as e:
+            last_error = str(e)
+            print(f"Warning: {last_error}", file=sys.stderr)
+            break
         except Exception as e:
             last_error = str(e)
             print(f"Warning: Attempt failed ({model}): {e}", file=sys.stderr)
@@ -455,7 +490,65 @@ def _allowlist_for(sector: str, canonical_rules: dict) -> list[str]:
     return canonical_rules.get("allowedSourceDomains", [])
 
 
-def _is_source_verified(item: dict, canonical_rules: dict, grounding_info: dict | None) -> bool:
+def _norm_text(text: str) -> str:
+    text = (text or "").replace("\\", "").lower()
+    text = re.sub(r"[\"'‘’“”]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def attributed_source_uris(item: dict, grounding_info: dict | None) -> list[str]:
+    """Search-result URIs that Gemini's groundingSupports link to this item's headline.
+    This is Google's own attribution, so it does not depend on the model copying URLs correctly."""
+    headline = _norm_text(re.sub(r"\s*\[[A-Z ]+ZEROED\]", "", item.get("headline") or ""))
+    if len(headline) < 12:
+        return []
+    found = []
+    for sup in (grounding_info or {}).get("supports", []):
+        seg = _norm_text(sup["text"])
+        if headline in seg or (len(seg) >= 20 and seg in headline):
+            for uri in sup["uris"]:
+                if uri not in found:
+                    found.append(uri)
+    return found
+
+
+def _match_redirect_prefix(url: str, uris: set[str]) -> str | None:
+    """A model-copied redirect URL that was truncated still identifies its search result if it is a long,
+    unambiguous prefix of exactly one returned URI."""
+    if len(url) < 80:
+        return None
+    hits = [u for u in uris if u.startswith(url)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _is_source_verified(
+    item: dict, canonical_rules: dict, grounding_info: dict | None, taken: set[str] | None = None
+) -> bool:
+    """Verifies the model's cited sourceUrl; if that fails, falls back to the search result that Gemini's
+    groundingSupports attribute to the item's headline (skipping sources already used, per `taken`).
+    On fallback, sourceUrl is replaced with the attributed publisher URL."""
+    if _verify_cited_url(item, canonical_rules, grounding_info):
+        return True
+    if not canonical_rules.get("requireGroundedSourceUrl", True) or not grounding_info:
+        return False
+
+    allowlist = _allowlist_for(item.get("sector"), canonical_rules)
+    taken = taken or set()
+    for uri in attributed_source_uris(item, grounding_info):
+        resolved = grounding_info.get("redirects", {}).get(uri) or uri
+        host = urllib.parse.urlparse(resolved).netloc
+        if urllib.parse.urlparse(resolved).netloc.lower() == GROUNDING_REDIRECT_HOST:
+            host = grounding_info.get("uri_to_title", {}).get(uri, "")
+        if not _domain_matches(host, allowlist) or normalize_url(resolved) in taken:
+            continue
+        item["citedSourceUrl"] = item.get("sourceUrl")
+        item["sourceUrl"] = resolved
+        item["sourceAttribution"] = "groundingSupports"
+        return True
+    return False
+
+
+def _verify_cited_url(item: dict, canonical_rules: dict, grounding_info: dict | None) -> bool:
     """An item is verified only if its sourceUrl (a) is on the sector's domain allowlist and
     (b) when requireGroundedSourceUrl is set, is a page the model actually retrieved via Google Search."""
     url = (item.get("sourceUrl") or "").strip()
@@ -472,7 +565,9 @@ def _is_source_verified(item: dict, canonical_rules: dict, grounding_info: dict 
     # The model cited a grounding redirect URI directly: it must be one of the returned search results.
     if parsed.netloc.lower() == GROUNDING_REDIRECT_HOST:
         if url not in grounding_info.get("uris", set()):
-            return False
+            url = _match_redirect_prefix(url, grounding_info.get("uris", set()))
+            if not url:
+                return False
         resolved = grounding_info.get("redirects", {}).get(url)
         if resolved:
             item["sourceUrl"] = resolved
@@ -603,7 +698,7 @@ def validate_and_clamp_log_entry(
     for item in sector_feed:
         sector = item.get("sector")
         raw_val = float(item.get("delta", 0.0))
-        if not _is_source_verified(item, canonical_rules, grounding_info):
+        if not _is_source_verified(item, canonical_rules, grounding_info, taken=history_urls | seen_today):
             print(f"  Zeroed [{sector}]: unverified sourceUrl={item.get('sourceUrl')!r}", file=sys.stderr)
             _zero(item, "[UNVERIFIED SOURCE ZEROED]")
             continue
@@ -1000,7 +1095,71 @@ def run_dry_run_check(canonical_rules: dict):
     assert [i["originalDay"] for i in wk_v["weeklyHindsight"]["auditedItems"]] == [3]
     assert wk_v["reversionDelta"] == -canonical_rules["weeklyHindsightMaxReversionDelta"]
 
-    print("DRY RUN PASSED: caps, grounded sources, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
+    # groundingSupports attribution: the model's URL is unusable, but Google links the headline to a real result.
+    redir = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/" + "A" * 90
+    redir2 = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/" + "B" * 90
+    sup_grounding = {
+        "uris": {redir, redir2}, "titles": {"apnews.com", "reuters.com"},
+        "uri_to_title": {redir: "apnews.com", redir2: "reuters.com"},
+        "redirects": {redir: "https://apnews.com/article/real-story-0f9e8d", redir2: None},
+        "resolvedUrls": {"apnews.com/article/real-story-0f9e8d"}, "resolvedDomains": set(),
+        "supports": [
+            {"text": '"headline": "Senate passes permitting reform bill for data centers",', "uris": [redir]},
+            {"text": "Court blocks tariff order", "uris": [redir2]},
+        ],
+    }
+    att = {"sector": "ECON", "delta": 0.1, "headline": "Senate passes permitting reform bill for data centers",
+           "sourceUrl": "https://apnews.com/article/legislation-senate-permitting-a1b2c3d4e5f6"}
+    assert _is_source_verified(att, canonical_rules, sup_grounding) is True
+    assert att["sourceUrl"] == "https://apnews.com/article/real-story-0f9e8d" and att["sourceAttribution"] == "groundingSupports"
+    # Attribution falls back to the grounding title when the redirect could not be resolved.
+    att2 = {"sector": "LAW", "delta": 0.1, "headline": "Federal court blocks tariff order", "sourceUrl": "N/A"}
+    assert _is_source_verified(att2, canonical_rules, sup_grounding) is True and att2["sourceUrl"] == redir2
+    # A source already used today is skipped, and an unattributed headline stays unverified.
+    att3 = {"sector": "ECON", "delta": 0.1, "headline": "Senate passes permitting reform bill for data centers", "sourceUrl": "N/A"}
+    assert _is_source_verified(att3, canonical_rules, sup_grounding, taken={"apnews.com/article/real-story-0f9e8d"}) is False
+    att4 = {"sector": "POL", "delta": 0.1, "headline": "Something nobody searched for at all", "sourceUrl": "N/A"}
+    assert _is_source_verified(att4, canonical_rules, sup_grounding) is False
+    # Truncated-but-unambiguous redirect URL still matches its search result.
+    trunc = {"sector": "POL", "delta": 0.1, "headline": "x", "sourceUrl": redir[:-5]}
+    assert _is_source_verified(trunc, canonical_rules, sup_grounding) is True
+
+    # Billing/quota errors stop immediately (no retries); the per-run call budget is enforced.
+    global _gemini_calls_made
+    real_urlopen = urllib.request.urlopen
+    calls = {"n": 0}
+
+    def fake_402(*a, **k):
+        calls["n"] += 1
+        raise urllib.error.HTTPError("u", 402, "Payment Required", {}, __import__("io").BytesIO(b'{"error":"depleted"}'))
+
+    try:
+        urllib.request.urlopen = fake_402
+        _gemini_calls_made = 0
+        try:
+            query_gemini("k", "m", "s", "u")
+            raise AssertionError("402 should raise")
+        except GeminiFatalError as e:
+            assert "credits are depleted" in str(e)
+        assert calls["n"] == 1, f"402 was retried {calls['n']} times"
+
+        def fake_timeout(*a, **k):
+            calls["n"] += 1
+            raise TimeoutError("timed out")
+
+        urllib.request.urlopen = fake_timeout
+        calls["n"] = 0
+        _gemini_calls_made = MAX_GEMINI_CALLS_PER_RUN - 2
+        try:
+            query_gemini("k", "m", "s", "u")
+        except RuntimeError:
+            pass
+        assert calls["n"] == 2, f"budget allowed {calls['n']} calls, expected 2"
+    finally:
+        urllib.request.urlopen = real_urlopen
+        _gemini_calls_made = 0
+
+    print("DRY RUN PASSED: caps, grounded sources, groundingSupports attribution, spend guards, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
 
 
 def main():
@@ -1076,7 +1235,7 @@ Target Date: {target_date}
 
 Generate the telemetry record for Day {target_day} strictly adhering to:
 1. The 4-Prong Strict Scrutiny Gatekeeper (apply the 2014 test rigorously to the 7 structural sectors; MEME is exempt from Prong 1).
-2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; you MUST invoke Google Search using allowlisted domains such as site:bbc.com, site:apnews.com, site:theguardian.com, site:npr.org, site:cnbc.com, site:nature.com, site:space.com, site:variety.com; NEVER invent placeholder URLs or slugs like -a1b2c3d4e5f6; if no allowlisted search result exists for a slot, set sourceUrl to "N/A" and delta to 0.0).
+2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; you MUST invoke Google Search using allowlisted domains such as site:bbc.com, site:apnews.com, site:theguardian.com, site:npr.org, site:cnbc.com, site:nature.com, site:space.com, site:variety.com; NEVER invent placeholder URLs or slugs like -a1b2c3d4e5f6; if no allowlisted search result exists for a slot, set sourceUrl to "N/A" and delta to 0.0). Write each headline closely following the wording of the article you found, so it can be matched to its search result.
 3. The MEME sector vibe rubric and bounds (+/- 0.15% max per item, +/- 0.20% max net sector delta; cannot trigger TCE/TFE).
 4. The 1.5x Cascading Nonsense Policy Multiplier if applicable.
 5. Prong 2 (Causal Independence): do not re-score any development already listed under PREVIOUSLY SCORED ITEMS, including follow-up coverage of it; score only new, independent developments.
@@ -1092,10 +1251,19 @@ Generate the telemetry record for Day {target_day} strictly adhering to:
     for attempt in range(1, attempts + 1):
         base_temp = round((attempt - 1) * 0.2, 2)
         print(f"[Attempt {attempt}/{attempts}] Querying locked judge {judge_model} with Google Search grounding (base_temp={base_temp})...")
-        raw_entry, grounding_info = query_gemini(
-            api_key, judge_model, system_prompt, user_prompt, base_temperature=base_temp
-        )
+        try:
+            raw_entry, grounding_info = query_gemini(
+                api_key, judge_model, system_prompt, user_prompt, base_temperature=base_temp
+            )
+        except GeminiFatalError as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            print(f"Nothing was written; the next run will retry Day {target_day}.", file=sys.stderr)
+            sys.exit(1)
+        except RuntimeError as e:
+            print(f"Warning: {e}", file=sys.stderr)
+            break
         resolve_grounding_index(grounding_info)
+        print(f"Grounding supports: {len(grounding_info.get('supports', []))} attributed answer segments.")
         print("Gemini response received. Validating schema, grounded sources, and enforcing caps...")
 
         candidate = validate_and_clamp_log_entry(
@@ -1105,6 +1273,9 @@ Generate the telemetry record for Day {target_day} strictly adhering to:
         candidate["judgeModel"] = judge_model
         candidate["judgeModelVersion"] = grounding_info.get("modelVersion")
 
+        attributed = sum(1 for it in candidate["sectorFeed"] if it.get("sourceAttribution") == "groundingSupports")
+        if attributed:
+            print(f"Attributed {attributed} item(s) to their search result via groundingSupports (model URL was unusable).")
         share = candidate["verifiedItemCount"] / max(1, candidate["sourceItemCount"])
         print(f"Verified sources: {candidate['verifiedItemCount']}/{candidate['sourceItemCount']} ({share:.0%}, minimum {min_share:.0%}).")
         if share >= min_share:
@@ -1114,7 +1285,8 @@ Generate the telemetry record for Day {target_day} strictly adhering to:
 
     if validated_entry is None:
         print(
-            f"ERROR: No response met the {min_share:.0%} grounded-source minimum after {attempts} attempts. "
+            f"ERROR: No response met the {min_share:.0%} grounded-source minimum "
+            f"({_gemini_calls_made} Gemini call(s) made, budget {MAX_GEMINI_CALLS_PER_RUN}). "
             f"Nothing was written; the next run will retry Day {target_day}.",
             file=sys.stderr,
         )
