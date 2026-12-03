@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.6.0",
+  "schemaVersion": "2.7.0",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -85,7 +85,9 @@
     "historyLookbackDays": 7,
     "requireGroundedSourceUrl": true,
     "minVerifiedItemShare": 0.35,
-    "maxIngestionAttempts": 3
+    "maxIngestionAttempts": 3,
+    "gatherArticlesPerSector": 4,
+    "gatherAttemptsPerSector": 2
   },
   "objectivityAuditLog": [
     {
@@ -145,8 +147,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Joe / Engine Governance"
+    },
+    {
+      "date": "2026-12-03",
+      "changeSummary": "v2.7.0 two-stage gather/judge pipeline. Root cause of failures since Day 8: in a single combined call the judge frequently skipped Google Search and wrote fabricated articles (Days 8-13 sources on non-bot-blocking outlets all return 404). Stage 1 runs one search-only gather per sector and takes each article's source from Gemini's groundingSupports, never from model text. Stage 2 judges only those numbered candidates (no search tool) under the unchanged scoring rules, referencing them by candidateId; Python fills in sources. Gather prompts are now covered by promptTemplateSha256. Added gatherArticlesPerSector (4) and gatherAttemptsPerSector (2).",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
-  "engineSha256": "31097d9d9ee541ec18a686248ae16d05a0f9633964367e1fece467a4753103a5",
-  "promptTemplateSha256": "0482591ceff6e6aa4d062b85c7cd6107070e145aa7007da23066eea3a3388301"
+  "engineSha256": "6d491d557ef778add119563abf638e31a28c5b36d0388fbff368751d0d455487",
+  "promptTemplateSha256": "41a47069e8b5a7c983c4e1bac0793e2589ebc23517761cfadd692dd594a09a53"
 }

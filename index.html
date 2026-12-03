@@ -706,7 +706,7 @@
       <div class="brand-title">
         <div>
           <h1>THE PICARD INDEX <span style="color:var(--text-muted)">//</span> TEMPORAL PARITY</h1>
-          <div class="sub">8-SECTOR NEUTRAL WIRE & CULTURE AGGREGATOR • ANTI-TAMPER ENGINE LOCK v2.6.0</div>
+          <div class="sub">8-SECTOR NEUTRAL WIRE & CULTURE AGGREGATOR • ANTI-TAMPER ENGINE LOCK v2.7.0</div>
         </div>
       </div>
 
@@ -809,7 +809,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--prime-green)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             TIMELINE VITAL STATS
           </span>
-          <span class="badge badge-purple" id="activeWindowBadge">LOCK v2.6.0</span>
+          <span class="badge badge-purple" id="activeWindowBadge">LOCK v2.7.0</span>
         </div>
 
         <div class="vitals-grid">
@@ -832,7 +832,7 @@
         </div>
 
         <div style="background: rgba(179,102,255,0.03); border: 1px solid var(--border-accent); padding: 0.4rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-family: var(--font-mono);">
-          <div style="color: var(--meme-purple); font-weight: bold; margin-bottom: 0.1rem;">ENGINE LOCK v2.6.0</div>
+          <div style="color: var(--meme-purple); font-weight: bold; margin-bottom: 0.1rem;">ENGINE LOCK v2.7.0</div>
           <div style="color: var(--text-muted); font-size: 0.65rem;" id="windowStatusDetail">8 Balanced Sectors (incl. LAW & MEME wildcard). 7-Day TCE Convergence Window & ECDSA P-256 provenance active.</div>
         </div>
       </div>
@@ -1111,9 +1111,9 @@
           If an event dissolved, was stayed by a court, or proved to be non-binding posturing, the engine applies a bounded <strong>Reversion Adjustment</strong> (capped at <strong>+/-0.30%</strong>) and publishes the recorded itemized reasoning directly in the public dashboard ledger.
         </p>
 
-        <div class="about-subtitle">5. Anti-Tampering Engine Lock v2.6.0</div>
+        <div class="about-subtitle">5. Anti-Tampering Engine Lock v2.7.0</div>
         <p>
-          All scoring rules, caps, domain allowlists, TCE window multipliers, prongs, and weekly hindsight parameters are cryptographically sealed in <code>engine_lock.json</code> using SHA-256 (<code>79fd42dad89b5afb...</code>) alongside a prompt template lock (<code>22307cbd074fc7db...</code>), and signed per-run with ECDSA P-256 (<code>attestation.json</code>). Any manual alteration or prompt tampering immediately fails both CI/CD and in-browser provenance verification.
+          All scoring rules, caps, domain allowlists, TCE window multipliers, prongs, and weekly hindsight parameters are cryptographically sealed in <code>engine_lock.json</code> using SHA-256 (<code>6d491d557ef778ad...</code>) alongside a prompt template lock covering both the judge and the per-sector news-gathering prompts (<code>41a47069e8b5a7c9...</code>), and signed per-run with ECDSA P-256 (<code>attestation.json</code>). Any manual alteration or prompt tampering immediately fails both CI/CD and in-browser provenance verification.
         </p>
 
         <div class="about-subtitle">6. Event Types, Windows &amp; Acronyms</div>
@@ -1148,6 +1148,18 @@
       </div>
 
       <div class="about-section" style="max-height: 60vh; overflow-y: auto; padding-right: 0.5rem;">
+        <div style="border-left: 3px solid var(--prime-green); padding-left: 0.75rem; margin-bottom: 0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--prime-green); font-family:var(--font-mono); font-size:0.85rem;">VERSION 2.7.0</strong>
+            <span class="badge badge-dim">2026-12-03</span>
+          </div>
+          <ul style="padding-left:1rem; margin-top:0.3rem; font-size:0.78rem;">
+            <li><strong>Two-Stage Gather &amp; Judge</strong>: Each run first searches each sector separately and keeps only articles Google's own search records tie to an allowlisted outlet. The judge then scores only those numbered candidates and never writes links.</li>
+            <li><strong>Root Cause Fixed</strong>: In the old single-call design the model often skipped searching and invented articles; sources for Days 8&ndash;13 on outlets that can be checked return 404. Those entries remain in the record unchanged.</li>
+            <li><strong>Anti-Tamper Lock v2.7.0</strong>: <code>engineSha256</code> <code>6d491d557ef778ad...</code>; <code>promptTemplateSha256</code> <code>41a47069e8b5a7c9...</code> now also covers the gather prompts.</li>
+          </ul>
+        </div>
+
         <div style="border-left: 3px solid var(--pfa-gold); padding-left: 0.75rem; margin-bottom: 0.75rem;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="color:var(--pfa-gold); font-family:var(--font-mono); font-size:0.85rem;">VERSION 2.6.0</strong>

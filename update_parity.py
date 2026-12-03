@@ -18,12 +18,13 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-ENGINE_VERSION = "v2.6.0"
+ENGINE_VERSION = "v2.7.0"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
-# Hard ceiling on grounded Gemini calls per run (each one is billed), across all retries.
-MAX_GEMINI_CALLS_PER_RUN = 5
+# Hard ceiling on Gemini calls per run (each one is billed), across all retries:
+# 8 sector gathers x 2 attempts + up to 3 judge attempts, plus headroom.
+MAX_GEMINI_CALLS_PER_RUN = 20
 # HTTP statuses that will not succeed on retry (auth, billing, quota): stop immediately.
 NON_RETRYABLE_HTTP = {400, 401, 402, 403, 404, 429}
 _gemini_calls_made = 0
@@ -36,10 +37,15 @@ EVENT_TYPE_ALIASES = {
 
 
 def compute_prompt_template_sha256(canonical_rules: dict) -> str:
-    """Computes a deterministic SHA-256 hash of build_system_rules_prompt() across both audit modes."""
+    """Computes a deterministic SHA-256 hash of the judge prompt (both audit modes) and every sector's
+    gather prompt, so changing how evidence is gathered is as visible as changing how it is judged."""
     daily_prompt = build_system_rules_prompt(canonical_rules, is_weekly_audit=False, target_day=1)
     weekly_prompt = build_system_rules_prompt(canonical_rules, is_weekly_audit=True, target_day=7)
-    combined = f"DAILY:\n{daily_prompt}\n---\nWEEKLY:\n{weekly_prompt}"
+    gather_prompts = "\n".join(
+        build_gather_prompt(canonical_rules, sector, "START", "END")
+        for sector in canonical_rules.get("requiredSectors", [])
+    )
+    combined = f"DAILY:\n{daily_prompt}\n---\nWEEKLY:\n{weekly_prompt}\n---\nGATHER:\n{gather_prompts}"
     return hashlib.sha256(combined.encode("utf-8")).hexdigest()
 
 
@@ -129,7 +135,7 @@ You must populate the "weeklyHindsight" object:
 """
 
     return f"""You are the autonomous telemetry engine for The Picard Index (Temporal Parity & Reality Audit).
-Your role is to ingest the past 24 hours of global news, evaluate it under strict temporal audit rules, and produce the next day's telemetry entry in valid JSON format.
+Your role is to evaluate the CANDIDATE ARTICLES that Python gathered from Google Search for the past 24 hours, judge them under strict temporal audit rules, and produce the next day's telemetry entry in valid JSON format.
 
 --- CANONICAL ENGINE RULES (LOCKED {ENGINE_VERSION}) ---
 - Sovereign Anchor: Picard's Final Act (PFA) on 2026-10-28 set a non-repeatable dynamic sovereign baseline at {pfa_base}%.
@@ -141,14 +147,14 @@ Your role is to ingest the past 24 hours of global news, evaluate it under stric
 {weekly_instructions}
 --- 4-PRONG STRICT SCRUTINY GATEKEEPER ---
 Any candidate attempting to bypass the +/-{daily_cap}% daily cap (Temporal Convergence Event "TCE" +{tce_lo}% to +{tce_hi}%, or Temporal Fracture Event "TFE" {tfe_lo}% to {tfe_hi}%) MUST CLEAR ALL FOUR PRONGS. Failing even one prong downgrades the event to capped daily scoring (<= +/-{daily_cap}%) or 0.0%.
-A TCE/TFE day must also name the single triggering structural sector ("eventSector", never MEME), your judged magnitude ("eventDelta", which Python clamps to the locked range), and at least {min_event_sources} "eventSourceUrls" from different allowlisted outlets that appear in your search results. Otherwise Python downgrades it to a STANDARD_DAY:
+A TCE/TFE day must also name the single triggering structural sector ("eventSector", never MEME), your judged magnitude ("eventDelta", which Python clamps to the locked range), and at least {min_event_sources} "eventSourceIds" (candidateIds from different outlets) confirming it. Otherwise Python downgrades it to a STANDARD_DAY:
 1. Prong 1 — The 2014 Test (Baseline Survival Filter): Would this qualify as normal constitutional governance, routine election turnover, standard court procedure, or ordinary market fluctuation in 2014? If yes -> automatic 0.0% (no bonus points for baseline survival; no panic multiplier for routine political friction). NOTE: MEME is EXEMPT from Prong 1 because meme/internet culture is inherently fickle and 2014 memes are not valid today.
 2. Prong 2 — Causal Independence (No Double-Counting): Is this an independent structural catalyst or rupture, or merely a predictable second-order reaction to an already-scored event?
 3. Prong 3 — Irreversible Structural Permanence: Does it enact binding law, permanent structural reform, or irreversible systemic fallout—rather than a committee vote, PR pledge, temporary executive order, or 24-hour outrage cycle?
 4. Prong 4 — Multi-Outlet Empirical Verification: Confirmed across 2+ independent major neutral tier-1 outlets with measurable real-world impact.
 
 --- 8-SECTOR NEUTRAL WIRE & CULTURE AGGREGATOR ---
-You must evaluate and cite at least 2 verified headlines per sector (at least 16 items total in sectorFeed), each with an exact "sourceUrl" from the verified domain allowlists:
+Score at least 2 candidates per sector where at least 2 exist (all of them if fewer). Candidates come only from the verified domain allowlists:
 - Structural Sectors (POL, ECON, TECH, SOC, GLOB, SCI, LAW) allowed domains: {allowed_domains}
 - MEME Sector (Pop & Internet Culture — well-regulated wildcard driven by timeline vibes):
   - Exempt from Prong 1 (2014 Test). Score positive vibes (+0.01 to +{meme_cap}) for unifying cultural moments/milestones, negative vibes (-0.01 to -{meme_cap}) for toxic slop/dystopian absurdity, or 0.0 for fleeting noise.
@@ -156,9 +162,11 @@ You must evaluate and cite at least 2 verified headlines per sector (at least 16
   - MEME allowed domains: {allowed_meme_domains}
 
 --- SOURCE INTEGRITY (ENFORCED BY PYTHON) ---
-- Every sourceUrl MUST be the exact URL of a page returned by your Google Search results. Never construct, guess, template or shorten a URL.
-- Python resolves your search results and zeroes any item whose sourceUrl is not among them.
-- Python also zeroes any item whose sourceUrl was already scored in the trailing window listed under PREVIOUSLY SCORED ITEMS (Prong 2: no double-counting).
+- You may score ONLY articles from the CANDIDATE ARTICLES list in the user message. Python found each one through Google Search and attached its source from Google's own search records.
+- Reference each scored article by its "candidateId". Never write URLs; Python fills in the source from the candidateId.
+- An item with an unknown candidateId scores 0. Each candidate may be scored once.
+- Candidates already scored in the trailing window (PREVIOUSLY SCORED ITEMS) were removed before you see the list (Prong 2: no double-counting); do not score follow-up coverage of those developments either.
+- If a sector has no candidates, omit it; Python records it as having no verified coverage.
 
 --- REQUIRED JSON OUTPUT SCHEMA ---
 Output ONLY a single valid JSON object representing the new log entry with EXACTLY these fields:
@@ -169,7 +177,7 @@ Output ONLY a single valid JSON object representing the new log entry with EXACT
   "eventType": "STANDARD_DAY" | "TCE" | "TFE",
   "eventSector": <null, or the triggering structural sector for a TCE/TFE>,
   "eventDelta": <null, or float: your judged TCE/TFE magnitude>,
-  "eventSourceUrls": [<empty, or {min_event_sources}+ exact search-result URLs from different outlets confirming the TCE/TFE>],
+  "eventSourceIds": [<empty, or {min_event_sources}+ candidateIds from different outlets confirming the TCE/TFE>],
   "strictScrutiny": {{
     "prong1_2014TestPassed": false,
     "prong2_causalIndependence": false,
@@ -186,22 +194,7 @@ Output ONLY a single valid JSON object representing the new log entry with EXACT
   "realignment": [<array of positive items: "+X.XX% [SECTOR] Headline — (Source: Wire)">],
   "anomalies": [<array of negative items: "-X.XX% [SECTOR] Headline — (Source: Wire)">],
   "sectorFeed": [
-    {{ "sector": "POL", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "POL", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "ECON", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "ECON", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "TECH", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "TECH", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "SOC", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "SOC", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "GLOB", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "GLOB", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "SCI", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "SCI", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "LAW", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "LAW", "delta": <float>, "headline": "<text>", "source": "<wire>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "MEME", "delta": <float between -{meme_cap} and +{meme_cap}>, "headline": "<text>", "source": "<outlet>", "sourceUrl": "<https://...>" }},
-    {{ "sector": "MEME", "delta": <float between -{meme_cap} and +{meme_cap}>, "headline": "<text>", "source": "<outlet>", "sourceUrl": "<https://...>" }}
+    {{ "candidateId": "<id from CANDIDATE ARTICLES, e.g. POL-1>", "sector": "<that candidate's sector>", "delta": <float; MEME items between -{meme_cap} and +{meme_cap}>, "headline": "<the candidate's headline>" }}
   ],
   "skepticAudit": "<text: detailed strict scrutiny analysis explaining why events passed or failed prongs>",
   "forecast": "<text: concise synthesis and outlook relative to the {pfa_base}% Picard Standard baseline>",
@@ -289,93 +282,72 @@ class GeminiFatalError(RuntimeError):
     """Raised for errors a retry cannot fix (billing, auth, quota, bad request)."""
 
 
-def query_gemini_single_attempt(
+def gemini_generate(
     api_key: str,
     model: str,
-    system_prompt: str,
-    user_prompt: str,
-    use_json_mime: bool = False,
+    prompt: str,
+    *,
+    system_instruction: str | None = None,
+    search: bool = False,
+    json_mode: bool = False,
     temperature: float = 0.0,
-) -> tuple[dict, dict]:
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+) -> tuple[str, dict]:
+    """One Gemini generateContent call. Returns (response text, grounding info).
+    The API key travels in a header, not the URL."""
+    global _gemini_calls_made
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     generation_config = {"temperature": temperature}
-    if use_json_mime:
+    if json_mode:
+        # Only valid without the googleSearch tool.
         generation_config["responseMimeType"] = "application/json"
-
     payload = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": system_prompt},
-                    {"text": user_prompt}
-                ]
-            }
-        ],
-        "tools": [{"googleSearch": {}}],
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": generation_config,
     }
+    if system_instruction:
+        payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+    if search:
+        payload["tools"] = [{"googleSearch": {}}]
 
-    req_data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
         url,
-        data=req_data,
-        headers={"Content-Type": "application/json"},
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
     )
-
-    global _gemini_calls_made
     if _gemini_calls_made >= MAX_GEMINI_CALLS_PER_RUN:
         raise GeminiBudgetExhausted(f"Per-run budget of {MAX_GEMINI_CALLS_PER_RUN} Gemini calls reached.")
     _gemini_calls_made += 1
     with urllib.request.urlopen(req, timeout=GEMINI_TIMEOUT_SECONDS) as resp:
-        resp_body = resp.read().decode("utf-8")
-        result = json.loads(resp_body)
+        result = json.loads(resp.read().decode("utf-8"))
 
     try:
         candidate = result["candidates"][0]
         parts = candidate["content"]["parts"]
-        text_content = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
-        if not text_content.strip():
-            raise ValueError("Empty text content in Gemini response")
+        text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
     except (KeyError, IndexError) as e:
-        raise ValueError(f"Malformed Gemini API response: {result}") from e
+        raise ValueError(f"Malformed Gemini API response: {json.dumps(result)[:500]}") from e
+    if not text.strip():
+        raise ValueError("Empty text content in Gemini response")
 
-    grounding_info = extract_grounding_info(candidate)
-    grounding_info["modelVersion"] = result.get("modelVersion") or model
-    return _parse_json_lenient(text_content), grounding_info
+    info = extract_grounding_info(candidate)
+    info["modelVersion"] = result.get("modelVersion") or model
+    return text, info
 
 
-def query_gemini(
-    api_key: str, model: str, system_prompt: str, user_prompt: str, base_temperature: float = 0.0
-) -> tuple[dict, dict]:
-    """Queries ONLY the locked judge model. There is deliberately no fallback to other models:
-    a different model is a different judge, so changing it requires an audited engine lock change."""
-    last_error = None
-    last_empty_grounding = None
-    temps = [
-        round(base_temperature, 2),
-        min(0.6, round(base_temperature + 0.15, 2)),
-        min(0.8, round(base_temperature + 0.3, 2)),
-    ]
-    # googleSearch tool use does not support responseMimeType='application/json';
-    # retry on JSONDecodeError, empty/missing parts, or 0 grounding search URIs.
-    for temp in temps:
+def call_gemini_with_retries(label: str, temperatures: list[float], attempt_fn):
+    """Runs attempt_fn(temperature) until it returns a value. Retries transient failures (timeouts, bad JSON,
+    empty answers, or attempt_fn returning None); stops at once on billing/auth/quota errors or budget exhaustion.
+    Returns None if every attempt came back empty or failed transiently."""
+    for temp in temperatures:
         try:
-            print(f"Attempting query with locked judge model={model}, temperature={temp}...")
-            parsed, grounding_info = query_gemini_single_attempt(
-                api_key, model, system_prompt, user_prompt, use_json_mime=False, temperature=temp
-            )
-            if not grounding_info.get("uris"):
-                last_empty_grounding = (parsed, grounding_info)
-                print(
-                    f"Warning: {model} (temp={temp}) returned 0 grounding search-result URIs; retrying...",
-                    file=sys.stderr,
-                )
-                continue
-            return parsed, grounding_info
+            print(f"  [{label}] Gemini call (temperature={temp})...")
+            result = attempt_fn(temp)
+            if result is not None:
+                return result
+            print(f"  [{label}] attempt produced nothing usable; retrying.", file=sys.stderr)
         except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")
-            last_error = f"HTTP {e.code} ({model}): {err_body}"
-            print(f"Warning: {last_error}", file=sys.stderr)
+            body = e.read().decode("utf-8", errors="replace")
+            err = f"HTTP {e.code}: {body[:400]}"
             if e.code in NON_RETRYABLE_HTTP:
                 hint = {
                     402: "Gemini prepaid credits are depleted: top up billing in Google AI Studio.",
@@ -383,33 +355,151 @@ def query_gemini(
                     401: "Gemini API key rejected.",
                     403: "Gemini API key lacks permission for this model.",
                 }.get(e.code, "Request rejected by the Gemini API.")
-                raise GeminiFatalError(f"{hint} Not retrying. {last_error}") from e
-        except (json.JSONDecodeError, ValueError) as e:
-            last_error = f"Response/JSON error ({model}, temp={temp}): {e}"
-            print(f"Warning: {last_error}", file=sys.stderr)
-            continue
-        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
-            # Transient network/timeout failures retry against the same locked model.
-            last_error = f"Network/timeout error ({model}, temp={temp}): {e}"
-            print(f"Warning: {last_error}", file=sys.stderr)
-            continue
-        except GeminiBudgetExhausted as e:
-            last_error = str(e)
-            print(f"Warning: {last_error}", file=sys.stderr)
-            break
-        except Exception as e:
-            last_error = str(e)
-            print(f"Warning: Attempt failed ({model}): {e}", file=sys.stderr)
-            break
+                raise GeminiFatalError(f"{hint} Not retrying. {err}") from e
+            print(f"  [{label}] Warning: {err}", file=sys.stderr)
+        except (json.JSONDecodeError, ValueError, TimeoutError, urllib.error.URLError, ConnectionError) as e:
+            print(f"  [{label}] Warning: {type(e).__name__}: {e}", file=sys.stderr)
+    return None
 
-    if last_empty_grounding is not None:
-        return last_empty_grounding
 
-    raise RuntimeError(
-        f"Locked judge model '{model}' failed; no fallback is permitted. "
-        f"If the model was retired, change judgeModel in engine_lock.json via an Objectivity Audit. "
-        f"Last error: {last_error}"
-    )
+# --- Stage 1: gather real articles (search only, no judging) -----------------------------------------------
+
+SECTOR_DESCRIPTIONS = {
+    "POL": "political and executive governance: legislatures, executives, elections, government policy",
+    "ECON": "economics and markets: central banks, inflation, trade, employment, major company results",
+    "TECH": "technology and AI: AI, semiconductors, cybersecurity, major platform and infrastructure news",
+    "SOC": "society and culture: public health, education, labor, civil society, demographics",
+    "GLOB": "global and geopolitical affairs: diplomacy, conflicts, alliances, international agreements",
+    "SCI": "science and environment: research results, space missions, climate, energy, ecology",
+    "LAW": "law and constitutional guardrails: court rulings, judicial review, international tribunals, rule of law",
+    "MEME": "pop and internet culture: viral trends, entertainment and box office milestones, online culture",
+}
+
+
+def build_gather_prompt(rules: dict, sector: str, start_date: str, end_date: str) -> str:
+    per_sector = int(rules.get("gatherArticlesPerSector", 4))
+    domains = ", ".join(_allowlist_for(sector, rules))
+    return f"""Use Google Search to find up to {per_sector} distinct news articles published between {start_date} and {end_date} about {SECTOR_DESCRIPTIONS[sector]}.
+Only use articles from these outlets: {domains}.
+Answer with one line per article, in exactly this form and nothing else:
+<headline as published> | <outlet domain>
+Do not write URLs, commentary, or numbering. Skip articles outside the date range. If you find none, answer NONE."""
+
+
+def candidates_from_gather(text: str, info: dict, sector: str, rules: dict, exclude: set[str]) -> list[dict]:
+    """Turns a gather answer into candidate articles. Each line's source comes from Gemini's groundingSupports
+    (Google's own attribution of that line to search results), never from text the model wrote."""
+    allowlist = _allowlist_for(sector, rules)
+    used = set(exclude)
+    out = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip().strip("-*• ").strip()
+        if not line or line.upper() == "NONE":
+            continue
+        headline = line.rsplit(" | ", 1)[0].strip() if " | " in line else line
+        if len(headline) < 12:
+            continue
+        for uri in attributed_source_uris({"headline": headline}, info):
+            resolved = info.get("redirects", {}).get(uri) or uri
+            host = urllib.parse.urlparse(resolved).netloc
+            if host.lower() == GROUNDING_REDIRECT_HOST:
+                host = info.get("uri_to_title", {}).get(uri, "")
+            norm = normalize_url(resolved)
+            if not _domain_matches(host, allowlist) or norm in used:
+                continue
+            used.add(norm)
+            bare = host.lower().split(":")[0]
+            out.append({"sector": sector, "headline": headline, "url": resolved,
+                        "outlet": bare[4:] if bare.startswith("www.") else bare})
+            break
+    return out
+
+
+def gather_sector(api_key: str, model: str, rules: dict, sector: str, start: str, end: str,
+                  exclude: set[str]) -> tuple[list[dict], dict]:
+    prompt = build_gather_prompt(rules, sector, start, end)
+    attempts = int(rules.get("gatherAttemptsPerSector", 2))
+    last_info = {"uris": set(), "titles": set(), "uri_to_title": {}, "supports": []}
+
+    def attempt(temp):
+        nonlocal last_info
+        text, info = gemini_generate(api_key, model, prompt, search=True, temperature=temp)
+        resolve_grounding_index(info)
+        last_info = info
+        if not info.get("uris"):
+            print(f"  [{sector}] model answered without searching (0 search results).", file=sys.stderr)
+            return None
+        cands = candidates_from_gather(text, info, sector, rules, exclude)
+        print(f"  [{sector}] {len(info['uris'])} search results, {len(info.get('supports', []))} attributed lines, "
+              f"{len(cands)} usable allowlisted articles.")
+        return cands or None
+
+    temps = [round(0.0 + 0.3 * i, 2) for i in range(attempts)]
+    cands = call_gemini_with_retries(sector, temps, attempt)
+    return (cands or []), last_info
+
+
+def merge_grounding(infos: list[dict]) -> dict:
+    merged = {"uris": set(), "titles": set(), "uri_to_title": {}, "redirects": {},
+              "resolvedUrls": set(), "resolvedDomains": set(), "supports": []}
+    for info in infos:
+        for key in ("uris", "titles", "resolvedUrls", "resolvedDomains"):
+            merged[key] |= set(info.get(key, set()))
+        merged["uri_to_title"].update(info.get("uri_to_title", {}))
+        merged["redirects"].update(info.get("redirects", {}))
+        merged["supports"].extend(info.get("supports", []))
+    return merged
+
+
+def gather_all_candidates(api_key: str, model: str, rules: dict, start: str, end: str,
+                          exclude: set[str]) -> tuple[list[dict], dict]:
+    """Runs one search-only gather per sector (4 at a time) and numbers the results as candidateIds."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    sectors = rules.get("requiredSectors", list(SECTOR_DESCRIPTIONS))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda s: gather_sector(api_key, model, rules, s, start, end, exclude), sectors))
+
+    candidates, infos, seen = [], [], set(exclude)
+    for sector, (cands, info) in zip(sectors, results):
+        infos.append(info)
+        n = 0
+        for c in cands:
+            norm = normalize_url(c["url"])
+            if norm in seen:
+                continue
+            seen.add(norm)
+            n += 1
+            c["candidateId"] = f"{sector}-{n}"
+            candidates.append(c)
+    return candidates, merge_grounding(infos)
+
+
+def apply_candidate_ids(entry: dict, candidates: list[dict], rules: dict) -> None:
+    """Fills each judged item's source from its candidateId. Unknown ids get no source (and are zeroed by the
+    validator). Sectors with no judged items get a zero placeholder so the 8-sector feed stays complete."""
+    by_id = {c["candidateId"]: c for c in candidates}
+    feed = []
+    for item in entry.get("sectorFeed") or []:
+        if not isinstance(item, dict):
+            continue
+        c = by_id.get(str(item.get("candidateId", "")).strip())
+        if c:
+            item["sector"] = c["sector"]
+            item["sourceUrl"] = c["url"]
+            item["source"] = c["outlet"]
+            item["headline"] = item.get("headline") or c["headline"]
+        else:
+            item["sourceUrl"] = ""
+            item["source"] = item.get("source") or "unknown"
+        feed.append(item)
+    present = {i.get("sector") for i in feed}
+    for sector in rules.get("requiredSectors", []):
+        if sector not in present:
+            feed.append({"sector": sector, "delta": 0.0, "candidateId": None, "source": None, "sourceUrl": "",
+                         "headline": "No verified coverage found in today's search"})
+    entry["sectorFeed"] = feed
+    entry["eventSourceUrls"] = [by_id[i]["url"] for i in (entry.get("eventSourceIds") or []) if i in by_id]
 
 
 def _domain_matches(host: str, allowlist: list[str]) -> bool:
@@ -1129,37 +1219,119 @@ def run_dry_run_check(canonical_rules: dict):
     real_urlopen = urllib.request.urlopen
     calls = {"n": 0}
 
+    def gen(temp):
+        text, _ = gemini_generate("k", "m", "p", temperature=temp)
+        return text
+
     def fake_402(*a, **k):
         calls["n"] += 1
         raise urllib.error.HTTPError("u", 402, "Payment Required", {}, __import__("io").BytesIO(b'{"error":"depleted"}'))
+
+    def fake_timeout(*a, **k):
+        calls["n"] += 1
+        raise TimeoutError("timed out")
+
+    class FakeResp:
+        def __init__(self, body):
+            self.body = body
+        def read(self):
+            return self.body
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    sent = {}
+
+    def fake_ok(req, timeout=None):
+        calls["n"] += 1
+        sent["url"], sent["headers"] = req.full_url, dict(req.header_items())
+        return FakeResp(json.dumps({"candidates": [{"content": {"parts": [{"text": "hello"}]}}]}).encode())
 
     try:
         urllib.request.urlopen = fake_402
         _gemini_calls_made = 0
         try:
-            query_gemini("k", "m", "s", "u")
+            call_gemini_with_retries("T", [0.0, 0.1, 0.2], gen)
             raise AssertionError("402 should raise")
         except GeminiFatalError as e:
             assert "credits are depleted" in str(e)
         assert calls["n"] == 1, f"402 was retried {calls['n']} times"
 
-        def fake_timeout(*a, **k):
-            calls["n"] += 1
-            raise TimeoutError("timed out")
-
         urllib.request.urlopen = fake_timeout
         calls["n"] = 0
         _gemini_calls_made = MAX_GEMINI_CALLS_PER_RUN - 2
         try:
-            query_gemini("k", "m", "s", "u")
-        except RuntimeError:
+            call_gemini_with_retries("T", [0.0, 0.1, 0.2], gen)
+            raise AssertionError("budget should raise")
+        except GeminiBudgetExhausted:
             pass
         assert calls["n"] == 2, f"budget allowed {calls['n']} calls, expected 2"
+
+        urllib.request.urlopen = fake_ok
+        _gemini_calls_made = 0
+        assert call_gemini_with_retries("T", [0.0], gen) == "hello"
+        assert "key=" not in sent["url"] and sent["headers"].get("X-goog-api-key") == "k", "API key must go in a header"
     finally:
         urllib.request.urlopen = real_urlopen
         _gemini_calls_made = 0
 
-    print("DRY RUN PASSED: caps, grounded sources, groundingSupports attribution, spend guards, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
+    # Two-stage pipeline: gather lines are attributed to search results via groundingSupports only.
+    r1 = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/" + "R" * 90
+    r2 = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/" + "S" * 90
+    r3 = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/" + "T" * 90
+    g_info = {
+        "uris": {r1, r2, r3}, "titles": {"apnews.com", "example-blog.com", "bbc.com"},
+        "uri_to_title": {r1: "apnews.com", r2: "example-blog.com", r3: "bbc.com"},
+        "redirects": {r1: "https://apnews.com/article/senate-budget-deal-9f8e7d", r2: "https://example-blog.com/post", r3: None},
+        "resolvedUrls": {"apnews.com/article/senate-budget-deal-9f8e7d", "example-blog.com/post"},
+        "resolvedDomains": set(),
+        "supports": [
+            {"text": "Senate reaches bipartisan budget deal to avert shutdown | apnews.com", "uris": [r1]},
+            {"text": "Lawmakers trade barbs over spending plan | example-blog.com", "uris": [r2]},
+            {"text": "Parliament approves new election law after long debate | bbc.com", "uris": [r3]},
+        ],
+    }
+    g_text = "\n".join([
+        "Senate reaches bipartisan budget deal to avert shutdown | apnews.com",
+        "Lawmakers trade barbs over spending plan | example-blog.com",
+        "Governor resigns amid scandal | reuters.com",
+        "Parliament approves new election law after long debate | bbc.com",
+    ])
+    cands = candidates_from_gather(g_text, g_info, "POL", canonical_rules, exclude=set())
+    assert [c["url"] for c in cands] == ["https://apnews.com/article/senate-budget-deal-9f8e7d", r3], cands
+    assert cands[0]["outlet"] == "apnews.com" and cands[1]["outlet"] == "bbc.com"
+    # Unattributed lines (no search record) and non-allowlisted outlets never become candidates;
+    # sources already scored in the trailing window are excluded.
+    assert candidates_from_gather(g_text, g_info, "POL", canonical_rules,
+                                  exclude={"apnews.com/article/senate-budget-deal-9f8e7d"})[0]["url"] == r3
+
+    for n, c in enumerate(cands, 1):
+        c["candidateId"] = f"POL-{n}"
+    judged = {"sectorFeed": [
+        {"candidateId": "POL-1", "sector": "ECON", "delta": 0.2, "headline": "Senate reaches bipartisan budget deal"},
+        {"candidateId": "POL-9", "sector": "POL", "delta": 0.2, "headline": "Invented story",
+         "sourceUrl": "https://apnews.com/article/made-up"},
+    ], "eventSourceIds": ["POL-1", "POL-7"]}
+    apply_candidate_ids(judged, cands, canonical_rules)
+    assert judged["sectorFeed"][0]["sector"] == "POL" and judged["sectorFeed"][0]["sourceUrl"].startswith("https://apnews.com/article/senate")
+    assert judged["sectorFeed"][1]["sourceUrl"] == "", "unknown candidateId must lose any model-written URL"
+    assert {i["sector"] for i in judged["sectorFeed"]} >= set(canonical_rules["requiredSectors"])
+    assert judged["eventSourceUrls"] == [cands[0]["url"]]
+    pipe = fresh(sectorFeed=judged["sectorFeed"], eventSourceIds=[], strictScrutiny=pristine_sample["strictScrutiny"])
+    pipe_v = validate_and_clamp_log_entry(pipe, prev_log, canonical_rules, grounding_info=g_info)
+    assert pipe_v["verifiedItemCount"] == 1 and pipe_v["sectorFeed"][0]["delta"] == 0.2
+    assert pipe_v["sectorFeed"][1]["delta"] == 0.0 and pipe_v["delta"] == 0.2
+
+    # Every sector has a gather prompt, and it is part of the locked prompt hash.
+    for sector in canonical_rules["requiredSectors"]:
+        gp = build_gather_prompt(canonical_rules, sector, "2026-12-01", "2026-12-02")
+        assert "Google Search" in gp and "Do not write URLs" in gp
+    tweaked = json.loads(json.dumps(canonical_rules))
+    tweaked["gatherArticlesPerSector"] = int(canonical_rules.get("gatherArticlesPerSector", 4)) + 1
+    assert compute_prompt_template_sha256(tweaked) != compute_prompt_template_sha256(canonical_rules)
+
+    print("DRY RUN PASSED: caps, grounded sources, two-stage gather/judge candidate mapping, groundingSupports attribution, spend guards, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
 
 
 def main():
@@ -1223,73 +1395,88 @@ def main():
     lookback = int(canonical_rules.get("historyLookbackDays", 7))
     history, history_urls = build_history_context(logs, target_day, lookback)
 
-    audit_req = ""
-    if is_weekly_audit:
-        audit_req = f"""6. Perform the 7-day WEEKLY HINDSIGHT AUDIT (Cycle {target_day // 7}). Audit the structural items (excluding MEME) listed below for Days {target_day - 6} to {target_day - 1} against Prong 3 (Irreversible Structural Permanence) with explicit hindsight verdicts and reasoned adjustment deltas.
-"""
+    try:
+        # Stage 1: gather real articles. Sources come from Google's search records, never from model text.
+        print(f"Stage 1: gathering candidate articles per sector ({latest_log['date']} to {target_date})...")
+        candidates, grounding_info = gather_all_candidates(
+            api_key, judge_model, canonical_rules, latest_log["date"], target_date, history_urls
+        )
+        per_sector = {s: sum(1 for c in candidates if c["sector"] == s) for s in canonical_rules.get("requiredSectors", [])}
+        print(f"Gathered {len(candidates)} verified candidate articles: {per_sector}")
+        if not candidates:
+            print("ERROR: Search produced no verifiable articles in any sector. Nothing was written; "
+                  f"the next run will retry Day {target_day}.", file=sys.stderr)
+            sys.exit(1)
 
-    user_prompt = f"""Search global tier-1 news sources and cultural indices for events occurring between {latest_log['date']} and {target_date}.
-The previous day was Day {latest_log['day']} with timeline parity at {latest_log['current']}%.
+        # Stage 2: judge the candidates (no search tool, so JSON mode is available).
+        audit_req = ""
+        if is_weekly_audit:
+            audit_req = f"""6. Perform the 7-day WEEKLY HINDSIGHT AUDIT (Cycle {target_day // 7}). Audit the structural items (excluding MEME) listed below for Days {target_day - 6} to {target_day - 1} against Prong 3 (Irreversible Structural Permanence) with explicit hindsight verdicts and reasoned adjustment deltas.
+"""
+        public_candidates = [
+            {"candidateId": c["candidateId"], "sector": c["sector"], "headline": c["headline"], "outlet": c["outlet"]}
+            for c in candidates
+        ]
+        user_prompt = f"""The previous day was Day {latest_log['day']} ({latest_log['date']}) with timeline parity at {latest_log['current']}%.
 Target Day: {target_day}
 Target Date: {target_date}
 
 Generate the telemetry record for Day {target_day} strictly adhering to:
 1. The 4-Prong Strict Scrutiny Gatekeeper (apply the 2014 test rigorously to the 7 structural sectors; MEME is exempt from Prong 1).
-2. The 8-Sector Neutral Wire & Culture aggregator standard (at least 2 headlines per sector across POL, ECON, TECH, SOC, GLOB, SCI, LAW, and MEME; you MUST invoke Google Search using allowlisted domains such as site:bbc.com, site:apnews.com, site:theguardian.com, site:npr.org, site:cnbc.com, site:nature.com, site:space.com, site:variety.com; NEVER invent placeholder URLs or slugs like -a1b2c3d4e5f6; if no allowlisted search result exists for a slot, set sourceUrl to "N/A" and delta to 0.0). Write each headline closely following the wording of the article you found, so it can be matched to its search result.
+2. Score ONLY the CANDIDATE ARTICLES below, referencing each by candidateId; at least 2 per sector where available.
 3. The MEME sector vibe rubric and bounds (+/- 0.15% max per item, +/- 0.20% max net sector delta; cannot trigger TCE/TFE).
 4. The 1.5x Cascading Nonsense Policy Multiplier if applicable.
-5. Prong 2 (Causal Independence): do not re-score any development already listed under PREVIOUSLY SCORED ITEMS, including follow-up coverage of it; score only new, independent developments.
+5. Prong 2 (Causal Independence): do not score follow-up coverage of any development already listed under PREVIOUSLY SCORED ITEMS.
 {audit_req}7. Output MUST be a single raw JSON object matching the required schema.
+
+--- CANDIDATE ARTICLES (found via Google Search; the only articles you may score) ---
+{json.dumps(public_candidates, ensure_ascii=False, indent=1)}
 
 --- PREVIOUSLY SCORED ITEMS (trailing {lookback} days) ---
 {json.dumps(history, ensure_ascii=False, indent=1)}
 """
+        print(f"Stage 2: judging {len(candidates)} candidates with locked judge {judge_model}...")
+        judge_meta = {}
 
-    attempts = int(canonical_rules.get("maxIngestionAttempts", 3))
-    min_share = float(canonical_rules.get("minVerifiedItemShare", 0.5))
-    validated_entry = None
-    for attempt in range(1, attempts + 1):
-        base_temp = round((attempt - 1) * 0.2, 2)
-        print(f"[Attempt {attempt}/{attempts}] Querying locked judge {judge_model} with Google Search grounding (base_temp={base_temp})...")
-        try:
-            raw_entry, grounding_info = query_gemini(
-                api_key, judge_model, system_prompt, user_prompt, base_temperature=base_temp
+        def judge_attempt(temp):
+            text, info = gemini_generate(
+                api_key, judge_model, user_prompt,
+                system_instruction=system_prompt, json_mode=True, temperature=temp,
             )
-        except GeminiFatalError as e:
-            print(f"ERROR: {e}", file=sys.stderr)
-            print(f"Nothing was written; the next run will retry Day {target_day}.", file=sys.stderr)
-            sys.exit(1)
-        except RuntimeError as e:
-            print(f"Warning: {e}", file=sys.stderr)
-            break
-        resolve_grounding_index(grounding_info)
-        print(f"Grounding supports: {len(grounding_info.get('supports', []))} attributed answer segments.")
-        print("Gemini response received. Validating schema, grounded sources, and enforcing caps...")
+            judge_meta["modelVersion"] = info.get("modelVersion")
+            return _parse_json_lenient(text)
 
-        candidate = validate_and_clamp_log_entry(
-            raw_entry, latest_log, canonical_rules,
-            grounding_info=grounding_info, active_tce_window=active_tce_window, history_urls=history_urls,
-        )
-        candidate["judgeModel"] = judge_model
-        candidate["judgeModelVersion"] = grounding_info.get("modelVersion")
+        judge_attempts = int(canonical_rules.get("maxIngestionAttempts", 3))
+        raw_entry = call_gemini_with_retries("JUDGE", [round(0.1 * i, 2) for i in range(judge_attempts)], judge_attempt)
+    except GeminiFatalError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        print(f"Nothing was written; the next run will retry Day {target_day}.", file=sys.stderr)
+        sys.exit(1)
+    except GeminiBudgetExhausted as e:
+        print(f"ERROR: {e} Nothing was written; the next run will retry Day {target_day}.", file=sys.stderr)
+        sys.exit(1)
 
-        attributed = sum(1 for it in candidate["sectorFeed"] if it.get("sourceAttribution") == "groundingSupports")
-        if attributed:
-            print(f"Attributed {attributed} item(s) to their search result via groundingSupports (model URL was unusable).")
-        share = candidate["verifiedItemCount"] / max(1, candidate["sourceItemCount"])
-        print(f"Verified sources: {candidate['verifiedItemCount']}/{candidate['sourceItemCount']} ({share:.0%}, minimum {min_share:.0%}).")
-        if share >= min_share:
-            validated_entry = candidate
-            break
-        print("Warning: too few grounded sources; discarding this response.", file=sys.stderr)
+    if not isinstance(raw_entry, dict):
+        print("ERROR: The judge returned no usable JSON. Nothing was written; "
+              f"the next run will retry Day {target_day}.", file=sys.stderr)
+        sys.exit(1)
 
-    if validated_entry is None:
-        print(
-            f"ERROR: No response met the {min_share:.0%} grounded-source minimum "
-            f"({_gemini_calls_made} Gemini call(s) made, budget {MAX_GEMINI_CALLS_PER_RUN}). "
-            f"Nothing was written; the next run will retry Day {target_day}.",
-            file=sys.stderr,
-        )
+    apply_candidate_ids(raw_entry, candidates, canonical_rules)
+    validated_entry = validate_and_clamp_log_entry(
+        raw_entry, latest_log, canonical_rules,
+        grounding_info=grounding_info, active_tce_window=active_tce_window, history_urls=history_urls,
+    )
+    validated_entry["judgeModel"] = judge_model
+    validated_entry["judgeModelVersion"] = judge_meta.get("modelVersion")
+    validated_entry["candidateCount"] = len(candidates)
+
+    min_share = float(canonical_rules.get("minVerifiedItemShare", 0.5))
+    share = validated_entry["verifiedItemCount"] / max(1, validated_entry["sourceItemCount"])
+    print(f"Verified sources: {validated_entry['verifiedItemCount']}/{validated_entry['sourceItemCount']} "
+          f"({share:.0%}, minimum {min_share:.0%}); Gemini calls this run: {_gemini_calls_made}.")
+    if share < min_share:
+        print(f"ERROR: Below the {min_share:.0%} grounded-source minimum. Nothing was written; "
+              f"the next run will retry Day {target_day}.", file=sys.stderr)
         sys.exit(1)
 
     telemetry["logs"].append(validated_entry)

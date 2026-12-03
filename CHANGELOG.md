@@ -4,6 +4,22 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.7.0] — 2026-12-03
+
+### Fixed
+- **Root cause of failed and fabricated runs**: in the single combined call, the model frequently answered without running Google Search and invented articles and URLs. Checking the sources stored for Days 8–13: every link on outlets that allow automated checks (BBC, NASA, Nature, ICJ, Supreme Court, The Verge, ESA, Know Your Meme, PBS, Billboard) returns 404; Reuters, AP, Bloomberg and AFP block automated checks. Before v2.6.0 these passed unnoticed; v2.6.0's grounding requirement exposed them, so every run since has failed. Existing entries are left unchanged.
+
+### Changed
+- **Two-stage pipeline**:
+  1. *Gather*: one short, search-only call per sector (4 in parallel) asks for headlines from allowlisted outlets in the date window. Each headline's source is taken from Gemini's `groundingSupports` (Google's own attribution), never from model-written text. Non-allowlisted, unattributed and already-scored sources are dropped. Up to `gatherAttemptsPerSector` (2) tries per sector.
+  2. *Judge*: one call without the search tool (so JSON mode is used) scores only the numbered candidates by `candidateId`, under the unchanged scoring rules. Python fills in `source`/`sourceUrl`; unknown ids score 0; sectors with no candidates get a zero "no verified coverage" placeholder. TCE/TFE confirmations use `eventSourceIds`.
+- The judge rules are sent as Gemini's `systemInstruction`; the API key is sent in the `x-goog-api-key` header instead of the URL.
+- Per-run Gemini call cap raised to 20 (8 sectors × 2 + judge retries). Billing/auth/quota errors still stop the run immediately.
+- Entries record `candidateCount`.
+- **Anti-Tampering Engine Lock v2.7.0**: added `gatherArticlesPerSector` (4) and `gatherAttemptsPerSector` (2). `promptTemplateSha256` now also covers every sector's gather prompt. `engineSha256` `6d491d557ef778add119563abf638e31a28c5b36d0388fbff368751d0d455487`, `promptTemplateSha256` `41a47069e8b5a7c983c4e1bac0793e2589ebc23517761cfadd692dd594a09a53`.
+
+---
+
 ## [2.6.0] — 2026-12-01
 
 ### Changed
