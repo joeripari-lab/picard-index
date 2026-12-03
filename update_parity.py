@@ -18,7 +18,7 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-ENGINE_VERSION = "v2.7.0"
+ENGINE_VERSION = "v2.7.1"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
@@ -42,7 +42,7 @@ def compute_prompt_template_sha256(canonical_rules: dict) -> str:
     daily_prompt = build_system_rules_prompt(canonical_rules, is_weekly_audit=False, target_day=1)
     weekly_prompt = build_system_rules_prompt(canonical_rules, is_weekly_audit=True, target_day=7)
     gather_prompts = "\n".join(
-        build_gather_prompt(canonical_rules, sector, "START", "END")
+        build_gather_prompt(canonical_rules, sector, "START", "END", "TODAY")
         for sector in canonical_rules.get("requiredSectors", [])
     )
     combined = f"DAILY:\n{daily_prompt}\n---\nWEEKLY:\n{weekly_prompt}\n---\nGATHER:\n{gather_prompts}"
@@ -376,10 +376,11 @@ SECTOR_DESCRIPTIONS = {
 }
 
 
-def build_gather_prompt(rules: dict, sector: str, start_date: str, end_date: str) -> str:
+def build_gather_prompt(rules: dict, sector: str, start_date: str, end_date: str, today: str) -> str:
     per_sector = int(rules.get("gatherArticlesPerSector", 4))
     domains = ", ".join(_allowlist_for(sector, rules))
-    return f"""Use Google Search to find up to {per_sector} distinct news articles published between {start_date} and {end_date} about {SECTOR_DESCRIPTIONS[sector]}.
+    return f"""Today's date is {today}. These dates are in the past, after your training data, so you cannot know this news without searching: you MUST run Google Search before answering.
+Use Google Search to find up to {per_sector} distinct news articles published between {start_date} and {end_date} about {SECTOR_DESCRIPTIONS[sector]}.
 Only use articles from these outlets: {domains}.
 Answer with one line per article, in exactly this form and nothing else:
 <headline as published> | <outlet domain>
@@ -417,7 +418,8 @@ def candidates_from_gather(text: str, info: dict, sector: str, rules: dict, excl
 
 def gather_sector(api_key: str, model: str, rules: dict, sector: str, start: str, end: str,
                   exclude: set[str]) -> tuple[list[dict], dict]:
-    prompt = build_gather_prompt(rules, sector, start, end)
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    prompt = build_gather_prompt(rules, sector, start, end, today)
     attempts = int(rules.get("gatherAttemptsPerSector", 2))
     last_info = {"uris": set(), "titles": set(), "uri_to_title": {}, "supports": []}
 
@@ -427,7 +429,9 @@ def gather_sector(api_key: str, model: str, rules: dict, sector: str, start: str
         resolve_grounding_index(info)
         last_info = info
         if not info.get("uris"):
-            print(f"  [{sector}] model answered without searching (0 search results).", file=sys.stderr)
+            snippet = " ".join(text.split())[:200]
+            print(f"  [{sector}] model answered without searching (0 search results). Answer began: {snippet!r}",
+                  file=sys.stderr)
             return None
         cands = candidates_from_gather(text, info, sector, rules, exclude)
         print(f"  [{sector}] {len(info['uris'])} search results, {len(info.get('supports', []))} attributed lines, "
@@ -1325,7 +1329,7 @@ def run_dry_run_check(canonical_rules: dict):
 
     # Every sector has a gather prompt, and it is part of the locked prompt hash.
     for sector in canonical_rules["requiredSectors"]:
-        gp = build_gather_prompt(canonical_rules, sector, "2026-12-01", "2026-12-02")
+        gp = build_gather_prompt(canonical_rules, sector, "2026-12-01", "2026-12-02", "2026-12-03")
         assert "Google Search" in gp and "Do not write URLs" in gp
     tweaked = json.loads(json.dumps(canonical_rules))
     tweaked["gatherArticlesPerSector"] = int(canonical_rules.get("gatherArticlesPerSector", 4)) + 1

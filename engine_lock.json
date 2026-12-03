@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.7.0",
+  "schemaVersion": "2.7.1",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -156,8 +156,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Engine Governance (Claude Code session, owner-approved)"
+    },
+    {
+      "date": "2026-12-03",
+      "changeSummary": "v2.7.1: gather prompts now state today's date and that the requested window is after the model's training data, so search is required. First v2.7.0 run: 15 of 16 gather calls answered without searching; the one that searched returned 3 valid allowlisted articles. Rules unchanged; prompt template re-hashed.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
   "engineSha256": "6d491d557ef778add119563abf638e31a28c5b36d0388fbff368751d0d455487",
-  "promptTemplateSha256": "41a47069e8b5a7c983c4e1bac0793e2589ebc23517761cfadd692dd594a09a53"
+  "promptTemplateSha256": "4d836a482a40a08c141fc12ddfc4864bcd01d3176bf88e94b3a1f51618440c56"
 }

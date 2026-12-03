@@ -4,6 +4,14 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.7.1] — 2026-12-03
+
+### Fixed
+- First v2.7.0 run: 15 of 16 gather calls answered without searching (the one that searched returned 3 valid articles). Gather prompts now state today's date and that the requested window is after the model's training data, so it must search. Calls that skip search now log the start of their answer for diagnosis.
+- `promptTemplateSha256` `4d836a482a40a08c141fc12ddfc4864bcd01d3176bf88e94b3a1f51618440c56`; rules unchanged.
+
+---
+
 ## [2.7.0] — 2026-12-03
 
 ### Fixed
