@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.8.0",
+  "schemaVersion": "2.9.0",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -66,7 +66,7 @@
     "weeklyHindsightAuditEnabled": true,
     "weeklyHindsightLookbackDays": 7,
     "weeklyHindsightMaxReversionDelta": 0.3,
-    "judgeModel": "gemini-2.5-flash",
+    "judgeModel": "gemini-3.5-flash-lite",
     "eventDeltaRanges": {
       "TCE": [
         2.0,
@@ -90,7 +90,8 @@
     "gatherAttemptsPerSector": 2,
     "independentHeadlineVerification": "googleNewsRss",
     "headlineMatchMinRatio": 0.9,
-    "publishedWindowSlackDays": 1
+    "publishedWindowSlackDays": 1,
+    "requireServedModelMatch": true
   },
   "objectivityAuditLog": [
     {
@@ -177,8 +178,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Engine Governance (Claude Code session, owner-approved)"
+    },
+    {
+      "date": "2026-12-03",
+      "changeSummary": "v2.9.0 judge model lock correction. Requests to the locked judge 'gemini-2.5-flash' were being served by 'gemini-3.5-flash-lite' (API-reported modelVersion on the Day 14 run): the provider rerouted the model name without notice. judgeModel is now 'gemini-3.5-flash-lite', the model that actually produced Day 14, and requireServedModelMatch makes every call fail if a different model answers. Added an early-data integrity notice to the About page covering Days 4-6 (generated ahead of date), Days 8-13 (unverified/fabricated sources) and the Day 14 hindsight audit of that material; historical entries left unaltered.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
-  "engineSha256": "bfc69a6bce1aa6f8b8ca033c298944b773a029b4540a134380f7a5132c9f2fd8",
-  "promptTemplateSha256": "bad07a8c3352e8abc87e3dc2cc764a5516740b9f10d93dcd08794976a76663de"
+  "engineSha256": "0d27f166924484b36950d4bcb3473a2cc824d7314058026b1936b8ceb4e6aecc",
+  "promptTemplateSha256": "879a3c88cab6b1bdbd55bf8b412b34bd31e48b253b69134e82929ec0d38977d1"
 }

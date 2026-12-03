@@ -18,7 +18,7 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-ENGINE_VERSION = "v2.8.0"
+ENGINE_VERSION = "v2.9.0"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
@@ -30,6 +30,8 @@ RSS_MIN_INTERVAL_SECONDS = 1.5
 # HTTP statuses that will not succeed on retry (auth, billing, quota): stop immediately.
 NON_RETRYABLE_HTTP = {400, 401, 402, 403, 404, 429}
 _gemini_calls_made = 0
+# Set from canonicalRules.requireServedModelMatch at startup (a list so tests can toggle it).
+REQUIRE_SERVED_MODEL_MATCH = [True]
 EVENT_TYPE_ALIASES = {
     "TCE": "TCE",
     "TEMPORAL_CONVERGENCE_EVENT": "TCE",
@@ -331,9 +333,28 @@ def gemini_generate(
     if not text.strip():
         raise ValueError("Empty text content in Gemini response")
 
+    served = result.get("modelVersion") or model
+    if REQUIRE_SERVED_MODEL_MATCH[0] and not served_model_matches(model, served):
+        raise GeminiFatalError(
+            f"Gemini served '{served}' for a request to the locked model '{model}'. The provider has rerouted the "
+            f"model name, which would silently change the judge. Update judgeModel in engine_lock.json via an "
+            f"Objectivity Audit."
+        )
     info = extract_grounding_info(candidate)
-    info["modelVersion"] = result.get("modelVersion") or model
+    info["modelVersion"] = served
     return text, info
+
+
+def served_model_matches(requested: str, served: str) -> bool:
+    """True when the model that answered is the one requested (allowing a revision suffix such as '-001' or a
+    date), not a different model behind the same name."""
+    requested, served = requested.strip().lower(), served.strip().lower()
+    if served == requested:
+        return True
+    if not served.startswith(requested + "-"):
+        return False
+    suffix = served[len(requested):]
+    return bool(re.fullmatch(r"-(\d{3}|\d{2}-\d{4}|\d{4}-\d{2}-\d{2}|latest)", suffix))
 
 
 def call_gemini_with_retries(label: str, temperatures: list[float], attempt_fn):
@@ -1482,6 +1503,26 @@ def run_dry_run_check(canonical_rules: dict):
     tweaked["gatherArticlesPerSector"] = int(canonical_rules.get("gatherArticlesPerSector", 4)) + 1
     assert compute_prompt_template_sha256(tweaked) != compute_prompt_template_sha256(canonical_rules)
 
+    # The locked judge must be the model that actually answers.
+    assert served_model_matches("gemini-3.5-flash-lite", "gemini-3.5-flash-lite")
+    assert served_model_matches("gemini-3.5-flash-lite", "gemini-3.5-flash-lite-001")
+    assert not served_model_matches("gemini-2.5-flash", "gemini-3.5-flash-lite")
+    assert not served_model_matches("gemini-3.5-flash", "gemini-3.5-flash-lite")
+    try:
+        urllib.request.urlopen = lambda req, timeout=None: FakeResp(json.dumps({
+            "modelVersion": "gemini-3.5-flash-lite",
+            "candidates": [{"content": {"parts": [{"text": "hi"}]}}]}).encode())
+        _gemini_calls_made = 0
+        try:
+            gemini_generate("k", "gemini-2.5-flash", "p")
+            raise AssertionError("a rerouted model must be rejected")
+        except GeminiFatalError as e:
+            assert "rerouted" in str(e)
+        assert gemini_generate("k", "gemini-3.5-flash-lite", "p")[1]["modelVersion"] == "gemini-3.5-flash-lite"
+    finally:
+        urllib.request.urlopen = real_urlopen
+        _gemini_calls_made = 0
+
     print("DRY RUN PASSED: caps, grounded sources, two-stage gather/judge candidate mapping, groundingSupports attribution, spend guards, no-double-counting, locked event ranges, audit window, MEME bounds, TCE window, and math invariants verified.")
 
 
@@ -1501,6 +1542,7 @@ def main():
         print("ERROR: Neither GEMINI_API_KEY nor GEMINI environment variable is set.", file=sys.stderr)
         sys.exit(1)
 
+    REQUIRE_SERVED_MODEL_MATCH[0] = bool(canonical_rules.get("requireServedModelMatch", True))
     judge_model = canonical_rules.get("judgeModel")
     if not judge_model:
         print("ERROR: engine_lock.json canonicalRules has no judgeModel.", file=sys.stderr)

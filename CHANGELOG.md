@@ -4,6 +4,18 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.9.0] — 2026-12-03
+
+### Changed
+- **Judge model lock corrected**: requests to `gemini-2.5-flash` were being served by `gemini-3.5-flash-lite` (API-reported `modelVersion` on the Day 14 run), meaning the provider had rerouted the model name. `judgeModel` is now `gemini-3.5-flash-lite`, the model that actually produced Day 14.
+- **Served-model check**: new rule `requireServedModelMatch`. Every Gemini call fails, writing nothing, if the model that answered is not the locked one (a revision suffix such as `-001` or a date is allowed).
+
+### Added
+- **Early-data integrity notice** at the top of the About page: entries before Day 14 may be skewed. Days 4–6 were generated ahead of date; Days 8–13 contain unverified or non-existent sources; the Day 14 weekly audit reviewed that material; the model name was rerouted during the period. Historical entries are left unaltered.
+- **Anti-Tampering Engine Lock v2.9.0**: `engineSha256` `0d27f166924484b36950d4bcb3473a2cc824d7314058026b1936b8ceb4e6aecc`, `promptTemplateSha256` `879a3c88cab6b1bdbd55bf8b412b34bd31e48b253b69134e82929ec0d38977d1`.
+
+---
+
 ## [2.8.0] — 2026-12-03
 
 ### Fixed
