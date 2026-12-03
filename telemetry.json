@@ -2221,6 +2221,174 @@
       "judgeModel": "gemini-2.5-flash",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 7
+    },
+    {
+      "day": 15,
+      "date": "2026-12-02",
+      "label": "DAY 15: PERMITTING REFORMS, EPSTEIN FILES & SPACE SECURITY SCRUTINY",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.52,
+      "current": 77.67,
+      "delta": 0.15,
+      "rawDelta": 0.15,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "U.S. legislative infrastructure and energy permitting speedups",
+        "Orbital security and satellite-smashing weapon tests"
+      ],
+      "realignment": [
+        "+0.15% [POL] House passes bill to speed up permitting reviews for energy and infrastructure projects — (Source: apnews.com)",
+        "+0.10% [LAW] House passes second Epstein files transparency bill — (Source: theguardian.com)",
+        "+0.05% [MEME] ‘DWTS’ Winner Ezra Frech Joins Cameo to Benefit His Charity, Angel City Sports — (Source: hollywoodreporter.com)"
+      ],
+      "anomalies": [
+        "-0.05% [POL] State Department sees high-level departures before Democrats take control of Congress — (Source: apnews.com)",
+        "-0.10% [SCI] China just tested a mysterious satellite-smashing weapon in Earth orbit: report — (Source: space.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "US supreme court’s conservative justices seem skeptical of challenge to assault weapon bans",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZVZfOVNPRFV0TlRoVHFZR0JSX0RISlllWTU1VGtFM2RZcUVZQk5HOHJUV3VUd25GdHlXUVZoejd6Zmo0cnRBNXZGX1h3c1oyMl9rSkxJbVNxU2pNSENvNFhHclR4bVNWcUd0Vm5NcGZZN1ZSY1YyQmtKY0JrTmZhS1lnZFFSY2F1eUo5U1NCMA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "State Department sees high-level departures before Democrats take control of Congress",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPN1hsYk9ZRElnYllocXNOcnJjNHZlbmRQNFQ0bDM1RmZCVF9BRjJmWEhaN1FybTZPZFZ5TFB2ZndSWXpiOUdXZHZZb1JLOEZxal9RQW9TZDNkd05wVWl6bWlrS2dHTnl4LWs3QjNNNWdxR0FVT21yTExIbGdrMHlfSVN0UGJZZlN1UHJaZkJBbU14ZFpfS1dZcG1iQmtqT2FWbjNR?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "POL-3",
+          "sector": "POL",
+          "delta": 0.15,
+          "headline": "House passes bill to speed up permitting reviews for energy and infrastructure projects",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbUgwV19rSkRSYzIzQllqbTg2UWtTNjNIX2dJY3hmR0ZubmlDbGlST3Fmb19UUnVYSndjWW9QM0JqZEN0VUlQNF9OZVpLeEJxQXh4TnlXc0VaVHcxNUJCUjhzeEtlZ182Qk5sLW4wbnRGOVFOUEVSRTJCaU1FRHFOUkxHd1RweXBfZFUzaHRSVktXNlYxUVd6WDVXTE9XcTB3Sjh4WUNPazQ?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "How major US stock indexes fared Tuesday 12/1/2026",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdlNzaFA2UGhMWUp6c1ZWQlVTNXZtb09xaHFEcEdYTkZVTWdqQTlFRldhQkc5MElldkE1N3RTYTVSWVpsUHBIR1Jua0dKWTBfWTNTLTlENlJybjhIYjhNejVSb2FMQ0had3NtTnFJaC1vLVp3M3ZzdEJxeE5YQUlyUVlJMmtuNmtLem5TSElhSWxNUjg?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "Smart glasses to be banned from UK parliament amid security concerns",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNVlhcnZ1ZlRON0Y5TVg0S0h4SDVsRENUbFQ3UUVYUE4xZTkwQlVnSHlNMlYzSnFSWlBjaDFtZzVNU0V5d0RaZ202SkFub1MtbTQ5UTJZX2hoY2NRU0pZak1OTDJkYkFaWDMtX2ZYZ1BiQ3h1d25rd2RweG9fTVFRZF94ZnE4X3FFcUJ3N2YzNU1SaV9VRjVMbUdtTkRFX1RiTE9Gcmxhak9NdGxkRG4xSHNn?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "TECH-2",
+          "sector": "TECH",
+          "headline": "Smuggling, leasing and stockpiling: how China sneaks in banned AI chips – and why it still needs them",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTk9rNjJNcTBGZDZkNXlfR3pGeVJ0UUNTSTctelhBLS1TU2VfaHVuSVRpRmxaQUxScEVnRl83c3FXaXFlcDY5REZjbUduM3NyU3RXSzhSUjVuWnBUcE1kMV9qaUJLaGJXdE9GLUE1UlktYm5SZm5HS2VDckhYMS1vYVFxTUJNTWVTNG5tSmFDR1c4ZUJHdWVMX1ZubnNmZkxiMzBVN0xXQkl6OUx4YkE?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "headline": "Wave of ‘homelessness tycoons’ making millions from housing crisis in England, report finds",
+          "delta": 0.0,
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaUt4ZkpmOS1URTB4N3Z3ajFXUkJHTlJlRnhZcERKLVlkU0EyS253NFJlc0FlejBHRDJTTUhYOWRORzBmVnJzR1Zma1VDdFRFS2tqcmo3elVrSEpENUdCQ0xCMXpjQXRHR0ZQcVFya2lzTUpEak9vVi1MTjZCa0kxcmVHTDVrby01VXQ5YTZzeDdjVXRSdVVQQmJmUUNILVhrSl94WGo3YWNKTFNzWEctZWhha0M?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Bernie Sanders declares AI ‘national emergency’ in US Senate speech",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVmdUeDF1MDR1aU05VGNsQnJiOGJmRzVuNlF6LWs2LVpFZUJzX3pUNHd5dlVWNUZ2dWcyUEJCTXdyYUtVNmtVN21uSUZPYjFwLWE1YmdRYWtqMkNWWGpWR2lYazhWRjNna1BBQUVmcS1OekEzd3ZRWG80RF9EdnFPQkpUbFdYUWxDcXM2UjAyNGdrWk9MaVRad0dtWUN0bDg?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "17 killed in Indonesia’s Papua region in independence anniversary unrest",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNnV0YzhVUmg0ZFhQWjgzdmpkUjZIMEhuYnVRQnlpOVFxekdfX181Z19hVnV4M0ZmTlNNd1lSM2VKc0NuLUpjcktDVEQ2aTlxcmdDVzQ4Qm5DOVlTNmR1Mnp1MVYwTDlGTzd5RkVRclc0WndpVzhFX1FaeWo2SlJvSEp2MXlOZzR3c0RLcUJ5ZnkxRFcyLUVKNWloQkN5Q2VoVkR6WmFOdWk1TWxBeWctNnhR0gG3AUFVX3lxTE45bHFPV0otUGYxQ0tBc1FfOWt1cWMxZ0RxWVpGS2JNRW5JOEFLN1cyMFdiREVaN3JKZ2tId1BVblhLVkEwWE0xamdKbk50b0JQNzNteHNLYm9MMVJYV1NMZGo3ei02TG1ucW5PQmJmMVk1T2gyTmVSWDBFS3JpbWMyX0k1MzZGTkoxdU1takZLQXlqT0cwbGJ6dUpScEF6ckZTX2ZJY1VtS2tJSWc0aFNZSEtJTTljVQ?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Could satellites be made of wood? 'ArboSat' experiment arrives at ISS for an in-space test",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVkxCNjFZNUpHSGFMR0c5ODJ5OUhOZXN5eUprQnpwM2lLQ0FiVlNfbGdvYy1pcHEtVlJXSkg4bkdNUkR1RVFPeFRJVUFTVmJUcWRwR01zZFF4bU9mbS1oMno5cVk1RmNrUU1tRHEwMlNVbEZNaFYyT0w0eU5rWW1HSVB3TnhqUktOb296cUlvVnpwdm1TNVZlbW5XOG40TGhhQmNpUno3M05vVTVnamZUNUctYlktVFNvSWhuc0dGeHp6NFRXaVF2UGxXVEw5MnAxQldiWg?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": -0.1,
+          "headline": "China just tested a mysterious satellite-smashing weapon in Earth orbit: report",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORUJzZHNlWWtSdWFNTWp2aDBzMHpJUEhFbS1WaUxEU3p4YWI5TXdRTWRUZFBHUVJ4dHlFZE42SVUzTnFnemxMUnpRZDlrbFRtdWgwYlFBVk1JSjcxblhtNUQ0UHZGZXhGOXRhYlFEWDdZOWtield5OXJxN3VTZG5nVWtvUWZvUndvcVhobmVEN3lrTXlGVlQ3cjR0Yl9oMGdncVR1VGY3emR1ZUxCRVFoeWVGTmhYYWdmZW1MWUxsTEVySXVfbWdwcg?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-3",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Tasmanian tree rings reveal 2,000 years of seasonal temperature change",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1vOXA5WFhHUXRnbmh6OElObXh1bl9iMWFwZUw3UEJPWTFBdWtnWUpUSFFaVTQ1MUNPR0M4azBFUXcyOWFoZXBJR1Z2MVdjbU1WcllaTnlRRGlSdm43aGpFZXAyZVdsZXNPUUhfS08zeWJfbGx0VDg0bDhpYw?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-4",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Alps and Himalayas brew their own rain during droughts",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4tYjlRTjNyeV9HSGhaMmhCaEh2aVZKcmlFekZPbThfZnBoN3JYdkJCa2ZtR1RseG80My14R0dtNWRvZmpVY0QwOFpydWtUTFNvb0czRzBXSDBDclVWcEx5SDZxOVk4ZHpyN3hRdUZfRVo?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.1,
+          "headline": "House passes second Epstein files transparency bill",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaHJfYUI3QW5WM3gyUFFaMTRnYXZoQnc5ZERIWXBpMWZEQXdQYkxJZGlNQy1Gc1poM0pBTk15X3ZjczNhTzBTVTVwbXBrdVE5ZHlhNXBSZGtWRDg2eGhwZTh0RFUxUUd3ZllDa2x0MnNzOFhnWkh6emlBSkducVY4RHNiSnhFZDFpY0Z1WjJFaE4?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": 0.05,
+          "headline": "‘DWTS’ Winner Ezra Frech Joins Cameo to Benefit His Charity, Angel City Sports",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPbUFEU3hRUENzN1pVM3RtMDZfX05DYV82SDhoaTBVR3h0M05LN3JFSHRZVjh3RHNCSjhsTVZmckIyOWhFZkgtTUxGMjl4bHhxUThxWlRKemo1ME83ZV85NnFNb3hJSlBndTN5eXBVRnIwZVppNUgyR1FxenpncnIxTlF6VXptTmUzeWJpSDh4SE5DelZ4QXEtQ1U3bzM4ZzByUk40OEZCNEw4QTZKVHhFai1XSWFvdlpTcWRHTTlqbw?oc=5",
+          "source": "hollywoodreporter.com"
+        }
+      ],
+      "skepticAudit": "Day 15 displays moderate institutional updates across structural sectors without meeting the strict threshold for a Temporal Convergence Event or Fracture Event. Legislative actions such as the energy/infrastructure permitting bill (POL-3) and the Epstein files transparency bill (LAW-1) represent incremental legislative progression, though routine congressional maneuvering fails to fully clear Prong 1 and 3 benchmarks for permanent paradigm overhaul. In science and defense, reports of orbital weapon testing (SCI-2) introduce localized friction points into space parity, offset by positive cultural and charitable milestones in the MEME tier (MEME-1). Net adjustments remain safely within standard daily bounds (+0.30%).",
+      "forecast": "The timeline holds steady at 77.82%, maintaining a comfortable buffer above the 75.0% Sovereign Anchor baseline. Continued monitoring is required on orbital security developments and administrative transitions as congressional control shifts take effect.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.15,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 15,
+      "sourceItemCount": 15,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 15
     }
   ]
 }
