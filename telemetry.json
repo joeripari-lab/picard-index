@@ -2699,6 +2699,426 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 8
+    },
+    {
+      "day": 18,
+      "date": "2026-12-05",
+      "label": "DAY 18: HEALTH CRISIS, DIPLOMATIC EXILE & JUDICIAL PUSHBACK",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": false,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.87,
+      "current": 77.87,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "SOC-MEASLES-OUTBREAK",
+        "LAW-ARCH-BLOCKADE"
+      ],
+      "realignment": [
+        "+0.10% [LAW] Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project — (Source: apnews.com)"
+      ],
+      "anomalies": [
+        "-0.10% [SOC] Indiana reports state’s first measles-related death amid ongoing outbreak — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": -0.1,
+          "headline": "Indiana reports state’s first measles-related death amid ongoing outbreak",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeFRKUFZlQktld2tCZHVHRHdLUnNRTVpXVGdPTXM1MS12ckxkcGRYVUZrOGNaZHhJRm9FQ0RHczNXRTlEYjg5Z3NHeTFQNnBwZFBOQ0FETGFoYkI3VzBkNS1sdE1lRGRZVndqZ3o5UHpfX2FBMGlDNl9SX0JweEtPMlVrcmNBNHF0U09vcw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "AI and the power to transform society",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOVg0WUJNaHc2RzFFekxLOV81VHlfdERlRUpSREI1WXltQ0MzdXAwUlV2ME5sQ3FMMV9jZmNWU3h4SXR3ZU44RTl5NHcxTGM4MVFSMVlXOVd1aU9nMEE3Z1dhY3ZZNWdKRDEyMzRkMjZoTTZ0SGdoNnFsNDBmVURzdFpuXzBlbENkaS1veV82aW1vUQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-3",
+          "sector": "SOC",
+          "headline": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNeEZQeHlXNFVBeFJmczJiejNtN0FUaFBMLVp3dkg0cDlaYVpTTl9XWEdHa0R0MUFMeFFhU2Jsa0lWU1FEVWl6Y1YwX3c1bFFEaE9VM2VZeUtPaDhveTRrLWFkTDJUMThUY2kyd2dmUVJBM1JhZHpqYjNyZFJBWl9EVmktNjNaYVZBeVp6dlpYNA?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Plastics treaty chair seeks common ground as countries remain divided over plastic production limits",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdTR6OEtYUXlpcUxUUUhqcG53cmd1Snl1ei1EeDdzS1pNZE9hcmlVYjdQNTJod0ktcF9wSkU5SWFaSmgtakpubkpvd2JJVlVBM21uTU82ZkdWQnRvRDhmY0xkTW5XS2wyOU8wSmYtYl8zcFpsWHZ6MUdVaDBFMDgwWHlaV3lfRENSUVRRNk5RZHdyTndCWXIzMktFNks4MUZPQjNyT1BPcmlFM0E0S0RJMDR3?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Countries again delay decision on global fee for shipping emissions",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdFc0WHl0V2J3OEZES1BqZEgxZEV1djZyZkd4VHVZRzhWQVlJYjQydG1yZ1J3aTNiWnYwU1FmRlc2a0ZyVkFlQlBfT1MxYmZPM3Y3b2RTbHBsTjkxaEl1TXlLakhPSzZjUVoyLVlkaDJ2c3IwS2JPQlViaEFHTlZvSkVTRlpqSlBNazI2X2tEX2NjcXA5?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.1,
+          "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObEhTdXJiVFdJX2h6bzZBOU5VUVV5cHhLT0JKYXM1ZzlTbDIwYm0xbDByWkRmMkQtVnFjRVktaEdMSE5IeGVzZ3k3UVV6Sjd3enFKYUUzNkl3bk5pX3Y0eDFsSV8wazA4YjJMdHphdGJYMDhHTjlDU2xsOEh6MGM0d0dudXJsRC02NDNGTGc4dnVvRGNoTldsYm9xYw?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "sector": "POL",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 18 exhibits standard low-amplitude governance and public health reporting. Indiana's first measles-related death introduces localized public health strain (-0.10% in SOC), offset by democratic resilience as Venezuelan opposition figure Edmundo González returns from exile (+0.05% in SOC) and judicial check-and-balances continue as a second federal judge blocks the controversial arch project (+0.10% in LAW). Scientific treaty negotiations regarding plastics and shipping emissions remain deadlocked (0.00% in SCI). None of the events meet the stringent four-prong criteria for an anomalous TFE or TCE, resulting in a standard, controlled net daily delta of +0.05%.",
+      "forecast": "Timeline parity remains stable at 77.92%, holding safely above the 75.0% Sovereign Anchor baseline. Continuous friction between executive initiatives and judicial blocks, alongside lingering public health vulnerabilities, suggests a balanced oscillation within the noise floor for the upcoming cycle.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 6,
+      "sourceItemCount": 11,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 6
+    },
+    {
+      "day": 19,
+      "date": "2026-12-06",
+      "label": "DAY 19: AI SAFEGUARDS, TECH LABOR STRIFE & INTELLIGENCE UPDATES",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 77.87,
+      "current": 77.82,
+      "delta": -0.05,
+      "rawDelta": -0.05,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "AI_LABOR_MARKET_DISTORTION",
+        "AI_SAFETY_IMPLEMENTATION"
+      ],
+      "realignment": [
+        "+0.05% [TECH] Anthropic and OpenAI say they are speeding up implementation of AI safeguards — (Source: theguardian.com)",
+        "+0.10% [SCI] SpaceX launches classified spy satellites from California for US National Reconnaissance Office — (Source: space.com)"
+      ],
+      "anomalies": [
+        "-0.05% [TECH] ‘They’re all trying to outsmart each other’: how AI is distorting the jobs market for seekers and recruiters alike — (Source: theguardian.com)",
+        "-0.10% [SOC] ‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy — (Source: theguardian.com)",
+        "-0.05% [MEME] Luigi Mangione Apologizes for United Healthcare CEO Murder: ‘I’m Not a Hero’ — (Source: rollingstone.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "CIA chief says Russia won't end Ukraine war this winter, touts Trump’s ‘strategic patience’ on Iran",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOazNFdFh6ZUFYQzR2X2ZFbDE1V1FrTlpXRjBPQUFzcXo3WUtJVldRSmh0YnB4WTc3SlRBZEdETXRtQ0JraWlwZjFoS1l5NV9RVjFtRWx4dFM0M01oa2ZwOUlDUlZWaW16SzNZR2tTT2pIemd4WnNtQ3pVSGVaMVE2TElHUnJNazZ2WGdxVHF1Z3dUSUs3STBhUWJrZmY4NFRVWEtheThtdk8?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.05,
+          "headline": "Anthropic and OpenAI say they are speeding up implementation of AI safeguards",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRy0zcXBybEZORUE3UFFxVEtYOEhtM0JnYk5PWmE1RFdLQ2d2aC1HOFBIaWd3LVhVMEEyOGEtenM2YVZyVlVzYTdrZnczRjFFbzRfYkhjN09mM01NRU9ObEpqcm5hSEFKVGM0QTJSRFRHdDJlQUhWUUxsVWdSbHl4UGRmQTVBbnVyVVhUeGZuNA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "TECH-2",
+          "sector": "TECH",
+          "delta": -0.05,
+          "headline": "‘They’re all trying to outsmart each other’: how AI is distorting the jobs market for seekers and recruiters alike",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNV3psMGYyclFZaVFhV0oxOUtiRlNWX3N0SVZBUkZNREZJM09BQTBmYU1ENWl6eE9leHc5T1Vpb1Q5c2ZucDJsa2ZyRi1QdHduQmR2MnVXMndaRU83bjNUTl9IaDVTeVJUdXI1Um5rMzBpdFdDdDIwN0J5alJTNUt1V2NfWTJfeVp2SEp2UURWSm5lal9OWFNGUWtHV1N0TnA3ak5RTHJESXBPSDNtajdGNTJUNi1KeUJtOTVDS1g3c2ZkR0plYXF0WGw3Q3pEbmFLc05nSnpXNkc?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "TECH-3",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "UK business secretary rejects calls for new law to regulate AI",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVGZNT0xWU3V2Y2M1bGZ5SWJocmJGX3ZkT2ctdGNwSmFzMllOWHZzTkZ4T1MtMDRkSHN3dGJKQVJZLTdfUHA2U29leDJOaV94M2hMU1BHTWdmLWI2cVI4T19IaTd3S1UycUZmMnVka2c1ejVpMlNYR1R0ZnJMRzk2RlFWdFJVSTdoTGZnbjB5MjRldVJ3N0syV2pUUDdwWXRSaklQQkJHbHpfZUVBVmtDMF84em1uMXJ5NXBpYjg2dlVaZw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": -0.1,
+          "headline": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZUZaZXF1ZjFNVjZpSXRDOVlNcmNDN2d2UTFULTNxa0V6U1AtWWdhUHZvaURSSVIzVjU4d1MtNTZrMGdDeVprcEM1V2V4RUdHUEptMXlacW5DX1g4QmVEQjhrQUtEN3hiYlljX2l1U3F4d1YtZFFZRWlaSW1GU3NIa0ZSa3pCWnd2NHhPRkNCbGdyTlRkSzJaTVI2d3llcE1lZVlIUDYzT0cyX3ZKZGprMGRtX2UtVGZZWEdiR19uQ0w3aEZreloycHlaN21IUQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "SpaceX launches classified spy satellites from California for US National Reconnaissance Office",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORk1lYXVGS0t6U1FFeVhHaEhXSi1ic1MxZ2xWeTlTOFZlQ19jTlNMeGVFZExtYjRGS2VabDV3ZHJpRGVWbEYyamM1Vl9oSU84b0NRcjJVeEU2akN4ZTJBQXdBX0hsanZXRjcxcHI0X3dRRE5uVVJWQWhockg4ckYzdlg1MzNpdzZPOWNVemZieUItTm5CVTBUSFU4ajVMckg2Q2hnX0xhSXBmMHpFck1zN3E4MTN2QXNzaWU1dEFKS3dQMExINEh5Z0hvSmtLRGZkN25UbkFHN3I3YThiOWQ5OTk0MlY5d3RfZEZJLVZmQnpBZVZz?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": -0.05,
+          "headline": "Luigi Mangione Apologizes for United Healthcare CEO Murder: ‘I’m Not a Hero’",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQYnFiYV9ESG5NNmZQYkNyVlNxbUpVaVpzci1hdFJTOWpxMXNhLWxKZDJmWnF4SFQzYTM1ZmFpR3NabnFCUGEtYXFHTzZSelYtZEtDa29fcHB5OEVNTGp3VFRyaW9NQlptMUdRQlpOdlExckFtRktmM2FWZ3VuTUJSb20tZFRwc1VYTjhGdmV6elVIakMwTE1Gc3k5NjlyM0ZlU2JiYVBPOTJTZlFUZkEtdlUwblRJaTQ?oc=5",
+          "source": "rollingstone.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 19 presents moderate, standard adjustments across political intelligence statements, artificial intelligence corporate policy shifts, localized labor friction, and aerospace activities. Anthropic and OpenAI's push for accelerated safeguard implementation (+0.05%) balances against market distortion concerns (-0.05%). Etsy marketplace disruptions due to AI policy adjustments create localized labor/commercial friction (-0.1%), while SpaceX's NRO launch provides a baseline scientific/technical increment (+0.1%). Cultural noise regarding high-profile statements is factored mildly in MEME (-0.05%). Net daily raw movement balances out perfectly to 0.0%, holding temporal parity precisely at the previous day's baseline of 77.87%.",
+      "forecast": "The index maintains its current parity waterline at 77.87%, reflecting equilibrium between rapid technological advancement and emergent societal friction. Monitoring continues on labor responses to automated tools and regulatory developments regarding frontier models.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": -0.05,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 7,
+      "sourceItemCount": 10,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 7
+    },
+    {
+      "day": 20,
+      "date": "2026-12-07",
+      "label": "DAY 20: ISRAELI EMERGENCY GOVERNMENT CLINCHED & US JOB LOSS SHOCK",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.82,
+      "current": 77.92,
+      "delta": 0.1,
+      "rawDelta": 0.1,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "Middle East Leadership Transition",
+        "Labor Market Shocks"
+      ],
+      "realignment": [
+        "+0.15% [POL] Eisenkot says Israel emergency government clinched, ousting Netanyahu — (Source: aljazeera.com)",
+        "+0.05% [POL] Hochul proposes raising taxes on New York's wealthy and businesses to fund universal childcare — (Source: theguardian.com)",
+        "+0.10% [SCI] NASA reveals 1st images from the Roman Space Telescope today: Watch it live — (Source: space.com)"
+      ],
+      "anomalies": [
+        "-0.05% [POL] Trump threatens to withdraw troops and halt foreign aid if government funding lapses – US politics live — (Source: theguardian.com)",
+        "-0.15% [SOC] US unexpectedly lost 6,000 jobs in November, a stark contrast to economists' predictions — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "Trump threatens to withdraw troops and halt foreign aid if government funding lapses – US politics live",
+          "sourceUrl": "https://www.theguardian.com/us-news/live/2026/dec/07/chuck-schumer-jd-vance-iran-war-politics-latest-news-updates",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": 0.15,
+          "headline": "Eisenkot says Israel emergency government clinched, ousting Netanyahu",
+          "sourceUrl": "https://www.aljazeera.com/news/2026/12/6/eisenkot-secures-agreement-to-form-government-in-israel",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "POL-3",
+          "sector": "POL",
+          "delta": 0.05,
+          "headline": "Hochul proposes raising taxes on New York's wealthy and businesses to fund universal childcare",
+          "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/07/hochul-new-york-taxes-wealthy-childcare",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "AI-generated music left unlabelled on major streaming platforms, industry report finds",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdGRveGlLaGtWUjRIX01iQ3kxOVV5c05FTEJTeXVyUWhiTExoaERCLUMyRGUxYXJaNmVwWEZJVlhXcUxMYVJJOWo2bW56b1d3NjkxcEN1bmRUN3pKcVFRR3d3OERuMTgzVGhfRjRoMmRTSkZaUkJTTHkwUl9EdnBjVXU5bmk0ejJGX29DdEhxUWlfYmJMYkkyVTlGclBaLUNXN3VzUV9iRFdMdXY1aVFtMXlXWldnRGg0OGxtYjB0VDVGeDg?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": -0.15,
+          "headline": "US unexpectedly lost 6,000 jobs in November, a stark contrast to economists' predictions",
+          "sourceUrl": "https://www.theguardian.com/business/2026/dec/04/us-jobs-unemployment-november",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "headline": "What will Labour’s education plan mean for England’s left-behind children? This headteacher told me | Polly Toynbee",
+          "delta": 0.0,
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTEdPeWswMWxaamRBem5TeFlydE1GN0VoVHpvd21CQ3Nfam1DOUZVTFAwLWVkam1mc1FPSTAyXzJiQ0U2Vnc0S19lNlJyazlSQ2RsZmJDczhEWVNhQUdpZXlqaWVCUzZEbXgzV2JMWW9IWXZ1ak5OaGdiSHZuSXV1VVNlNTN4WmxEQnQyYTAyeEJHck5hblloSThrY0RiRDFtYWZnblFVMnA3c25iWUVGa1hzcw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Eisenkot says Israel emergency government clinched, ousting Netanyahu",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPbW9FOVFxQ2VMdUdXMDMxbXlIWTMzWm53SEh2UElLblp2c0RsaEZaYzA0R3FHQzJoVUYwSUdfSy1leVNXNjhLb2F1OS1OZGwtVERwRXRZbERuNllNNS1GUUpTcjlkWFZKR3JDZERVYi05c2VNZTVfQkxKbDF2clRBYlo1bV93TXFKeTFreDRwSVBBR1lxSlJPamdIalbSAaIBQVVfeXFMTkowOG5sNkxzQVBtbTNHRmNjblBGQW5jWDl5b2xfV0hQeW5sUGdCV3JtTVNrcTE5ZnR5RW9JWmJYYjlmVE9NZ05rV0xoLUVRcXVWd00tYXZLcGI1dG9waGhyaWlrYm16NGg1ZndvbFZtYV9ieGxkSDFwRE81TG1sTElJN2xYa0cxRENGdzBnRExfR283a0VxUTRaemVuSjZUaDVn?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "NASA reveals 1st images from the Roman Space Telescope today: Watch it live",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZVctRVRxbHdHa0czYWRueThIUWx1V0xXQm90R0hhVWpicXZhNWV1b2plZ1gyaVEyOHJmN1NJVWkxZzFUUVo2SmtUYU1UQ0pUZ01BR0VfUWVfX2pfX1hxLUEzV0NfSE9fZVFtdUJiRTgyYTI1WUlUUDZhb1N4YTExdEdsbS13MWdVa0t2ay1RM3F5Qm9FZnFSRjZ5UDN5TkJsLUViUzI1bDdkQ1ZOTFgzMmJmNlV6UQ?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "SpaceX launches 32 internet satellites to orbit — but they aren't Starlinks (video)",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPS2dKV3ZoZkJvcGxjQzNBa3U1LUtkV25PbUNuUVlIWjA0bE9UY3FWMVVXRVVyUDFIaFU3VWp5ZHJla1VrT0NVWWhkNFl4Rm1YMXdZV0lYajRhc0xLM0lWOWprVS1uNTlBUGlrUU40MGhvZDFuaGdNNFhLbVFsNzlGYUtGLXhLYkh3LVRnaEJZSVZFV0lBLTluODVuVDNxTFdfYXBpeUh0bFF5UnFLZm1Bdnl6QmZScjJNSDZSUXdJZkp6YjNSajZwMw?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-3",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Chemists work to solve heat and noise concerns of AI data centers",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1pZHY1UzFUbEdWN3c3c2x6UTd6UTFwRGNXQWxFMXRmSFVjRFFPMTRRdE9RTXNjMU0zVGxvaWowSHRQc0FUczZjYjFlUXFCN3hORlpkMzF4MVdabHhxWFFFaEhYdllXQlc5ZFFEZw?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-4",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Pollution and collision risks: Opponents look to overturn approval of 1 million SpaceX data-center satellites",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPQ3dQREpyMnBmODdEX21zUkE1Mm5FQ3NFQUlweG9PNkZhWGIxeUxYT2IxUkczWnBadk0xOTQyUzUtQUUtSF82QTQxZ2tma2pNbFZKelpvSzluQmwyb2t3V3AxYTNMUmQtT1VrdDRwWVBEVWNxaEgyX3Q2aEtCR0xXYXhPOGhQREZhNFBkTFhfZ2U2NU5nRDV0TXA1QTNYT2taOEFudEdQeFFMdENmZ3Y0OTVMLWpWLVd6azRWX3FmTHlleHF1OE95UkpXWkNQN2tjZEg1dmN4X0ZkMW9hTlZnWGJ3blhjVnRmVkpYb1RkMzM?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "US supreme court weighs challenge to trans youth protection law",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdnNkRV9OTWtuNE9HcUJFVDA3d3pLTGltZno1dVBvWlRMR2VZR2w0dUN4X0FBQVVhaVJQTUdOZjFHWnFnSGJCUDlycGs0V3lDemNrNFNJdVB4dlZ3MXh2Q0g3aGFydlBKTkdQQ3ZWRXJaMk9DT29OWl9JWW9GYjNWelpaOVROcS1ac2lERw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 20 evaluation processes several significant political and economic entries under rigorous strict scrutiny. POL-2 (Israel emergency government / ousting Netanyahu) shows major executive restructuring but falls short of absolute irreversible structural permanence under Prong 3 to qualify for a TCE breakout, scoring a positive realignment of +0.15%. SOC-1 documents an unexpected monthly job loss in the US (-6,000), registering a mild anomaly of -0.15%. SCI-1 captures NASA's Roman Space Telescope imagery release, logging a positive technological/scientific milestone of +0.10%. Other candidate entries represent standard political posturing or routine judicial/legislative developments, netting a modest positive daily drift.",
+      "forecast": "The timeline holds steady near 77.92%, safely above the 75.0% Sovereign Anchor baseline. Continued macroeconomic volatility and geopolitical realignments will dictate whether the index tests higher resistance levels in the subsequent 7-day window.",
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.1,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 12,
+      "sourceItemCount": 14,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 12
     }
   ]
 }
