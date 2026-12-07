@@ -32,6 +32,8 @@ NON_RETRYABLE_HTTP = {400, 401, 402, 403, 404, 429}
 _gemini_calls_made = 0
 # Set from canonicalRules.requireServedModelMatch at startup (a list so tests can toggle it).
 REQUIRE_SERVED_MODEL_MATCH = [True]
+# Exit code meaning "already caught up to today": the workflow's catch-up loop stops on it.
+EXIT_CAUGHT_UP = 3
 EVENT_TYPE_ALIASES = {
     "TCE": "TCE",
     "TEMPORAL_CONVERGENCE_EVENT": "TCE",
@@ -1569,8 +1571,8 @@ def main():
     # Enforce UTC Date Gate to prevent future-dated runs
     today_utc = datetime.datetime.now(datetime.timezone.utc).date()
     if target_date_obj > today_utc:
-        print(f"Target date {target_date} is in the future (UTC today: {today_utc}). Skipping run.")
-        sys.exit(0)
+        print(f"Target date {target_date} is in the future (UTC today: {today_utc}). Caught up; nothing to do.")
+        sys.exit(EXIT_CAUGHT_UP)
 
     active_tce_window = get_active_tce_window(logs, target_day, canonical_rules)
     if active_tce_window:

@@ -29,7 +29,23 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI }}
           GEMINI: ${{ secrets.GEMINI }}
         run: |
-          python update_parity.py
+          # Catch up: ingest every missing day in order (oldest first) until today, so a missed run
+          # (outage, billing cap) does not leave the index permanently behind. Exit 3 = caught up.
+          # If a later day fails, the days already ingested are kept and committed; the next run resumes.
+          set +e
+          INGESTED=0
+          for i in $(seq 1 10); do
+            python update_parity.py
+            rc=$?
+            if [ "$rc" -eq 3 ]; then break; fi
+            if [ "$rc" -ne 0 ]; then
+              echo "::warning::Ingestion stopped with exit code $rc after $INGESTED day(s)."
+              if [ "$INGESTED" -eq 0 ]; then exit "$rc"; fi
+              break
+            fi
+            INGESTED=$((INGESTED + 1))
+          done
+          echo "Ingested $INGESTED day(s) this run."
 
       - name: Sign & Verify Canonical Attestation
         env:
@@ -59,6 +75,8 @@ jobs:
           else
             DAY_NUM=$(python3 -c "import json; data=json.load(open('telemetry.json')); print(data['logs'][-1]['day'])")
             PARITY_VAL=$(python3 -c "import json; data=json.load(open('telemetry.json')); print(data['logs'][-1]['current'])")
-            git commit -m "telemetry: ingest Day ${DAY_NUM} parity state (${PARITY_VAL}%) [skip ci]"
+            FIRST_DAY=$(git show HEAD:telemetry.json | python3 -c "import json,sys; print(json.load(sys.stdin)['logs'][-1]['day'] + 1)")
+            if [ "$FIRST_DAY" -lt "$DAY_NUM" ]; then DAYS="Days ${FIRST_DAY}-${DAY_NUM}"; else DAYS="Day ${DAY_NUM}"; fi
+            git commit -m "telemetry: ingest ${DAYS} parity state (${PARITY_VAL}%) [skip ci]"
             git push
           fi
