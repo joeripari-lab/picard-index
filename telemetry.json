@@ -3119,6 +3119,179 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 12
+    },
+    {
+      "day": 21,
+      "date": "2026-12-08",
+      "label": "DAY 21: JORDAN WARS RULES PLEDGE & ROMAN TELESCOPE FIRST LIGHT",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.92,
+      "current": 77.92,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [],
+      "realignment": [],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "How major US stock indexes fared Monday 12/7/2026",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUVpHck5ka1RaeDR6RC1uUXdGcFhtNWIzVXAyUHpzcEEtRkkzei1jREtKS1hCeXJFX2ZGcXc4c0VPekFrMUl4SWZLbGJBb3FOcjZGdU1RRnl6Tmlibmw5UmxyYWdLNzcyNTVsYTNiOVZsVWk2bUVRTjZMUHZxZ1R4LXJEMnZFWG9UVTJqVGxnMDlLT3c?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "More than 100 states pledge to uphold rules of war at Jordan conference",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVkZCd0VUTzZGdF84MmJmUXpldFlIOWZHdldCX1owS3hWSjhRYkJWcTV6Q1I0cEh0LThKdmhCQkdmc2pSTHJQN1ltWTc0NWJpcUVBZ3dwRTFmZ3hIaVg1c25GY2NIbFR3UVJrZTd5Uk42SmdzRzBLOVZfaTU2TVNGdDBYeFVtSlVteV9NcW1mTkFsZ09FWmplT0tPXzNoTGp3ZTJpQXJMWjZWNGoxXzFabWJB0gG3AUFVX3lxTE5EN3JITEZtVTNDUTctQWxVVGNWbkp4bHFNMzh0N1M2U2YxNVNZM2xpN09jc1ZmSHUwTjFSWWozQ0d2dGQ1V2hIOEs3ZnkzbTdkSXh0X1pFaFdoMndPZFV4UEdydWd4el9NcXVOQzA1R21uOGxlUlZaMUg0Y21SWnhPTHpkc2xZWE4ybGtxVkFKZ2ZadElpRDJVNUZLNEZ1cHM5djJfRGY2RGZqOUppSFd5aDNFZ2R6dw?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "NASA unveils stunning 1st images from Nancy Grace Roman Space Telescope to reveal 'just how extraordinarily beautiful the universe really is'",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOG9UYnRrdEpreS0wSTBRVVo2ZmZyUXdMWGJXTmRWZ2tGRTRSVzJJTk9sUnFTb0Ixd3dIR19yZm9Mb3dEa0Y2OTdWTWgwY3hLUVphQkxUUklpQ2wwN1JzNXdUbTcwY0x6Q1hkZzhmTm1YNktSQkVXOFd5SXJ6dUZGWFFhR1NPbG1fanlYT2NjeWQtQTQtNzFWM3lJTTJ0QXIzbmhKaDVSNVRKeTA?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Watch China's Tianwen-2 asteroid probe collect rare samples from Earth's 'mini-moon' Kamo'oalewa (video)",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNcHVYR3UxS2tCbGQyZEhGMUNJeXllci1ueWFRa2FZeE9Nc0tvaExqRmNQeHF1SlE3cUpMSVVLaS1WejlpUWo5bTdvWlZQWm1XX0RRb2VEUkFzT1JCZ0h4RzNZQ2tzdXh1TXNZdFh5RlBFMmpURWJLSVczZWt2VHVRMGRaNmQ5SUdHRXdFV1B4aVpuSUx2R2VVTHYtRGd5MzNYTFdjTGlFdUZVRVVEbXdWa1hKMzVnbXNTa05LWjZLeGJxbzJvQ1F3VjVfa1hibWhySGVIak4yRGhWa2pma2lMNl9laGhUVldzcHdZcHZPZkI5LU0?oc=5",
+          "source": "space.com"
+        },
+        {
+          "sector": "POL",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SOC",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Today's wire inputs reflect standard diplomatic conferences, routine financial market roundups, and standard astronomical discoveries. Under Prong 1, international diplomatic pledges to uphold rules of war and the release of space telescope imagery represent ordinary statecraft and baseline scientific progress rather than structural paradigm shifts. Therefore, all candidates yield 0.0% delta, resulting in a noise floor day at the current timeline parity.",
+      "forecast": "Timeline parity holds steady at 77.92%, maintaining a comfortable cushion above the 75.0% Picard Baseline. With Cycle 3 Weekly Hindsight Audit concluding, structural permanence metrics across trailing developments have been fully reconciled.",
+      "weeklyHindsight": {
+        "cycle": 3,
+        "auditedDaysRange": "Day 15 – Day 20",
+        "auditDate": "2026-12-08",
+        "status": "AFFIRMED_PERMANENT",
+        "reversionDelta": 0.0,
+        "auditedItems": [
+          {
+            "originalDay": 15,
+            "sector": "POL",
+            "headline": "House passes bill to speed up permitting reviews for energy and infrastructure projects",
+            "originalDelta": 0.15,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Permitting reform framework successfully maintained legislative momentum without executive or judicial blockages over the 7-day window."
+          },
+          {
+            "originalDay": 15,
+            "sector": "LAW",
+            "headline": "House passes second Epstein files transparency bill",
+            "originalDelta": 0.1,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Transparency measures sustained bipartisan backing and met Prong 3 threshold for systemic record access."
+          },
+          {
+            "originalDay": 16,
+            "sector": "TECH",
+            "headline": "OpenAI frontier model cracks UK’s most sophisticated cyber-test in five hours",
+            "originalDelta": 0.1,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Empirical benchmark breakthrough held firm as a structural milestone in autonomous capability."
+          },
+          {
+            "originalDay": 16,
+            "sector": "LAW",
+            "headline": "US judge signs off on settlement of up to $35m for Epstein survivors",
+            "originalDelta": 0.05,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Judicial settlement approval enacted binding legal remedy with permanent structural fallout."
+          },
+          {
+            "originalDay": 18,
+            "sector": "LAW",
+            "headline": "Second federal judge blocks Trump's proposed arch, adding another barrier to the contentious project",
+            "originalDelta": 0.1,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Injunction held through the week, cementing legal barrier against project execution."
+          },
+          {
+            "originalDay": 20,
+            "sector": "POL",
+            "headline": "Eisenkot says Israel emergency government clinched, ousting Netanyahu",
+            "originalDelta": 0.15,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Coalition restructuring held up across consecutive news cycles as a major geopolitical realignment."
+          }
+        ],
+        "reasoning": "The 7-day retrospective audit across Days 15 to 20 confirms that structural gains in legislation, legal settlements, and geopolitical realignment have maintained their binding nature and avoided judicial stays or executive walk-backs, validating a net zero hindsight adjustment."
+      },
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 4,
+      "sourceItemCount": 9,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 4
     }
   ]
 }
