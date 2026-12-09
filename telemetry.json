@@ -3292,6 +3292,132 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 4
+    },
+    {
+      "day": 22,
+      "date": "2026-12-09",
+      "label": "DAY 22: FED STAYS PERSISTENT & CHIP DIVERSION INDICTMENT",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": false,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.92,
+      "current": 77.92,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [],
+      "realignment": [],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Zelenskyy urges US to keep troops in Europe after Trump withdrawal threat",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOazJyMnlVVDljVUNndllFYVlSWXRUUzZZZTlGazNRcGVXS3hIZ0Yyb1JUU0JHTkZIb2o4a2x2S3QtSUNTNUtMdmlMa1h0MV96blFTVW5MUWtGdUVDRlBteWFTUXQ4Z3pGX201ZVY1b2Q4ZW96dElGVV9PeUt3V3RRQzlxNnowMUw2cFhBOTVtNmo3VnZfZ2xaNVJqQ3ZjZlYySmJ6TUFoMGYtdDhNY2NnMw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent",
+          "sourceUrl": "https://apnews.com/article/federal-reserve-inflation-trump-f0124787a6628befee2be98e9ec5fd77",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "ECON-2",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "How major US stock indexes fared Tuesday 12/8/2026",
+          "sourceUrl": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-6070d27fec8b7d8d78c399395771e57e",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "Chinese CEO working on behalf of Megaspeed diverted Nvidia AI chips to China, US indictment alleges",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOanN1LWF4TzltU0tsRW1LaG5OcHNrOXN2dVlMcG8ta2JRS3NjalVSTk1Bc0xFS09sTVRPSVAyYUc5X2xxZkxaTGlfZzY5VndRZzlSYWVsOU1XeVVBRnhfUDFkekRtclVmSlJLTzN0YVZKaS1XeDFnWHBKZnUzS3JGTHNSRmxCM0V2Yzh3UDZVSkdfR2VyeE5UR3Vya1NhN1JJNFRRSmk2MExXWDg?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-2",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "New York Times sues Elon Musk’s AI company for copyright infringement",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPY2s3cUpfalh1bV9kbzI1Y3ppYVJKNmxiMHJSOHhJdjdpSDFkXzdKX25DTWREckVsRzI5c0FzbGdYd0xYNHBtMkZfbDlrbHFLWFlVWEtlTUg3N0xiWk5Tdm1tRWt1d01IUzRjLV9hblJGVUtDMDV6RlhPVHNuMENITGdxWjJDU0hNa0xlX2R5X2lVX0hTak1MNmlXZ3VIUzZYNlRfVTY1TXFNNDJaa0FSeElmaFpfV3M?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Dark Skies, Dazzling Streaks: Your Guide to the 2026 Geminids",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNbWlGNWNaSnRscGlTek9kNEZUc25aUGtqM2RnNkZnLU1VcVFlLThISWdoYUJ2RWh5ZjRuUTlhYmh3RHBwaGp6XzY5YS1HTUQwUHRWRFN2b0Zwa2k5dF9MWnczeVdCWTNGaE1VY1lsdTk5MGEtUlVMRmJCNGdVRXNSVEVPR21OSTBXOW1WMHVMbVVzaUdpUTgyOGhYRFpIaHY5VHNEbGVsV2hIcnRDd1B6MVZaeVg?oc=5",
+          "source": "nasa.gov"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "headline": "Wound Healing and Lunar Construction Studies Top Research Schedule",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcTRkZFQ4S3kxeDhIbXQ3ZU1OdWU1eDNMZ09ZSWhwanFxWjJna0xRN0U4ekRrWFVwSV9fblZ4VUNWaEV3d1FZOTN1aGxxUEI2NU1sQTRjU2UtT1lqYm9WUzVUQm9vRlBLZk1TT08zLVEtTDZyMU1xNS1PZng3QXlITnRhcUhfd2FhdGZZSG9QU3oxTVFlcW5aTTVXZ1R0dElhVHRqN1lQVUwxNjB4TjVuelp3N2dSLUxtOVE?oc=5",
+          "source": "nasa.gov",
+          "delta": 0.0
+        },
+        {
+          "sector": "SOC",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 22 reflects standard political and economic friction without major structural departures. The geopolitical rhetoric from Zelenskyy and trade/legal friction regarding AI chips and copyright (TECH-1, TECH-2) represent ongoing tensions rather than irreversible systemic shifts under strict 2014 baseline standards. Economic updates regarding anticipated Fed actions and stock indexes are standard macroeconomic fluctuations. Therefore, all items are neutralised at 0.0% resulting in a noise floor standard day.",
+      "forecast": "The index remains stable at 77.92%, holding comfortably above the 75.0% baseline waterline. Upcoming market decisions and regulatory actions will dictate any movement as the temporal parity cycle progresses.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 7,
+      "sourceItemCount": 11,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 7
     }
   ]
 }
