@@ -18,7 +18,7 @@ import urllib.request
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TELEMETRY_PATH = os.path.join(BASE_DIR, "telemetry.json")
 ENGINE_LOCK_PATH = os.path.join(BASE_DIR, "engine_lock.json")
-ENGINE_VERSION = "v2.9.0"
+ENGINE_VERSION = "v2.9.1"
 # Grounded search + weekly audit + 7-day history can take several minutes on one call.
 GEMINI_TIMEOUT_SECONDS = 300
 GROUNDING_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
@@ -107,7 +107,7 @@ def build_system_rules_prompt(rules: dict, is_weekly_audit: bool = False, target
     tce_pos_cap = rules.get("tceWindowDailyPositiveCap", 0.63)
     rev_cap = rules.get("weeklyHindsightMaxReversionDelta", 0.30)
     allowed_domains = ", ".join(rules.get("allowedSourceDomains", []))
-    allowed_meme_domains = ", ".join(rules.get("allowedMemeDomains", []))
+    allowed_meme_domains = ", ".join(_allowlist_for("MEME", rules))
     tce_lo, tce_hi = rules.get("eventDeltaRanges", {}).get("TCE", [2.0, 5.0])
     tfe_hi, tfe_lo = rules.get("eventDeltaRanges", {}).get("TFE", [-15.0, -3.0])
     min_event_sources = rules.get("eventMinIndependentSources", 2)
@@ -721,9 +721,14 @@ def resolve_grounding_index(grounding_info: dict) -> dict:
 
 
 def _allowlist_for(sector: str, canonical_rules: dict) -> list[str]:
+    standard = list(canonical_rules.get("allowedSourceDomains", []))
     if sector == "MEME":
-        return canonical_rules.get("allowedMemeDomains", [])
-    return canonical_rules.get("allowedSourceDomains", [])
+        meme = list(canonical_rules.get("allowedMemeDomains", []))
+        # Viral stories are mostly carried by the general wires, not entertainment trade press.
+        if canonical_rules.get("memeAlsoAllowsStandardDomains", False):
+            meme += [d for d in standard if d not in meme]
+        return meme
+    return standard
 
 
 def _norm_text(text: str) -> str:
@@ -1477,8 +1482,13 @@ def run_dry_run_check(canonical_rules: dict):
     rss_item = {"sector": "POL", "delta": 0.1, "headline": "Governor resigns amid scandal", "sourceUrl": m["url"]}
     assert _is_source_verified(rss_item, canonical_rules,
                                {"verifiedSources": {normalize_url(m["url"]): "apnews.com"}}) is True
+    meme_wire_ok = bool(canonical_rules.get("memeAlsoAllowsStandardDomains", False))
     assert _is_source_verified(dict(rss_item, sector="MEME"), canonical_rules,
-                               {"verifiedSources": {normalize_url(m["url"]): "apnews.com"}}) is False
+                               {"verifiedSources": {normalize_url(m["url"]): "apnews.com"}}) is meme_wire_ok
+    assert "apnews.com" in _allowlist_for("MEME", canonical_rules) and "variety.com" in _allowlist_for("MEME", canonical_rules)
+    assert "variety.com" not in _allowlist_for("POL", canonical_rules), "meme trade press must stay out of structural sectors"
+    assert _is_source_verified(dict(rss_item, sector="MEME"), canonical_rules,
+                               {"verifiedSources": {normalize_url(m["url"]): "tmz.com"}}) is False
 
     for n, c in enumerate(cands, 1):
         c["candidateId"] = f"POL-{n}"

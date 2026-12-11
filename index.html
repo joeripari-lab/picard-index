@@ -706,7 +706,7 @@
       <div class="brand-title">
         <div>
           <h1>THE PICARD INDEX <span style="color:var(--text-muted)">//</span> TEMPORAL PARITY</h1>
-          <div class="sub">8-SECTOR NEUTRAL WIRE & CULTURE AGGREGATOR • ANTI-TAMPER ENGINE LOCK v2.9.0</div>
+          <div class="sub">8-SECTOR NEUTRAL WIRE & CULTURE AGGREGATOR • ANTI-TAMPER ENGINE LOCK v2.9.1</div>
         </div>
       </div>
 
@@ -809,7 +809,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--prime-green)" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             TIMELINE VITAL STATS
           </span>
-          <span class="badge badge-purple" id="activeWindowBadge">LOCK v2.9.0</span>
+          <span class="badge badge-purple" id="activeWindowBadge">LOCK v2.9.1</span>
         </div>
 
         <div class="vitals-grid">
@@ -832,7 +832,7 @@
         </div>
 
         <div style="background: rgba(179,102,255,0.03); border: 1px solid var(--border-accent); padding: 0.4rem 0.6rem; border-radius: 4px; font-size: 0.7rem; font-family: var(--font-mono);">
-          <div style="color: var(--meme-purple); font-weight: bold; margin-bottom: 0.1rem;">ENGINE LOCK v2.9.0</div>
+          <div style="color: var(--meme-purple); font-weight: bold; margin-bottom: 0.1rem;">ENGINE LOCK v2.9.1</div>
           <div style="color: var(--text-muted); font-size: 0.65rem;" id="windowStatusDetail">8 Balanced Sectors (incl. LAW & MEME wildcard). 7-Day TCE Convergence Window & ECDSA P-256 provenance active.</div>
         </div>
       </div>
@@ -1107,7 +1107,7 @@
 
         <div class="about-subtitle">3. How Information is Vetted & Verified</div>
         <p>
-          The pipeline queries Google Gemini with active Google Search grounding, strictly restricted to tier-1 neutral wire services and institutional records (<em>Reuters, Associated Press, AFP, BBC News, Bloomberg, PBS NewsHour, NASA, ESA, Nature, ICJ</em>).
+          The pipeline queries Google Gemini with active Google Search grounding, strictly restricted to tier-1 neutral wire services and institutional records (<em>Reuters, Associated Press, AFP, BBC News, Bloomberg, PBS NewsHour, NASA, ESA, Nature, ICJ</em>). The <strong>[MEME]</strong> sector may also cite entertainment and internet-culture outlets (<em>Variety, Billboard, The Hollywood Reporter, Rolling Stone, The Verge, IGN</em> and others); since v2.9.1 it can cite the same wire services too, because viral stories are often reported mainly by the wires.
         </p>
         <p>
           To prevent hype cycles or partisan outrage from inflating scores, candidates attempting to bypass the <strong>+/-0.5% daily cap</strong> must clear the <strong>4-Prong Strict Scrutiny Gatekeeper</strong>:
@@ -1127,9 +1127,9 @@
           If an event dissolved, was stayed by a court, or proved to be non-binding posturing, the engine applies a bounded <strong>Reversion Adjustment</strong> (capped at <strong>+/-0.30%</strong>) and publishes the recorded itemized reasoning directly in the public dashboard ledger.
         </p>
 
-        <div class="about-subtitle">5. Anti-Tampering Engine Lock v2.9.0</div>
+        <div class="about-subtitle">5. Anti-Tampering Engine Lock v2.9.1</div>
         <p>
-          All scoring rules, caps, domain allowlists, TCE window multipliers, prongs, and weekly hindsight parameters are cryptographically sealed in <code>engine_lock.json</code> using SHA-256 (<code>0d27f166924484b3...</code>) alongside a prompt template lock covering both the judge and the per-sector news-gathering prompts (<code>879a3c88cab6b1bd...</code>), and signed per-run with ECDSA P-256 (<code>attestation.json</code>). Any manual alteration or prompt tampering immediately fails both CI/CD and in-browser provenance verification.
+          All scoring rules, caps, domain allowlists, TCE window multipliers, prongs, and weekly hindsight parameters are cryptographically sealed in <code>engine_lock.json</code> using SHA-256 (<code>f204a445e55c87cc...</code>) alongside a prompt template lock covering both the judge and the per-sector news-gathering prompts (<code>6938658b27d8a4be...</code>), and signed per-run with ECDSA P-256 (<code>attestation.json</code>). Any manual alteration or prompt tampering immediately fails both CI/CD and in-browser provenance verification.
         </p>
 
         <div class="about-subtitle">6. Event Types, Windows &amp; Acronyms</div>
@@ -1164,6 +1164,16 @@
       </div>
 
       <div class="about-section" style="max-height: 60vh; overflow-y: auto; padding-right: 0.5rem;">
+        <div style="border-left: 3px solid var(--pfa-gold); padding-left: 0.75rem; margin-bottom: 0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--pfa-gold); font-family:var(--font-mono); font-size:0.85rem;">VERSION 2.9.1</strong>
+            <span class="badge badge-dim">2026-12-11</span>
+          </div>
+          <ul style="padding-left:1rem; margin-top:0.3rem; font-size:0.78rem;">
+            <li><strong>MEME Source Coverage</strong>: The MEME sector could cite only entertainment trade press, so viral stories reported mainly by the wires were unreachable (for example, the death of Punch the Ichikawa City Zoo macaque on December 11, covered by AP, CBS and ABC). MEME may now also cite the existing wire allowlist. No outlets were added, MEME caps are unchanged, and the engine still judges each story on its own.</li>
+            <li><strong>Anti-Tamper Lock v2.9.1</strong>: <code>engineSha256</code> <code>f204a445e55c87cc...</code>; <code>promptTemplateSha256</code> <code>6938658b27d8a4be...</code>.</li>
+          </ul>
+        </div>
         <div style="border-left: 3px solid var(--pfa-gold); padding-left: 0.75rem; margin-bottom: 0.75rem;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong style="color:var(--pfa-gold); font-family:var(--font-mono); font-size:0.85rem;">VERSION 2.9.0</strong>

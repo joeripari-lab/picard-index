@@ -4,6 +4,17 @@ All notable changes to **The Picard Index (Temporal Parity & Reality Audit)** en
 
 ---
 
+## [2.9.1] — 2026-12-11
+
+### Fixed
+- **MEME sector could not reach the wires**: the MEME allowlist held only entertainment trade press (Variety, Billboard, Hollywood Reporter, Know Your Meme, Rolling Stone, IGN, The Verge, Deadline, Box Office Mojo, Pitchfork). Viral-culture stories carried mainly by the general wires could not be sourced. Example: the death of Punch, the viral Ichikawa City Zoo macaque, on December 11 (covered by AP, CBS and ABC) was missed by Day 24.
+
+### Changed
+- New rule `memeAlsoAllowsStandardDomains` (true): MEME may also cite the structural allowlist (`allowedSourceDomains`). No outlets were added; meme trade press stays out of the structural sectors. MEME caps, the Prong 1 exemption and the no-TCE/TFE rule are unchanged. No story is hard-coded; the judge still decides whether and how much any item moves the index.
+- **Anti-Tampering Engine Lock v2.9.1**: `engineSha256` `f204a445e55c87ccbafef4e014cf8217884827c09ec542c0e543bc450a977459`, `promptTemplateSha256` `6938658b27d8a4bede4e0e447fd2eb54a61533a4371b76a1c663f89558c45203`.
+
+---
+
 ## [2.9.0] — 2026-12-03
 
 ### Changed

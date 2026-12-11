@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.9.0",
+  "schemaVersion": "2.9.1",
   "canonicalRules": {
     "pfaBaseline": 75.0,
     "standardDailyCap": 0.5,
@@ -91,7 +91,8 @@
     "independentHeadlineVerification": "googleNewsRss",
     "headlineMatchMinRatio": 0.9,
     "publishedWindowSlackDays": 1,
-    "requireServedModelMatch": true
+    "requireServedModelMatch": true,
+    "memeAlsoAllowsStandardDomains": true
   },
   "objectivityAuditLog": [
     {
@@ -187,8 +188,17 @@
       "twentyFourteenNullCheckPassed": null,
       "thirtyDayDriftStressTestPassed": null,
       "auditor": "Engine Governance (Claude Code session, owner-approved)"
+    },
+    {
+      "date": "2026-12-11",
+      "changeSummary": "v2.9.1 MEME source coverage fix. The MEME allowlist held only entertainment trade press, so viral-culture stories carried mainly by the general wires were unreachable: the death of Punch, the viral Ichikawa City Zoo macaque (Dec 11), was covered by AP, CBS and ABC but could not be sourced in the MEME sector. memeAlsoAllowsStandardDomains lets MEME also cite the existing structural allowlist (no new outlets added); meme trade press stays out of the structural sectors. MEME caps, Prong 1 exemption and the no-TCE/TFE rule are unchanged, and no story is hard-coded: the judge still decides whether and how much any item moves the index. Historical entries left unaltered.",
+      "dryRunSelfTestPassed": true,
+      "directionalSymmetryPassed": null,
+      "twentyFourteenNullCheckPassed": null,
+      "thirtyDayDriftStressTestPassed": null,
+      "auditor": "Engine Governance (Claude Code session, owner-approved)"
     }
   ],
-  "engineSha256": "0d27f166924484b36950d4bcb3473a2cc824d7314058026b1936b8ceb4e6aecc",
-  "promptTemplateSha256": "879a3c88cab6b1bdbd55bf8b412b34bd31e48b253b69134e82929ec0d38977d1"
+  "engineSha256": "f204a445e55c87ccbafef4e014cf8217884827c09ec542c0e543bc450a977459",
+  "promptTemplateSha256": "6938658b27d8a4bede4e0e447fd2eb54a61533a4371b76a1c663f89558c45203"
 }
