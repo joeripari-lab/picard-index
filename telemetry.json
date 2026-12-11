@@ -3557,6 +3557,151 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 8
+    },
+    {
+      "day": 24,
+      "date": "2026-12-11",
+      "label": "DAY 24: ISRAELI TRANSITION, US-IRAN VOTE, & TRUMP-CHINA TRUCE",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.87,
+      "current": 77.97,
+      "delta": 0.1,
+      "rawDelta": 0.1,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "Middle East Political Transition Watch",
+        "US-China Trade Truce Dynamics"
+      ],
+      "realignment": [
+        "+0.05% [GLOB] US House votes again to end war on Iran, with support of four Republicans — (Source: aljazeera.com)",
+        "+0.05% [GLOB] World reacts as Eisenkot ousts Netanyahu as Israeli PM — (Source: aljazeera.com)",
+        "+0.05% [GLOB] Trump says US will extend trade truce with China — (Source: reuters.com)",
+        "+0.05% [MEME] Disney Game Leak Appears to Confirm Trailers for The Simpsons: Hit & Run, Kingdom Hearts 4, and More at The Game Awards 2026 — (Source: ign.com)"
+      ],
+      "anomalies": [
+        "-0.05% [POL] Trump administration suspends funding to California coastal commission amid SpaceX dispute — (Source: theguardian.com)",
+        "-0.05% [POL] Jensen Huang expresses regret in testimony before House intelligence committee — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "Trump administration suspends funding to California coastal commission amid SpaceX dispute",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQVJNYUtGQU9KSW94MjdnRkZ2UUp2c2NDOTMtTWdTTmxOcC15ZG05MmNha2ZnTTdJYVYwdTRFY09ZLURZQ2I1UTZtOEVnYTdjNGxaa0lZMU5od0RIaklEbnZjSFNaOVkyRE5DM3Q3a0tEcFBjeFc1d2ljWVRFWHhuVndJaDhSSjZYb2k3cVF4MGJRREtneHc?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "Jensen Huang expresses regret in testimony before House intelligence committee",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMFdUMnpRR2EtWkN0dGlodFhyZXhwLUtPSWdDQTRid2JqbEJkRDI1N1NXejRGYkg3cVlmb2V3WVFaYUdQMUpNRUVuWVFJdGcwalJ3ekNiTndvX0hydWpTWG1lbUdGbGJxbGJncnF4LVJ1YVR1T3ZMUkJiVGQ3bDdfQTV4bVdxMk5Cd3FOazZuZXk3ZlNDNHd6MUhVZk9GNm5zYWc?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "Wall Street swings sharply on worries about interest rates but ends nearly exactly where it began",
+          "sourceUrl": "https://apnews.com/article/stock-markets-ai-earnings-oil-4edcac40c482ff96b1e1e8588b523aed",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Trump pick for civil rights agency advances despite concerns about pregnancy rights, bipartisanship",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMC0yQkVwamVZUDB2RUZMWnVydWRJbnBkUDh6QkladmhjTElWZmtlVmR0dThYZlVjRHg4VU9zbWxReWxyZWhsX0gwYXUtZmlCM3RMSkdiWFNjWTdrczZ4Tlg0WURSbFhxZXhDTDF4dnlLVUdxeXlwaUR1VTR5YnJpWXItYW9UcFhwX1dHY09QcGhKRjRQeDR5bmMtcmEzbzZqYlJyQTFHUUEyMThPVGFrVnIyQWhiaGJj?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Will the US government shut down? Here’s what to know",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNjhQRUhjSFFKR283Mlg4WDIyWVdzR2lWMlBVQjZhZHRBa2xlZlpGSkdMUVE4MUlyenJTWllfdUU1V0NyVklkX3hnV3EwVVA4SkxPRHR0dlNKVTV5X09sWk11V25faEVIXzNEb0RfdFhmSUFYVWVlTFpkc0ZJTGMxYUkxbzlzWGZ4b25DeFE4QzFFY0pVSHNDYdIBngFBVV95cUxPNmFGb2JOR005dkt4MnJVZ2E1WXZ1ZXhaVG5pbE9mN3liNDRGR2ZydU5ZdGl1bzJCUEVKMGZpeklKME5pTG1lTWdwZVVySUNvLUxDWlZJczBwTDFOaXUtamRfZDFmVU9TbXdlRkdma0pMaUtTMXpWenZ0dTl6LWQ4NGYtb1BLbWJhV1JzV0NuWV9aTEJuRWIwYnh1MXFSQQ?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "delta": 0.05,
+          "headline": "US House votes again to end war on Iran, with support of four Republicans",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNLXRPSV9JcnFBaktuMFl1dWwxTjhQOXpaTEpBYnBCTGlxcUU2cE5fbDI0dEtPWU5JSlNIRk5zelFaMWpOYlhXYjVJbHB6eTFZazJLTXpXVzZqaEt0OWFLYk14TzlxWjl6SmtHTUNTZS0tdGZqd3RKdjRHNlFzdXF6WEthazBWcmJadnVoZE1LMWtpSEo5MjBLVy1ZVmtmRWVQd21keXVUc1NiNnYtTFJGajVLdS3SAboBQVVfeXFMTUdqSWZWenh0WnAtVktwa3I0RWhWLVJOd3VuOHJpUXlIZDVXdWl1ZThIaVJucE0zdWZwbnZfQUl2OVZhNUNmb1ptUjhEZEdWdDBxa3M5YjFnemp0UEQ4Ni1KN2Q1amRnRXNjaTUybV92Y2VJTHU0cFBmVE9WRDV0SWpUZlZFdEdVQzMtc0U0dzctOGViQjdXSmdMLVVKRlBwQkUzbUZoSXdYUlRlUEZtdXJJUTFOX3l0clhR?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-3",
+          "sector": "GLOB",
+          "delta": 0.05,
+          "headline": "World reacts as Eisenkot ousts Netanyahu as Israeli PM",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNXhURkh5UV9Oa3ZkTVlVQS1hVjU2d093Z0ZfaVFCT2lWVVp5OHNWaTdKSFBCTkhnWXpLOFZkZ2tpQWZ1dGhkOGVXcWtJZnlwNGVKVDlvc0haaGdQenoyUmxnWUN1UUgzUzJILWdiZlZVRm9CZjNSS0JjNTliOHZKbnExeDFrcDN3dnJKR3FTUGlaYkZFczZ4YXlyc9IBoAFBVV95cUxPd0VWTklWMERHS2M1ZUhSSFpJZUMwcE44TnRsNUNKbGJRWDlMckdjMzJVdXdpZ1VrSXJWZ08wSWxadmZYM3JPU1N1Ti00dVExRnJZeGRDYVBQQk9heURISUlFSllSdkhIRk9HMm90NWFsN1dKaWllUHFoYmVsQUo1Wnljc18tNURqeHh4cGJlc0lOVjYyeVV4cWZsbVhRcE9H?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-4",
+          "sector": "GLOB",
+          "delta": 0.05,
+          "headline": "Trump says US will extend trade truce with China",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPT1d3V0lTMi1YYVFOcmtwUENUOXV5cVBPdF9VWHdJaEx2N096bW5DdnVFNEh3Z3p2NnRmYXN1bnUzVm9VX0dKUjFkS1E2RExQTDBQN3d3MUFwU0VnYU9GYjh2MWs4VFJOU0JrMnBIVnp4ang1MnI2Vk5YaFpDMjY0TnE3QzVRNS1sdU1yNzhMUmNCNy1IcDBtS3hLdDU?oc=5",
+          "source": "reuters.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": 0.05,
+          "headline": "Disney Game Leak Appears to Confirm Trailers for The Simpsons: Hit & Run, Kingdom Hearts 4, and More at The Game Awards 2026",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcUh4aUd4SXZYTW9KQmZpdlpKMldDZDZrWWFTRkxpQk5oOUFXMkpEdVR3dFFoZURNYkNIRGpQQjdhdUJEX3l4UjlVcHcta2dUaVcwTGd1Q2xjUHhvM1AxWkpiUDJYUGJ4VEVDb2pacE5IeGo1Y1VlZms1Zzh0N084WTJhNEFvV2l1MFNXVzBsUWNTZ3QxZmFjTE5LOWFDMTNZcnJZekdyeEV3aElPSFBibG5CY1Zwb0JHYXdSSGJuTzB4TmVuR0thMWhKTjR0YkJ4X0VCUkV4MGhCTGp2V1NyMDhn?oc=5",
+          "source": "ign.com"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SCI",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 24 captures significant international maneuvering and regulatory friction. The political sector faces minor friction with federal funding freezes and congressional testimony from tech leadership (-0.10% total). However, global developments show positive stabilizing diplomatic movements, including an extended trade truce with China, bipartisan legislative pushback on Iran hostilities, and major leadership shifts in Israel. The MEME sector registers a modest positive vibe boost (+0.05%) due to positive gaming leak nostalgia at major industry showcases. Strict scrutiny confirms standard operating political and geopolitical friction without meeting the stringent thresholds for an un-capped TCE or TFE.",
+      "forecast": "The timeline holds steady slightly above the Picard baseline at 77.92%, reflecting ongoing balancing acts between geopolitical de-escalation attempts and domestic administrative tensions.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.1,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 9,
+      "sourceItemCount": 12,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 9
     }
   ]
 }
