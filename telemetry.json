@@ -3702,6 +3702,271 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 9
+    },
+    {
+      "day": 25,
+      "date": "2026-12-12",
+      "label": "DAY 25: G20 SUMMIT DYNAMICS & DIAGNOSTIC SHIFTS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 77.97,
+      "current": 77.92,
+      "delta": -0.05,
+      "rawDelta": -0.05,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "G20 Miami summit security and diplomatic frictions",
+        "Psychiatric diagnostic framework revisions"
+      ],
+      "realignment": [],
+      "anomalies": [
+        "-0.05% [POL] Trump raises voice at Zelenskyy and urges trip to Moscow in tense phone call, FT reports — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "Trump raises voice at Zelenskyy and urges trip to Moscow in tense phone call, FT reports",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcXJkYUUxUVVkZFFIaHYtck9aQURHWmN3a0FMZnZNODA4REY5NTVVNzZJbTdsYUhFVjg0bEdZQ0dnbk51bVRQTklCcXdjWURpMDhlaTFYN3FSS0pTVEg0SDBQaHozMkU0enRVRWNjMmFzaVZMWFNDVTVzck5FdTZjeTFjZTBVZGc5bVRXS0dYakE0X28?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "headline": "World leaders arrive in Miami for G20 summit hosted by an embattled Trump",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPOFVRbWN1MTU5alk2c0twX09hZUdGRVAtYlFhQVRYajJ2LThPSEVBNW41VVd3akdyamlpYUVxdWNjVUdIeG82QWVTSjRiX255bDdiYjFsd201TzdrX1A5Q08wNUlkMER6SU5BeG5wWjNnOEJZSUtCV21aNUhpV0VVU0tOVGlwaGpCZml4bS1VVFhiSmNMUUpwYVd0aDVINXJrdzJuM2xvRjN4LTlvYkItanpmcGN5aEowWnFN?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "headline": "US psychiatric group makes radical change to how personality disorders are diagnosed",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQZWpsa0hXbGd1ZTZyMlY3OEhTUE5hcjdvQ3VVaHRueWlJV2lqSHZvRDJHYjhiaGNNbTUzMjFmbVNjaTQ0X3Rjbl9aNmM0cW8zd3V1aUQzMjN6cV81ZHNPTlZQVGM4aVcwYXVTR3ZoNmM3cTNPOW9Sc1BieTlzU0x6TDFjRG8wRWlSVDhhWFV3OF9PZ1ZxeEluNHczcnFmV3Y2NUExWVNoZUJGeDQ?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "headline": "More than 70 protests under way in honor of Jacky Jie Cai Liang, who was fatally attacked on New York subway",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPblJYZkZSdjQzbkhycThuYTgwZ0hVYzRQU2RCMk5wNjFZaFBnVkVZbnFrOGVFMGNTYTUzR05yRDdtMDVUbENKRDE3OWk3T2JoTzFNMWNFYjVQMktqSGhUQjExRkJMM2t6d29XRFk0aGVnZHRUUndfdlkwQ3BZSzloMHpTc2NMYmpER3BqY09R?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "headline": "Supreme Court to weigh challenge to nationwide horse racing anti-doping law",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSGp1R0x5VFZHR0ZZYkpUNEdSblR0VDZZYVc0M3pUc3M3N25nWHV0NFlpNWVBTi05VGloV1l4dW9mVGJKSUN1N2REYV9fNUxqQXIway16aGZBMUt0MGdWSTJpZ0tuTkE1RXM5U2huTlpJQmpqVWN6aXdrS2U0dEw1R2pQNDVhRnAtR3JZaW14SmRBTEhYbkRFS2QxSVRPUQ?oc=5",
+          "source": "apnews.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "headline": "BioShock Memento Mori Announced in Chilling Trailer at The Game Awards",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQakZFanhIekoxbmVFajRLQXM2T3ZCeXZnUklnQ1U1MHpPdlpDa1pYdUtFcngzZDEzUmJENVlfZDNiRVpkM2J3ZjZkSHVpdG9iTDJEX2ZaM29zN3JEbzNodUFxWWdSdFVsdlF5WkZJVGtvNkliNnhBS0RiMjZDbzU0MUM0OERUQ1ZPa2NHZDNzUUE0WGNoZlZZa1dyTVF4X3Vp?oc=5",
+          "source": "ign.com",
+          "delta": 0.0
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SCI",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 25 presents mixed baseline friction across political and social sectors. Diplomatic tensions at the G20 summit and reported phone interactions reflect ongoing geopolitical stress, offset by institutional psychiatric classification updates and cultural gaming announcements.",
+      "forecast": "Parity holds steady around the 78.0% corridor, demonstrating resilience above the 75.0% Sovereign Anchor baseline despite perpetual executive friction and international summits.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": -0.05,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 6,
+      "sourceItemCount": 10,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 10
+    },
+    {
+      "day": 26,
+      "date": "2026-12-13",
+      "label": "DAY 26: BUDGET STANDOFF DEESCALATES, GEMINID PEAK & DIPLOMATIC ROTATIONS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 77.92,
+      "current": 77.97,
+      "delta": 0.05,
+      "rawDelta": 0.05,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "US government shutdown avoidance signals short-term legislative stabilization.",
+        "Astronomical milestone via Geminid meteor shower peak anchors positive scientific engagement."
+      ],
+      "realignment": [
+        "+0.05% [POL] US Senate passes bill to avert government shutdown, sending it to Trump — (Source: aljazeera.com)",
+        "+0.05% [SCI] The Geminid meteor shower peaks Dec. 13-14 with up to 150 meteors per hour: Here's how to see it — (Source: space.com)"
+      ],
+      "anomalies": [
+        "-0.05% [SOC] Brother of security guard killed at Milwaukee mosque: ‘That was my baby’ — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.05,
+          "headline": "US Senate passes bill to avert government shutdown, sending it to Trump",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSzlwZ204YWx6a1N4OFZYZ2hOVjFrUkdaUHBwenRmQkhjWnBSaXh6MEExWHBKR043cjlObFg4S0lacF9qb2htR2NVYkh5YWFwMVRYVXJGZUppT3J4NDh1czJuSmZxZFRKVXJvVGg3MTMzS1JlaEl2dUxQSFJETGFOaDBBZEpwOUUzLTI2Z3FIR2pFbzJGZUd5T2JVcGNILUE0V3JqcDF3NFFXLWZDRy1zZTJB0gG3AUFVX3lxTE81dDNiWE1hZ1I1UE9IWEd5Z2FEMFlFZmlWRS14YWVIdTNzaElRbzZ3Wl9NZHNtTnJ2MzU0VzFCeGxUdnRFR1gwMHFLYkl4ZHBIVDRuU0Z6WVZOQ1UyNy1lNmdIZUFxUzJ3ejgzd1NBYTg1VFBFOFRKTEFzdFNRNngyUmEwbUlPOWFEcnNidkxhVkZWdWxnTU95R0w0d3l2bGdkNXhrcnI2SnFSWWkyMDA5WlhGQVQyWQ?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Israeli PM Eisenkot names diplomat Ron Prosor as next ambassador to US",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSHlSOEh3LVM4NGhQWmpwTE85V1BqY0JGMzZVRzl2d0JxVHcwTEJ0UXVQbjRGUnBKc09QbmtPdnFlT2pkMjdyU1lqSDRTSUNxTWJXZXB4NWpOZ1IzVThnZXVUeVV4MnFJRUF2QzdBUHdvMkxvX3ZoVHRZNWxPWHlyVHFldldfR1h3VVVFMHlkcTNhMTBhR1otaWxaMXhQY3MwWHZHYlppaGxhWEFLbmIwd0VB0gG3AUFVX3lxTE1PclpCdGwwRFl3bWNld2psZzRXMmgtaC1kREFpWldPTjNObTM0U25JNnJVUXRETVEzWUxtVEN2WGFVZV9zRlVSQXp4dHg3NVItUXREWmxWa2tORTFhYVA4SXQ4YnU2SmtidWtzTVphdWNnZjd2OGR3SW9BcVRqSE96RVpNVl94NzNKRzFvS1pDRFI3Rm5tZHc4dVF6RTBVUHhsdEw4UllscEczbnZ3aVZ5Vi0wUXR1TQ?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "POL-3",
+          "sector": "POL",
+          "headline": "Zelenskyy renews invitation for Trump to visit Ukraine as holiday ceasefires are set",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN0wxY1BnN093ZURtSGhqY2RKZEFMRVlyWFhmS3JOa3VJcXZLU3hTRE0tOXpPbnZERWNONnk0d01CLVVzaFpZYW5pN29PRE9Zczc1NTQ0a3VqOElpeWp4NGlDZi1VVDBHSkVKdFhiODBWcGN4TG1YTGFnRXItNklwbzV5MUt3RVduYlIxNkxnZnAyNlYxVi1zME4zZ3IzZ2RUUHc?oc=5",
+          "source": "apnews.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": -0.05,
+          "headline": "Brother of security guard killed at Milwaukee mosque: ‘That was my baby’",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYkRhcU5fZk9HOUkwRm5HbThGa2RFaDJnNW5XbEJvZVpiamU3U1RzQVUwSk1hby1JYUtwSDlzNWs2MjQ5bHNLejZ0aW80cFF1a0lKVWVsSGRjbnZXUzhUUkIxejVXSTJFcWhCWU56TnNkaDlUN3FOSjZuRWlaS2h3QmZTT21VWkwtQ2xjTW5yNA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "JD Vance warns CEOs that growing economic inequality will lead to US socialism",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRTVVczJEeXV1bGROX2EtdXNhNEFRUGRmTl91MUNhUnNsTUpManZJdUk4Q29LOWZSOGNPeHdUd3NEemg4N1c5ZlMzb2kzTmFNNUZES3pCLWQ2WVVLOXhDS3NMQmR4eVdaOVlJSXlpWTBUWmZjaVVHZDdFUkVfU000cA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Protest against Israel’s new government leads to arrests, and more Mideast news",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxObVA0M21rakJyU2JJd3hyd093QWVMZGtTWmVldGxXbkIzNVl3blMyczhULXpWQkNDcW5fd3dwdWoyWkN1YXIxM2taLVVKNk1sNjMzZzltNWpFR0wyS1JLN2dfZVgtUVZlRWp5LWN6SkgtenVFMEtkUTNqSU54MHFvbXZ4QUgtTmI0LXFnQg?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Catalan separatist Puigdemont returns to Spain after 9 years in self-imposed exile",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQZnBZaFpnbkU5SWczT2RZOGhiaEhaeVJQODhiUEV1S2FZYXVKeUxuVE9pM1JkOFhCNG1rWnlNSjlYSkVfNlhmYzV3UnExSy1PRG5XZ1dITkN6NXZZRjZHcF9IM3BFQl9wM0lsbVdQSzZtVzhBclJtMG01RzVxeWJqTVY3aDNhbGxiMzlfWWVNWkQxZXo3UXc?oc=5",
+          "source": "npr.org"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.05,
+          "headline": "The Geminid meteor shower peaks Dec. 13-14 with up to 150 meteors per hour: Here's how to see it",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxON01neHpJWWtRTmlONFE4WkdMMHRvWEhTY1hnSHltRlpnUEQ2VXptVnJRZ1BnUHdoRVJXYXdhS3V4WEhna1BpazJsdFBoRzdfU3Q0eG9LYmh3MzRxNkVldHdObWlhbVdPdTM0ck4zYWhrV1oxaGtfb1d6WTlqSGk5cGhxVUxLRUpVXzN5RjFqZEFxY3JzY3JkcmZNUHAydHB1SFdjaElaYjZlc0tMcHU1ZHdqNTczbmNuSGdpcFdXSmQwLXhzSkZ0TGdpZ3plaUM2bU5vRFhLY2M?oc=5",
+          "source": "space.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 26 features routine legislative and diplomatic maneuvers. The passage of a stopgap measure averting a US government shutdown (POL-1) introduces mild positive administrative stability, though it fails Prong 3 for long-term structural permanence (comparable to routine 2014 budget mechanics). Scientific engagement rises via the Geminid meteor shower peak (SCI-1), while localized social friction and diplomatic appointments (POL-2, SOC-1) balance out the daily tally. Net delta safely rests at +0.05%, maintaining equilibrium well above the 75.0% baseline waterline.",
+      "forecast": "The timeline continues to consolidate around the high-77% zone, sustained by institutional continuity and modest seasonal scientific/cultural events. Attention shifts toward G20 fallout and ongoing regional diplomatic talks as the year draws to a close.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.05,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 8,
+      "sourceItemCount": 12,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 8
     }
   ]
 }
