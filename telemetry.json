@@ -4263,6 +4263,151 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 6
+    },
+    {
+      "day": 29,
+      "date": "2026-12-16",
+      "label": "DAY 29: AI REGULATION PUSH & G20 DYNAMICS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 77.72,
+      "current": 77.72,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "AI federal agency regulatory push",
+        "G20 geopolitical discussions on Ukraine and energy"
+      ],
+      "realignment": [],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "OpenAI’s leaders are pushing for a new federal agency to regulate AI tech",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPODlrZF9hTHl0ZGJPSGVaR2lmaWZMU3U3OHpfZmcxdVRSbXFJLTMtQjNHLVM0dDlBTWRxUVFiQ0hGLThHX1pBS3k4UVBQcUNUX0x5cVZPUU9vcFg1VTlCczQ0c1VSR2FyMmxvOE9sZGNBSWs3TmJXM01BVWJDbHJ5Q2ozdHpQNkZ2MWlLYU5rS2dBZUdMSE8tSEZmaw?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Revealed: major childcare group funded criminal defence of paedophile staff member",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPYUtxNHJfdndfOWFmZWFDZDVGRUZDYzF4dzF1RDAzd3JMdFVzQ0pKQ09mb1NKZE9WM0VIb05RM25TV0g4X0E1VFdfQm9nZ2Njak1ORFRPeWxzZGNqOGFLbGRrTGxpOVVQLW1MN3FIdG0ydTlNcFVKQWF3VFc3SWdGSWlPelVLX1RNZWIyUFExZ0NfdTFScW9PcGhTZ3dyeXp0VVl1NGY0SnlteGZwMGZYR0U2aFhvajVoN1FaVktXd0s1N3ByYm9lT3BCQ2VrUDZR?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Nearly 300 killed in security operation against Haitian gangs in Carrefour",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZjFlazNnS29FUkZFZ2dIMXI5SmNOOHBubkRvd3VSTlJZRXBHem1KUEdvQkkzdnNQeTBtSDNRcXNkWkZMN1dWaEJ6WEFYdjFMYlo3eGNzV0lCMDFfTXBGRlN2VDgyMnBydFJtN3RwQVN3MFhSU0gxVE1LSUVUZDA0ZVJUb1Foc3dmalBhYmdoZThxYUtGdGJQQ2hjYlpKSUMwNkdYMk1BWUJWVkhqWlRrRg?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-3",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Venezuela announces presidential pardon for more than 1,000 political prisoners",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNWp0N1E3RkhfQVVITzZqYnI5ZFpGc2NCOTlyWGdSbzJndDhUaW9ZcGJjYnZJb203YS15Vmk5R3BiUExPUEZCcFpSM19Mb3FXUk11MEV2RlVsWmVCTlZ5VDU1dlpxQjB2eDhXTXJIRGVJakdPd0dudy03cV9EYzYtNUI0THFoOTlGMy1vMUU5N0RHTDFwelJmeXh4QQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-4",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "SNP stands in way of Burnham’s plan to water down UK electric vehicle target",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcW5LMTVfRGJURTFySVVXdDI1Y0NBWFNFV1g4YWhSSXJYRzBoZm84T2Jpbzd1cUF5ZkRycUpyamlLZ0JpS1V3bnI3My1nTC1KcVFGV1ZaNldQMi12YmNfQUFxVWdlY2toMjktZXdUcDdZY3hRbDNlM2lmYW9ybzJtaGFfMU5iemw2RHVlaDRBUTdZUUZWUTNUSnktOVNBdlVWRWtrRl9OUy05LVNqQ3MzbFFTRQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Ukraine, AI, energy security dominate final day of G20 discussions",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQUF6bnhKLUVrb0RPR1FTamxjdTQzYlBrOEk5NWQ0T1EteExHTS04SmJZMWZ0X3NHQnhyVXRhUjVqc2EwNl9XUjR4OGpXcXNNRjFsb3Z5YVRNTmtxV2Z3NmliWTh4NG1CbXdYcmsyZFJUMl84cVNBVjZmekRmMDQ2UHNjcnZGenlWYVVaenc1dTMzRkVDdUc1NEt4YmFzaGlubTlWWkhMZ1JHZ9IBrwFBVV95cUxQc3ZsX3puOUlvbWVadGo1RWsxbUxPMW1sVmxNaGgxRmk5Mmk2eHhKam1qY0F3aXlYc3lHaUgtUnFNT05jbXFoazhNUjVaaC01S1lrX2RlQXBRY1psdVdrS2ZkODRRdVNWTnNjQ3ZWWlVXaV9oalM4NU0tN1IyU0dpQXdNR01GVENaUmlpbnl0X2h4Z0Y5bS1QLThWblhraWhuLVZ4NnJHTF9kTnlObjd3?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "How is Sudan’s war testing regional alliances?",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTGd3SVEtNkdEMWRUd0NJRzJabzF4T0p0Tk56NU9oM3FpUmk3bVFncU1ldGFFckozUHZUeno2S2Vuc1ZnSlA2NVlDbnpNUG1ieWJPLW16NnRvRDBESjhpZF9YS25pQV91NlRyOE9Sejg3MFRtWWc5bEhyQVdCRjEwT1ZHMHhPYnJSa1NF0gGQAUFVX3lxTE5QbVJWdlNYRDRfZnpWNUxNeWtVajBRcmQzZmx0MXNZbFZxMzcwblA1YUZvajV6TDAxbExJaGVGWmJPc1FVQjdrUGVLLS1DNXdBUUc1bHBoNFFPMC1GSFlZVlRORy1GNmFjRzdKakhZcnlCeWVHbnFKVHd1T19rZGE3Z2pHejZxRnJzREJmZFVjbQ?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-3",
+          "sector": "GLOB",
+          "headline": "Trump says his ‘gut’ tells him Zelenskyy doesn’t want a deal to end the war but Putin does",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcTZGTXIwYmZDUTJJcjUzU3ZBMEttT2UtUVd3bGpBYlNVbVhkOXBHeGFnV1lncG9yZjZBbzR6LUcwVHRYMGZCMDR4Z292UG1Yd1BJNV9nT3RoRnkwdG9iX213Wm5GbF81YVhVMDZYbjU1X0pOQjZzU3lIYWNNRG5FSzlXYmZyU1F2VGlMRy1BY1lpTF9tLXFCTlJOQlc?oc=5",
+          "source": "apnews.com",
+          "delta": 0.0
+        },
+        {
+          "sector": "POL",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SCI",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 29 features standard geopolitical reporting from the G20 final sessions, ongoing regional conflicts in Sudan and Haiti, corporate/policy discussions surrounding AI oversight, and political rhetoric regarding the Russia-Ukraine conflict. None of these candidate items satisfy Prong 3 (Irreversible Structural Permanence) or cross the threshold for structural paradigm shifts or binding legal codification. Consequently, all items are evaluated under the noise floor as routine news developments, resulting in a net delta of 0.0% and maintaining the timeline parity at 77.72%.",
+      "forecast": "Timeline parity remains stable at 77.72%, well above the 75.0% Picard Standard baseline. Watch for potential regulatory developments in artificial intelligence and ongoing diplomatic friction regarding eastern European security to provide future directional pressure.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 8,
+      "sourceItemCount": 13,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 8
     }
   ]
 }

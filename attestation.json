@@ -4,17 +4,17 @@
     "canonicalRepo": "joeripari-lab/picard-index",
     "algorithm": "ECDSA-P256-SHA256",
     "keyFingerprint": "3f7655b2c4ca6b5560a4c673befef86cfe5b8ddd86f412e784ce39723d8a567c",
-    "signedAt": "2026-12-15T11:59:18Z",
-    "day": 28,
-    "date": "2026-12-15",
+    "signedAt": "2026-12-16T07:22:44Z",
+    "day": 29,
+    "date": "2026-12-16",
     "parity": 77.72,
     "hashes": {
       "engineLockSha256": "f204a445e55c87ccbafef4e014cf8217884827c09ec542c0e543bc450a977459",
       "engineLockFileSha256": "29ec301e2db01f39d2ecfd6ce9b97f76d0695ccdb3ffedad3e79dc1c6644af90",
       "updateParitySha256": "4d4396323f646c769bf9a1822852f269734f77461adaf22296afb57a9b0bf076",
-      "telemetrySha256": "0e482074fe2b67897cef6af7a8c6fbc99c93494c4010652ee13b1951a4a9d33b"
+      "telemetrySha256": "42c637e994da65627a1fb568843cc28565dce571a5fd5f73947304ab38caa292"
     }
   },
-  "signature": "IyFzIRyyF6k/JyEH4AdzkE9kH6u3kNyrhkwNX7B0ZMyjamzpl7GHu6UHFPamdFjVjowL0ODshMbcx5oeAaJ0nw==",
-  "signatureDer": "MEUCICMhcyEcshepPychB+AHc5BPZB+rt5Dcq4ZMDV+wdGTMAiEAo2ps6Zexh7ulBxT2pnRY1Y6MC9Dg7ITG3MeaHgGidJ8="
+  "signature": "OUB3pd0d28dyqGovrVEP9qPWgfTzRwmrhcf0WHknfnJZ7aS0CRiOHA9LPyUl20ON1F/TYRqyOHsvJuIWIBwKOw==",
+  "signatureDer": "MEQCIDlAd6XdHdvHcqhqL61RD/aj1oH080cJq4XH9Fh5J35yAiBZ7aS0CRiOHA9LPyUl20ON1F/TYRqyOHsvJuIWIBwKOw=="
 }
