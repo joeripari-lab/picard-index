@@ -4569,6 +4569,138 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 17
+    },
+    {
+      "day": 31,
+      "date": "2026-12-18",
+      "label": "DAY 31: MORTGAGE RATES EASE, CDC STAFF RECALL, CONGRESS OVERRIDES VETO & SCI-TECH ADVANCEMENTS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": true,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 77.92,
+      "current": 78.17,
+      "delta": 0.25,
+      "rawDelta": 0.25,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "EPSTEIN_FILES_VETO_OVERRIDE",
+        "MORTGAGE_RATES_7_15"
+      ],
+      "realignment": [
+        "+0.10% [ECON] The average US 30-year mortgage rate eased to 7.15%, the lowest level since mid-November — (Source: apnews.com)",
+        "+0.15% [LAW] First Thing: Trump humiliated as Congress overrides Epstein files veto, with DoJ threatening legal response — (Source: theguardian.com)"
+      ],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.1,
+          "headline": "The average US 30-year mortgage rate eased to 7.15%, the lowest level since mid-November",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWG95djBOTTFqTnVzWUhUeUtjaDNScnY0S0lHUGgzSDBRaHRTRTNadmItX08zNG1PeUstblptUGZDdG9VN2tId040VDZvby1WbGhnWXdFcUROQXc2TlNPbnVTSkJsTXA4Rjl6dVQ3ajQzTkxwVVBLaTZtSzF5VEdIMXpSLUF6OHNnR04tcWRkWFAzb3VOODM4QWZyN1Bvel9mX1Q3ZA?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "AI’s turbulent 2026: Rogue agents, an intensifying US-China tech race and Nvidia’s scandal",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxOalJnWG52a3ZxM3NtdFp4ejNESUFKMUE4eDdUREN5UnNOU3pKSlJDbnZnbzhYNURYZ3FiX2FxRmMzc3JUTGsyeS0yQlpzRm5IMFBmemVuQTdMems0NDY2bzlUc2lfR2RDZ0planpXa2UtQlN5RnZiV09ULXlhYkpYOW5VZHFMRFpMeVBQU3lpZGprdWdxbGQyNVNKWUo5Zw?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "CDC director announces some laid-off employees are returning to agency",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTEJ4R3hMdEt2eGhhSmF3QkI5OVhFUVo3X1YxcUlITWp4V1pqVFc3RHNjazB1Y3B3UjNLbm1ZQUZQaEFWWk13U05mMEl0ajhMNUREajVfdmdJZVlzWVZTNHZzQ0cxU3JwUjZZQTgtMXU3Vl9fei1FYWFRelAxNTQ1YXNaaDN3alh1?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Incoming coronal mass ejection could spark northern lights across parts of the US this weekend — here's what to look",
+          "sourceUrl": "https://www.space.com/stargazing/auroras/incoming-coronal-mass-ejection-could-spark-northern-lights-across-parts-of-the-us-this-weekend-heres-when-to-look",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Of 10 Dyson sphere candidates, two still show unexplained infrared signals",
+          "sourceUrl": "https://phys.org/visualstories/2026-12-17-daily-top.amp",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-3",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "December's full moon is the biggest of 2026 — but will you notice the difference?",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWUNmTVdha1hxTk0zWjFrU3kxZ0h3bXRZQURaYUhnYkVwT21LY3h5ZmdkYUdrZVVXTHJqektHWWlMeG1aMHhTUWVLcGt0VDhXTk9tNk9XVlNKd1RqRkNGeHhNU01VLUZCa0k4RHV4ZkJBWGZza1FYSmN2M1MzZDhjbUVGS016RXZJTUtNQzkySG03THh1X19xY0hyTTJfRTFpTXJ1OEo5UURBSmYtM3lz?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-4",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "A crystal-based nuclear clock exhibits sustained 30-hour operation",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE90TU1MSkp5ZkVEcTNzQ3lmZzQ0R21hdC0zeEZTNjNST3VQaDZNNk1BZW04S3VMS1hDZE5fTmctaXRVX3d6djN0T2tkcjNUcm9GdUJIU3dCeEp5R2dtYUFPT2pjTkFjeDktcnVPbjFGZ3V1RDAtWUJxcGdscEw?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.15,
+          "headline": "First Thing: Trump humiliated as Congress overrides Epstein files veto, with DoJ threatening legal response",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNcHZ6Z0laUDJCSEhObGhvcHp5bHJ3eEVoWXZaRF9zUjdLZkZjMXFuRnR1UVA2aWw2ZF96V1lWejVrMnFIM3J2b285NDU3X2NKbFl5RndBX1kzTF9JanV3SklPcnlWcFhhY3c3MU1sRnQ4LXBhRHotQ1h0ZlBMYkVFVWFucDU0YjVEOHl1UXVCTEtaZVRZcG9XNkt0RWdycFBuZWhmY1RVdld4UENoTXMzaThlZWJhZEt0Q3RMZTJkVUVYZm12TmstbkNYbFRURzNSaVAwUEx6QnRqWllrLXNkUy1lUnFEZVhr?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "sector": "POL",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 31 features notable institutional developments. LAW-1 (Congress overriding a presidential veto on the Epstein files) marks a rare and permanent constitutional check, satisfying strict scrutiny as a legislative override of historical consequence (+0.15%). ECON-1 captures a positive easing in 30-year mortgage rates to 7.15% (+0.10%), offering modest macroeconomic relief. Other candidate items (TECH-1, SOC-1, SCI-1 through SCI-4) represent routine institutional updates, recurring astronomical phenomena, or retrospective roundups that do not cross the threshold for structural anomalies or major bonuses under the 2014 test. Total raw net delta is +0.25%, well within the standard daily cap of +/-0.5%.",
+      "forecast": "Timeline parity advances slightly to 78.17%, maintaining a healthy margin above the 75.0% Picard Baseline. Legislative friction and macroeconomic indicators continue to drive minor fluctuations while structural sectors stabilize heading into the holiday period.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.25,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 8,
+      "sourceItemCount": 11,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 8
     }
   ]
 }
