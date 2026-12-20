@@ -4834,6 +4834,149 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 8
+    },
+    {
+      "day": 33,
+      "date": "2026-12-20",
+      "label": "DAY 33: BANGLADESH CLASHES AND GUANTÁNAMO RULING TESTS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": false,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 78.27,
+      "current": 78.07,
+      "delta": -0.2,
+      "rawDelta": -0.2,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "GUANTÁNAMO LEGAL FALLOUT",
+        "AI CYBERSECURITY STRAIN"
+      ],
+      "realignment": [
+        "+0.10% [SCI] SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos) — (Source: space.com)",
+        "+0.05% [MEME] Halo Movie and Warcraft TV Show Confirmed as Xbox Partners With Skydance — (Source: ign.com)"
+      ],
+      "anomalies": [
+        "-0.25% [POL] Scores hurt and 7 killed as Bangladesh security forces clash with supporters of ex-leader Hasina — (Source: apnews.com)",
+        "-0.10% [TECH] ‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’ | Cybercrime — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": -0.25,
+          "headline": "Scores hurt and 7 killed as Bangladesh security forces clash with supporters of ex-leader Hasina",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTzl1ODhIVTh1cE9aMW5QbmxseWpKM3pMZE4tcU9rUVhHWnkxbDh2ZkhsaWVrcG1semJyQWNpRmo3MF9MOGEtLWR2dFVNN2NXaGF5dURqLUd3SjRDb0htdUV2Sk5FTDJyZnEtX2UzSGhLQnA5RWUyeXQ3S0xPa2ktWTFMVmFJUUJrVHVodEkzQmswd3J0NUNLNEZnQQ?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQajEwZEx6ZXBZQTE0czgyVk9OeFpOeG5yX0R1ZmRtLVYwdWctb25EWG1jdnE5N2RiRDVIaEtIOUxRQVR2dVhJdjEzSGFrcXluSWg3OUJtWm52SzRaUEVCWWdMcEdNT0F4cVV1ZVdoak1HSHZmMUNRcVRPQVF3aG9XSg?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "TECH-2",
+          "sector": "TECH",
+          "delta": -0.1,
+          "headline": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’ | Cybercrime",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcV80T3Y5NXZfTWczZF9vZXFjYzRUc29JLWZtZEZsUEZoS2hMUHVoR3c5alg5WnNaWDE3eE05d2Jfd2p0MGo0WkdfVDB0SkwtaVdjMXN2akQ0ajFxaXNnUG9CNWxieG1wcF9XYU1Scml5ZWlQSXMteGM3ek9CM1dCUnJDVktpRzlHdXlSSkFpeWNHblV0blYtcHBjZmhDUQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Charities call on ministers to prioritise women’s rights at next year’s G20",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYlpaZXRmZlhLWWVIeW1CNDV4bk1lUkxPZUxwbWR4dEx6QWZMaG9XSmZyVkZtOTN4UG55aXMyOWdVcjN3bzdLWGdYY1lBcS1VWnlKUXBMcDdaS25Venp4MmdqNUdqT0pOS1dPN3FDQm0xa1FuTi01UjA3TEEzYWNVSWhobXdRbTV2MTk4VXd3VV8tUmhVYlkzWnJ1OTU4UQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "‘You’re getting your life back’: success stories from alcohol addiction scheme being trialled by NHS",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRjQ2VjNYN3dMUC1Ma0VCQW0tM1dwYlhMYkIzTmpUNWM3YzZxWlA5Q2dORlR6M09xX3p5NnZVUEVPdG1RMGZ5UHJlSHlRZ1J5YVNWbXl3U193M3MtT1kybUpuRWNmYThMQVJsT3Flamc5d3VmcUhHSVU1QnFNUU5pRHAwRnhONnBYUW1DeFBJOW1BMjluZUxYVUlJdTZCNkNQWWJBREpuVVM?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVEIyTU5WYWx3VThZdTJKdFJTMmg0Y0FUVW15MDNoVGlhd2tmYVFjX0JIUkp5TlItbktQbTZZcVZWY1J1SXAzb0xjeWprMEUyX0VKZTc3R21JaFl0cTdudGowSk9CakxUSWtmZDR4MGVwUFhkZTNZN25mSWpjS2VCd2FKTGN5VjhIRC1vcDNiZ0xQVndwVUhlNGw1M1BucXJVWEkxOGxkTkRWcFBudFduUHhUajJpZGEybVE?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "SpaceX stacks Starship megarocket ahead of Flight 16 double-catch mission (photos)",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOd3pKbWNxWFpqNlFDMHUtNDN6OUtHSVZETS1RMFdXdlNJRXJHMnZCU3lSOTljZ0lUUFppS3dHMjU2THU1YkdrY1h6cjVtRTc2cGt4d29uOVZRZ1JQZG5PSEZXRXcwRGg2RmhNbm5OQXFUMDRGR0FxRlBiVUxtV2VkMGZyYnVGY3ZyM2sxS1plZjR0UW1BNmYtejN3M2w0TV8zdm9FalNOUFcyUEVnVGNmWWticnoxcFFxRVEzTlNEWHZ4WTdORS16LXR1TXR5WkRaNnUzNVJQQQ?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Judge rules Trump broke US law by sending migrants to Guantánamo Bay",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQb2x4cFJuS05ibHZQRGs0b0NkeGZ5RE1KdEJSOExLSE5WcG0zeG4yRnlsOHEtRzVVN0YyNGIzblVEWTJjY0VSWUhpOG4xY1A1M0ZLNmR6VUtqc0h4YmZFNDBwYUlLT192MUsyVjNPSUlqVG5hZE9rOEZMYTBTWTRwbkl5QkNfd2M3d2Vz?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": 0.05,
+          "headline": "Halo Movie and Warcraft TV Show Confirmed as Xbox Partners With Skydance",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNM2M2SlZUN1FZc285NHNPcFg5ZDhkdnp6Yk1UNXYzYWx3OHZhOXlaZVc0NVF2bEowMnRyTFRVcERWUnJMdEh3Vzl5NVdXWFpwMU9HOVQ3RnZqOFdnYmktb0kxdHFyZDFxdjFXbE1BanE0aGlZc3R5YlRiNzZZWEliYkVaQVZncHNsY25BaE1URlJ6V0tEelp2bnhxUEhkQlVvZVcw?oc=5",
+          "source": "ign.com"
+        },
+        {
+          "candidateId": "MEME-2",
+          "sector": "MEME",
+          "delta": 0.0,
+          "headline": "Riftbound Team Will Adjust Power Costs In Second Year, and There's a Current Card Example",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV3ROcUtpUHRkQ09SRFY5UklObWtMSEk0cUZPVzRZS1lGR01UN0VfT2JkdHJNQU5lbkNDVlV5cnZUN052VjVkVEVBNWtZVW1ZTEVxNG1GOGtOVWcxSjgyVklPVk1jRFZaRnp1MkZVV2dnaWR0clN4REl4dHZSTHZ1U0V0SHN2T1hiUjVUQ0lyMmF0cmMzX2hXckJpM1RFWU5SS1hBN29QcmV2YzVuNXY3UlZyZUllUEE?oc=5",
+          "source": "ign.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 33 brings localized political unrest in South Asia (Bangladesh security clashes resulting in casualties), adding negative structural pressure (-0.25%). Escalating AI-driven cyber threats place severe strain on security frameworks ('Everyone is a target now', -0.10%). Offsetting gains include routine commercial space deployment milestones (+0.10% for SpaceX/Amazon satellites) and a modest positive pop culture shift in the MEME sector (+0.05% for major franchise adaptations). LAW-1 (Guantánamo ruling) is noted as judicial friction but held neutral pending appellate developments under the 2014 baseline test. No TCE or TFE conditions met.",
+      "forecast": "Timeline parity rests at 78.17%, maintaining a healthy cushion above the 75.0% PFA baseline. Watch for ongoing fallout from judicial orders regarding executive detention actions and the escalating volume of automated cybersecurity vulnerabilities.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": -0.2,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 10,
+      "sourceItemCount": 12,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 10
     }
   ]
 }
