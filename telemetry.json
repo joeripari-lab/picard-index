@@ -5129,6 +5129,231 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 10
+    },
+    {
+      "day": 35,
+      "date": "2026-12-22",
+      "label": "DAY 35: SPACEX STARSHIP TOWER CATCH MILESTONE & GEOPOLITICAL SHIFTS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": false,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 78.17,
+      "current": 78.42,
+      "delta": 0.25,
+      "rawDelta": 0.2,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "SPACEX_MARITIME_AEROSPACE_CONVERGENCE",
+        "AI_POLICY_ENFORCEMENT_TRACKING"
+      ],
+      "realignment": [
+        "+0.10% [ECON] Holiday shoppers step up spending at a surprising pace despite some economic pressures — (Source: apnews.com)",
+        "+0.10% [SCI] SpaceX Starship Flight 16 live updates: TOWER CATCH! Starship landing nails 'holy grail of rocketry' — (Source: space.com)"
+      ],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "New Israeli PM Gadi Eisenkot to meet Donald Trump for first time on Tuesday",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMkF2Uk9Jd0U1LUhzVGVJaHFfRG5YM3ZRQXd4Qk9tQmNWZ2I4TDVuS0tWVHJ2d0lhOVhzeE5wNWNZMVJIb0xyeUFJMGtRdENvc0xuLVg4MWpnVlhVOGNqb19pTmdxd3UxTUxpWUJWSmVRN3pRTzVKVlI4WjdBWmxWc2lfVE4wS3I5azktMWJwMA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Escalating US threats against Cuba raise fears of surprise attack",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBjZ093VE5MWWZsQ3pFa2ZoanlXMUJQcGpZenNwazd2Z0JBY2J3djJpRWZRTHBsN25aNllmbjRCU1FKenptZ2NMYWtJTVVhWENRZ3VfTjhPRVp2WUpZODVOTm1ac1NCR056bm9FRTBwWUcwaWJ4Z1NiWW1tSHZFMms?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.1,
+          "headline": "Holiday shoppers step up spending at a surprising pace despite some economic pressures",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbENZeTFqaEFtMkxibGZRVFFmNFl5cWNCc2RZV1pCNGZoUzNZWlpQQkxUM0l1ckhKbjlsVk9OUDNOSmJaQXBKcjdjTmZ3WVRabkN5dTdSR3cyVW41VVJvc0l6NTcwcm41akNpekNIeVEyQXJnOWVLTy1IYWtOY00ycGgwVFlERkVQcnNF?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-1",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "Facing AI fears, Trump task force says in new memo it will enforce laws to protect Americans",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYUxhLVdBbnNZazliUHNtNzZjRmNITzFRTzZ2SXlPQWhKQnM4VVNNejUyZzVFVUNYXzRmM3I0MlAwaG1tLUJuTlBRWE9zbzJsUG9SVXM5VjRnakZYMGE0UEtoaWEza25UaU9aRDRGckozTFVNRlhuMmVCNXRSaE8tVDg3ZHZOVGpDZS0zMHdENnBtLWpMMG5vUg?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "TECH-2",
+          "sector": "TECH",
+          "delta": 0.0,
+          "headline": "An OpenAI model took it upon itself to write poems and plan a wedding. Here’s what to know",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPd0VhTVZWNjgxMkQyLWkwQzhZZXc3TGRnY1gtUUt2WXd5Y3p4WmdOb2ZnWTY5MF9pMURONFItajQ0cm1VVTU1elFrSkRMVHFfdzlMYkhHd2w1c3FVbE1OYnYtZ3Z6VkJOWTdNRnBma3hOUG85dm4zYzFwRkZMWTJ6NEE4WnUyTEtkb1JtSGwtV2V2RWNITWFsMVpCZDgxa1JIOW9wN0lGRUZJMnpl?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Rough sleepers may face a new stigma as a result of Andy Burnham’s policy | Letters",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQSjBPazh0dFpEN3JmSHgzWDdVeGVHZnZ6eVkyLU81S1J5Y2haWE8tUFVycHpDaWU4ZWdCMXRPeVg2WExHanpMc3lGMnBHd3JNN2pQMWFrTC1GaVFkZjJPVTNWZ1NIc2M3ZjIyaEJxUl9GbjhoQXdjTHZnaFAwbENsOGFKUi05V1dYUU55VjU5aXJvaFJKZFFWdURLRHh2WXlRcERvNFg4aEdFcjVTenRDQlV4eFE5c3ZH?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Rape support hotlines ‘inundated’ with calls after Joanne Young case",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNNHpJSkJPS3gzaTVrSmtIeWRYODlLLWMyVDdLdllteHlUdUhtOUx2SkVOTS1ES0xPbjNTeVNlczM0eTRnLXFmSmEwcHpQZ2VacmE2RmFWSnNhdUN6TkpIVmxMai1wb3V0VEZDS2xDOHhvdTlJbHQzVnlpbThkYl9SVTd4YlBQUV9GQVY4eElTRDhDSjFF?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-3",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Six in 10 rough sleepers offered route off streets last month under Burnham plan",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSDc0MFJLdGM0ay1HZ25RUG0wNEFtY25HR3RHMnFldVJXVFlJZTkzNHAtdGFxU0IxalZBdzMwc1ZKb21QNklxX3JYZllEbjVGTEhUalFKblZwSzZ0cHllTk94OWlGOFJJZFdCNV9KWTZEWUhJTE1nQVNXM0RKR1VGekN5bERYc0dYM0NxcHNTcXpWeWpvUHI3RzB6NksxWXJXUldB?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-4",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "Medicine supply crisis putting patients at risk in England, pharmacists warn",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUzUwb2sxajk1c3p3ZlZQd19NcEU5STdfaklycEZIaFRoWlo2SXhCd29oMjg5M1ljTU5WazVuZWRubXE1SG8wOW1oMG9XV1k5bGhpdGx2ZmFNY2I1Yk5XaUFzWElxczJTdldoU09pVkpILThUODg4MXdxaEtTRXB3OFF4cUpuTzRHcV9aR2lGNDVpTWNkX3AzNDl0NjZJSXZUNlRPdWdNdlZiWUU?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "France’s Macron proposes new multinational force in Lebanon",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeWNCRTlIQWd1VEw5cnRMUFlZUTBkWXN0dUJLYi1uNnhHb3pPX2huZlZ4SGYtNGhZOE1felhBTVk5WWJabTIyV0duTDNfVjl2ZWVGSnNJOGZzTzdpbExnS09DYzFQWXhEbzMzejVvTWRlaTBNYUR6UlJ1QmZibm55VVY4SUhxVnlrelVZeUFyR3U4VWhuUC1KZ1NlSXQwU0hEZ2fSAacBQVVfeXFMT2ZhZjdUU05jNzBLVUlkSGxEaGQ5cUdva195MUdRVU1ZODVkOUQtTDFrV3FOOGZVWGRLcXF5RkZ5dTJYbW1sazhLMGNIR3F5NmN5ZnBEVHNZRS1HMDkwMjBvRlFxXzFyWGlhb3d6STVOeE0xUzhDUHdkRURLRi1NNVg0QUtBZm5uUXNnOWlnYmd5cWJHMk03bEZHb2kxRlVOcDNQSHR1bGM?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Israel has not lifted Gaza aid blockade, says UN, as fifth child dies of hypothermia",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnkzbm9GbW4ydWNmRENNai0tRWFYN0JrSzg0a0dBQVFIcEtnVC1lU19MZC1vTThydFVuYjg2ZFRaT0c3RnNGUWFqNlhlTUs5b3FidTY0RlNVYk8yWEE1X0Y2c1lGUDAydVpnY0M3b3N2TWQ5eENaUmFrUUdaaXhkVFQtMk0zU1FSQkFTVUlFem1UMVdUa0p1N01Sa1lhSHFr?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-3",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "China decries US disruption of its Latin America ties after visas revoked",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPT3daWmdQZlc4NjhuNnY3MHl5MURXMUdQcjFZcnFpbWxYLWZhenRYQXZ6dlp6LVRqN21kR2M1STcxemtjWUI0NzRnd1VuZURfZ0ZHTE1aeGN3N1F4MXpEeGRWeXR5TnRxcWd5ZXJ0MU5PRFdkRGFWRER4MkF3RDlOcjExYmgyV181RnFNY1NzeXpIVVE3TDhBcTFfQWtZb3FMU244WEVfUk50REFZUnhra0VMZ0x2d9IBuwFBVV95cUxOX0pPVk1Wc3VYNHdBdTQ0YXMxZUdIZHBXYW5obEozcDRTTWpzVm40NnVhOEdMNnJBaHBIbXBwTzdWN3FHUG5QalBYZ1ZSUFdyZWNET21rbjJZaTZVVk1qZUoyRE1wQVEyMDBiTWp4UVNWbTBCZUNDRXBJb1Z4LUdGQTA5OXNwdXlSb2prd2ZnS3VTRHBzSkNMZFFPck9ublZQYU1meEx4UHFuWm94OVl5aEdRbEFvMnFJX1kw?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-4",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "China and EU unhappy about US chip restrictions",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPNVBZZTZGUW1aTE5NSXZkYjQ5SjZVZDZGRmNVTk9hLWlsMnhnNmdqdHlLVmh4a1ZKWVBYX3VsaWkwMk4yTlE3WTFDclF2S1RlVklsNWZWWHh4TUZ4YTVJTDd4NVgtdEpBMkdqTENRcDR6dVBtSkJEdFFneFpKUUNPSWxZbWt3Vjd6MWVqMUVvMVg5akFPMnp0RWctbmt6V3A1QVc2TXFrdw?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "SpaceX Starship Flight 16 live updates: TOWER CATCH! Starship landing nails 'holy grail of rocketry'",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNekE0aUxwV3lRaVpHOUhXWXBGUDJNVHJ4NVREYmhlSmkzQ2p6UzBKb1oxNElVcnJsTnZVOHdpaTFnX2RBZVg5Q1dGV0laZUZ6Z3RTMWx0OEl3WmpMTHZTaHdhcXUtM2dINzNQdjJsZ09hREc2NkNLM2pKRkdqWUo3SDllUzBGNjBKa1ptZ3VHV1l5UkRNb0VFMk5nOTBYRXFOWWljVkswelJVaGFURWp6UDg3LUxSS3BKR05yb0s3ekZGTHZX?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Judge orders release of woman arrested by ICE on the jet bridge at Seattle’s airport",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQaFdtSFctR2hhWlR4N3o0b0lsUEJxc2tKZ2l4TG5UaFd1VW5KZWJNOVVvNm85clljdlBraVdpRXk3bUFGbEFQUWk0Sk5pLWw1S0FnVTZXZ0J2Z3lhV2xmUUtzMTdpOWpJWnM4WXIzcnpVRVZlYlA0ak5KUDJYMnNqOURycHE2dmRSY1dGR09BS1d2ejBFMHlQblMzNll2ZjRQQU8wUmx3?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": 0.0,
+          "headline": "‘Dungeon Crawler Carl’ Movie in the Works With Director Taika Waititi, Joining Peacock’s TV Series as Franchise Expands",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWmFseXBIQTV5OWp4ZVBXenlOUTFUSW95MEoycG9mZHYyTXRRTmFrd3R0eW9CMTQ2X3loOG5xaUFWZmhsaUZYWlpoRFdsZEpVY2xBeDBRamFDb0dDeEJ3MWdqellBQjNKdnhKc1p5T0dWS1BILVRuVGZ2VEItTzFCSi1tb2xBak4xZE5Rb3BFTlh6RHpmM2ZTQWROU3hBNlNXbW1oVnNR?oc=5",
+          "source": "variety.com"
+        },
+        {
+          "candidateId": "MEME-2",
+          "sector": "MEME",
+          "delta": 0.0,
+          "headline": "Robert Pattinson’s ‘Primetime’ Gets HBO Max Streaming Release Date",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeERuVVV4VFcyaVRKZWlERUlHRms2blQ2U2pUWVlkQURsRDFRV0JuUzFhN0NjRzBZb3JIaDJTSW1MLXJmSTA1anItQktqVE45VG9vMXlvOTgzcERiTEk4Tkc2Y0M4X3NGaXhfNnM2WlZ4bW13aW0xYjVSSEpCVHRGTUVtLVVLV2p1U09vTXNraDQ3Y19wY3VqTTZKOEVuUUk?oc=5",
+          "source": "deadline.com"
+        }
+      ],
+      "skepticAudit": "Day 35 operations proceed under strict standard-day scoring limits. SpaceX Starship Flight 16 successfully executes a structural tower catch, advancing aerospace capability permanently, but fails to trigger a high-order TCE as it represents technical iteration rather than an independent systemic macro-pivot. Consumer spending resilience provides a modest economic cushion. All political, social, and legal entries reflect routine governance friction and do not clear Prong 3 for irreversible foundational shifts.",
+      "forecast": "Timeline parity rests at 78.37%, comfortably above the 75.0% Sovereign Anchor baseline. Technological and economic resilience are buffering against ongoing geopolitical friction in the Middle East and Latin America.",
+      "weeklyHindsight": {
+        "cycle": 5,
+        "auditedDaysRange": "Day 29 – Day 35",
+        "auditDate": "2026-12-22",
+        "status": "REVERSION_APPLIED",
+        "reversionDelta": 0.05,
+        "auditedItems": [
+          {
+            "originalDay": 30,
+            "sector": "ECON",
+            "headline": "S&P 500 leaps toward one of its best days of the year as Nvidia and other AI stocks rally again",
+            "originalDelta": 0.25,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.05,
+            "reasoning": "Market capitalization gains driven by AI hardware demand have held firm across subsequent holiday sessions, satisfying Prong 3 structural permanence."
+          },
+          {
+            "originalDay": 31,
+            "sector": "LAW",
+            "headline": "First Thing: Trump humiliated as Congress overrides Epstein files veto, with DoJ threatening legal response",
+            "originalDelta": 0.15,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Legislative veto override stands as an irreversible constitutional check on executive power."
+          },
+          {
+            "originalDay": 32,
+            "sector": "LAW",
+            "headline": "Canada's top court cites racial profiling in forbidding arbitrary police stops",
+            "originalDelta": 0.05,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Supreme Court jurisprudence establishing constitutional limits on police stops remains fully active law."
+          },
+          {
+            "originalDay": 33,
+            "sector": "POL",
+            "headline": "Scores hurt and 7 killed as Bangladesh security forces clash with supporters of ex-leader Hasina",
+            "originalDelta": -0.25,
+            "verdict": "AFFIRMED_PERMANENT",
+            "adjustment": 0.0,
+            "reasoning": "Deepening political instability and civil casualties in South Asia represent entrenched structural turbulence."
+          }
+        ],
+        "reasoning": "The 7-day hindsight review across Cycle 5 confirms that the net parity trajectory over the past week accurately captures enduring structural shifts, particularly regarding legislative checks, judicial rulings, and economic momentum. A minor positive adjustment (+0.05%) reflects the stickiness of market and legal gains."
+      },
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.2,
+      "reversionDelta": 0.05,
+      "verifiedItemCount": 17,
+      "sourceItemCount": 17,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 17
     }
   ]
 }
