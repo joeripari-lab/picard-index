@@ -5354,6 +5354,164 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 17
+    },
+    {
+      "day": 36,
+      "date": "2026-12-23",
+      "label": "DAY 36: GEOPOLITICAL TENSIONS & SCIENTIFIC ADVANCEMENTS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 78.42,
+      "current": 78.57,
+      "delta": 0.15,
+      "rawDelta": 0.15,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "US consumer confidence and economic headwinds",
+        "Geopolitical friction surrounding ceasefires and strikes in Eastern Europe"
+      ],
+      "realignment": [
+        "+0.10% [SCI] Euclid spots 10 possible new stellar streams in the Milky Way halo — (Source: phys.org)",
+        "+0.10% [SCI] Cooling locks CO₂ already captured by amines into ice-like crystals — (Source: phys.org)",
+        "+0.05% [MEME] Nintendo Finally Releases First Official The Legend of Zelda Live-Action Movie Trailer — (Source: za.ign.com)"
+      ],
+      "anomalies": [
+        "-0.10% [GLOB] Russian missile destroys family house in Kyiv ahead of US-brokered Christmas ceasefire — (Source: apnews.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "ECON-1",
+          "sector": "ECON",
+          "delta": 0.0,
+          "headline": "US consumer confidence slumps after post-election bump with anxiety over jobs, inflation persistent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSHJiMmFjYnUzalZXbHR4U1ZsN0tDVUVOYVZkOUJLNXAxTURvdGZ1NzJraVdKbjRQNGJ6ZF9MbDdLQmZXNXFUMDZSZldnZEMyOVBJRjY2V1M2MkhDN3czbHc3TU5fQUU5UV82MUhTRWE3U21qclFzazd6NXZ6VFVzTFE5aXFsVy12cjdnN3llZFpWNEZpbmtqd0trOWVTQW5KSmVJbQ?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "headline": "Who qualifies for Trump Accounts, how they work and how to claim them",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS29uOEF4N1BsUXlCOXFzOHJlNGl4TThCMHV0R0ZPRG9mT0JDdzhKQU9WSWhmdFhBWU12X0dqS0xGbVZfb3pGN3B4RnE1bldJcEJERFBnb2JXVlBvbWdfN21HTVh1Z2kzcThfU2w4MWVvaFNMcWRVaHcxRTEzRjZ3eHBVd0tPeWs0MS1iRzFvS0xGVFFHTEg3dEQyOG9NZVBUYXF2Y2hQdzQyekNqLXNIQmdXTHBPZw?oc=5",
+          "source": "apnews.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": -0.1,
+          "headline": "Russian missile destroys family house in Kyiv ahead of US-brokered Christmas ceasefire",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZG1HSFp2MU41N3Z3ajlya2FDaWU1d3JpSVB0WFdBSXVJaXRJVkZxZ1dGTXB4aVRfUHA5dUtYb1hnbTFEM1ZzcFAybExWTzB3WGxVWTY1emlHNmtGSEsyZ1RyT3k1b2RQakhHNl93N0ttNGdNdDRIN1VHMFNfM25XZXdpMVpyNi0xaWFwR29tazZaUmVjZ1Uyd3Fha0tTTTN5TEpBUGtLQjZsbXVXSjFpVmJrZld4NXFiNnhOanJ4X0tRYktudlhnbVZUZFhJMzBIT1Y0QWJOaWhoZTdr?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "Euclid spots 10 possible new stellar streams in the Milky Way halo",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5BOXJSTlZ3TlBWNEtNWkZEZVplR0ZkZ2t6Yk0xWC1HZWh4R0JiWHNjV1JoY0pHVGE4T2wwR3NjQ1FSOUF4QUZVVkFoUlBRQWlBdkVKSUNCZHl6UmlQanZVUzdCeVlTc3o5ZGlGdUxSY1VJeGxjWTF3?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "Cooling locks CO₂ already captured by amines into ice-like crystals",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5kYWNXZ0JXZTNHZVpyWVQxUkpwcmxEcW52c3JFamFlX0J4Nk9OVjUzb1lQa0V5ZWZWbm5nT29fSm43aUN2b3E2MUJTOVpfdlpVcWxTcEE4MFBBclIzeV9rdTN3UUQydXFDeVljamMyZnNhMUprZW8yT2pkMA?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-3",
+          "sector": "SCI",
+          "headline": "Camp dels Ninots reveals how European ecosystems changed during a period of global warming 4.5 million years ago",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzTHdZWVhfYjVvU08wYU1FTVB0aklxN0dzMkstcXNfTi1GU3pPakFxUC1GejIyQVJGTlVxUlVhaVpoSDB2ZW1qeWRqNzQwX3FHYzlwamNRc2pfd1BHQzR3U3g4emloMHIwMXpySUotLTJVbURhXzFHZEhiVk5LUkk?oc=5",
+          "source": "phys.org",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SCI-4",
+          "sector": "SCI",
+          "headline": "Microplastics transfer from sea turtles to their eggs, scientists find",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNUnQzZmk5cHZhS1YzZnpXRHA5Q29HbWIxckNVOGx3UGFSMWpRM3lmc3ctMEthdWxsMlR4U2pMTlBJMm1QN3RWM095SkNLdjVRa2tvdThoMDBvaUJNb1FKVHhWblZsZ29EcEQxclpTdzRocGxtb0s2MUZad1BmdUJ3TDl3?oc=5",
+          "source": "phys.org",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Judge sides with Amazon, Uber and Instacart over New York City law about deactivating drivers",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOeEdUZUhZdXFmSTEtSHhYQWN0bE90LTkyWTlPRS12YXBzdGpMWHN6SVc1a2M2VEppM0NJMDNrcHNQbmdmY0xUd2h3Z3ZNQkVmbjI1cUhZUmJYMzE1eVhuVUZVa0pvRFBZQjVqaVRhMEhuaVdDTXVGT1FqQTBlMzJ5YlIySjZHX2cxbk5qSkV2Tzh0VzEtYUE?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "LAW-2",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORzNUWE9pYkpxcUdLQTB4OEg3MmNMTTNUM0Z2Z0YtNWI4ekthcm9mTkhkVG50aThkS2NmTmZSQWIyaDhJQnk2NzcyRmxXb1ZFZDcwdFVTb0gwU1F1UWtrRmprWTlQTE03Zy1Db0lUdkI2UjdFajlUa01yR3VCdXFVNVFOLVJqMVREdmRaMVgwN1RHa2E4cVdSaWN3?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "delta": 0.05,
+          "headline": "Nintendo Finally Releases First Official The Legend of Zelda Live-Action Movie Trailer",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYm8tcG56bTdzT3JBSEEzZk1Pc01lVWRsS2VpWElqanlBVldWZWJOek9nbk9JZjFzTUFLWlZSMGt5LTktRlFBcUJOWVZGX1g4blB1LXp5ekFuVTlram5ESkUtQlNDZlVrdFJERDNpeXFSbHp5aVJBUFlQQU5nb2NPcW15QWUzMm0tdUEtM0dVNUc2LW5vTEF5bzlxcFlkZlhIZDU4WDFZTGUtbXFLbjdZNEU5a1lHdWQzN0xFcVE5dE5ZZFBXRFJEcFRfYVd1V2RkNzFQTlJGQllYcGZjeWdmWFYydzU?oc=5",
+          "source": "za.ign.com"
+        },
+        {
+          "candidateId": "MEME-2",
+          "sector": "MEME",
+          "delta": 0.0,
+          "headline": "The Legend of Zelda Movie Trailer: All the Characters, Enemies, and Locations From the Games We Spotted",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOdnFDUUZtbXpMLUpEOG9sOXhiNWFsc0c1UEstNWl6N2lfOG1qbldyWE5wYlpnNUt5T280UlZhZlVvT3BaYmlhQXRWczViN0c4dVE5VGd2Mi1LUDl1OFZZX01RWHhvWml5V1l1YVU2RmdZNHNRM2RWQ1c5bkRQV2RWdkp0cElrV3d6RzNjOHBHY2xQLUp4cUdVSl9DeUlma09jZ2xIeFFGRFhfMTNBNnNKMHowanhHd1RWUENuMUppRzZDa0xTN3o2aA?oc=5",
+          "source": "ign.com"
+        },
+        {
+          "candidateId": "MEME-3",
+          "sector": "MEME",
+          "delta": 0.0,
+          "headline": "Shigeru Miyamoto Pays Tribute to the Late Sam Neill After Confirming The Legend of Zelda King Rhoam Role",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5BSWhBaEE5STUyM0VoRV80VGVZOV9nZUgxemc0RE42SVgtVEpaMDAzcXNtY2VBMFQ2TmZKcUZWRk1kWDg4Q1ZhWERfeTNaMGZUaHpqdXRmNTMtcVJqU1RVbnBBQTB6RHNLSm9yREFUd2ttak1WVG90Zw?oc=5",
+          "source": "ign.com"
+        },
+        {
+          "sector": "POL",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 36 maintains a standard operational cadence with mixed signals across global and scientific sectors. Geopolitical developments such as strikes in Kyiv ahead of proposed ceasefires register a negative pressure (-0.10% GLOB). Conversely, major advancements in astronomical observations by Euclid and breakthroughs in carbon capture technologies provide positive calibration (+0.20% combined SCI). Cultural enthusiasm surrounding major intellectual property trailers adds minor positive sentiment in the MEME sector (+0.05%). Strict scrutiny confirms normal baseline fluctuations without meeting criteria for extraordinary Temporal Convergence or Fracture events.",
+      "forecast": "The timeline holds steady at 78.67%, maintaining a healthy margin above the 75.0% Picard baseline. Continued observation of economic indicators and holiday spending trends will guide forthcoming adjustments as the cycle transitions into the new year.",
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.15,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 12,
+      "sourceItemCount": 14,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 12
     }
   ]
 }
