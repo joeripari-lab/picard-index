@@ -5695,6 +5695,135 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 14
+    },
+    {
+      "day": 38,
+      "date": "2026-12-25",
+      "label": "DAY 38: HOLIDAY CEASEFIRE APPEALS AND CONGRESSIONAL VETO OVERRIDES",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 78.57,
+      "current": 78.57,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "RUSSIA-UKRAINE CEASEFIRE DIPLOMACY",
+        "CONGRESSIONAL EXECUTIVE OVERSIGHT"
+      ],
+      "realignment": [],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxObWFuQ21OcUdjdVVCcDlCWWxIQjg2WWZFRnR3Ymk2M0N6Y283MkJ5SFFqMVJrMnBvaEE4TE5MeFpVdl93LUxsSEtiNS10ODlsVklRRXpNa1k3aXhrLUpjLVJEUEtrSUxiYjFXNmVpQ19NR0ZRZ1RWZEdoMENPbmNnTUFkODI2UzM2T3RxX0pxOThkMzQ1UWlVYzU1QUtId3UzX2pXZUFkbFBsaVQxU2IwZXIteWtyVWhPWDhNLQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "So 2026 proved to be a year of reckoning after all – and contained more than a few seeds of hope | Jonathan Freedland",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaXB6TlRNN1hkYlo0eF9kQThVMVlMdjExa2ZVVnAxbnB4a1QweE10b0F3YzFNN19ya2tBRlVibUFGRk9qWG9YRmVLdFRIS3BENzM1ZndaR2R3V0R5VW1UcVpZd1dMVmJyc0tzbUU0WnRaQUFTbkdCTlFvQUFEMFQtSHhMWWt4bkFRWkdMYkZ4VThhM05aT2F5S2pBQjFYQkI0QUVWUHpXWWs4V0RfeGRtWG9iWENnSjQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Earth glows like Christmas lights photo of the day for Dec. 24, 2026",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPanRiQ3AyY3UzSUNPVTdhaEM3YlIzNUdndXFObE9DN29WYWU4TldJYzVoVlRpS3hSN3JLSENBNGJCNVhJY0p3UXJZSWExdXk4SXgwRVNfN1FmamptVnVPUjFrMWVDVmxuYXZEWGt2Vy1HVlp5eDZLQUNlRjVXNzRrZnV1MGhZNDZiWkY4NHJWZk5ZdlY2SlVaaHBzVldGVzV3M2RJbUdSblFLMzVJbkxR?oc=5",
+          "source": "space.com"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Epstein scandal to continue in 2027 after Congress overrides Trump veto",
+          "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/25/epstein-scandal-2027-democrats-republicans",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "LAW-2",
+          "sector": "LAW",
+          "headline": "ICE must disclose location of detainees subject to final removal, judge rules",
+          "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/24/ice-detainee-location-final-removal",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-3",
+          "sector": "LAW",
+          "delta": 0.0,
+          "headline": "Judge tosses legal challenge to Trump's planned Miami presidential library",
+          "sourceUrl": "https://www.theguardian.com/us-news/2026/dec/24/trump-presidential-library-miami",
+          "source": "theguardian.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SOC",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 38 exhibits holiday-slowdown characteristics with low-volume news flow. Diplomatic appeals for ceasefires (POL-1) and retrospective columns (POL-2) represent routine political friction or cyclical commentary under the 2014 Test. Legal developments involving veto overrides (LAW-1) and ICE disclosure orders (LAW-2) reflect standard ongoing constitutional checks and balances rather than permanent systemic ruptures qualifying for structural shifts. Consequently, net daily delta holds at the Noise Floor (0.0%).",
+      "forecast": "Baseline stability is maintained at 78.57%. As holiday recesses conclude and 2027 legislative and judicial calendars resume, watch for heightened volatility regarding executive oversight and geopolitical negotiations.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 6,
+      "sourceItemCount": 11,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 6
     }
   ]
 }
