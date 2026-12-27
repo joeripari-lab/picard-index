@@ -5949,6 +5949,139 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 6
+    },
+    {
+      "day": 40,
+      "date": "2026-12-27",
+      "label": "DAY 40: GEOPOLITICAL POSTURING & DEMOGRAPHIC PRESSURES",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": false,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": false
+      },
+      "previous": 78.62,
+      "current": 78.67,
+      "delta": 0.05,
+      "rawDelta": 0.05,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "CUBA_POLICY_ESCALATION",
+        "IRAN_NAVY_DESIGNATION"
+      ],
+      "realignment": [
+        "+0.10% [SCI] Vanishing beavers may have helped spread the ancestral language of Finnish and Hungarian — (Source: phys.org)"
+      ],
+      "anomalies": [
+        "-0.05% [POL] Iran designates Australian navy as terrorist organisation in political retaliation — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": -0.05,
+          "headline": "Iran designates Australian navy as terrorist organisation in political retaliation",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNUVNLc3lFNzNoU0FSbTNNWUpoMDFZWkhDSngzbEVkRkJkZDNrc09JVFgyUkg0c3lSQTlJOWVQaU0zd2YwcTZTMlRvQUE0S2hjN2pKMDBSOXExSFVxdF94SWhWNUZjUDA2bFNZT2VNUF93MmswMjZLS0ZGV04yMDZYUEpuVjAtUU1icV95d2o0cWJqUzktY1BXYk1vN3RRbFVBbmxHc3hBNDdDVXB4cTNYUUZjcFVfaFdQeTJmM3ZHOE9TQ1hseGlobktxb3FVdEp4MExsOFl3dnYwVHJS?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "headline": "US lawmakers sound alarm as Trump hints attack on Cuba could be imminent",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOZGFwa3dEQ01kcmsyZkhXTjI3WVpaampnVkl4aFIzUmR5M1J5aDhzSXJvVEN0OXFRWW1HQTBqUXZINmdTYWhhaWM1OWFTUUN1Y3JWSjdWeHdGeUdhaHVZZ2JmWHNSZ2FYWGtXRE5fYU0yUDZYNVNEckpHMm1LT1JlYlhCN3U?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "POL-3",
+          "sector": "POL",
+          "headline": "China hopes boosting childcare will address looming demographic crisis",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNU1VNaXFYVVBhNHBzS2l1cEt1b251VS0tOXRrVEttdEdpUHJncXlOSUhycXM3a014S2hyNmhjdDFwdVplQldZU08tc1pLTWdBM05Kb3VZcUJvaTBNbEF2dTl0emNlRDFHMmp1bFRWUVNwMEhvQnJ6cDdUelJET1ljdzJTc2N5cWJqaF8xUmg4TVNNMG54VU04QVQ3RXdIbVk?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "headline": "‘David v Goliath’: mother fights for safer buildings after son’s fatal balcony fall",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQ1dTQ3Q4cGtjR3R0UnR4M2lsYVB6NlllX0JJWjhLOWc0ZjZRSkhvRGdobWNjS1p5SnB3d0hTRGdwSS1VS3YwZjZGaU54ZlpVVFBSMUxHQVp6d2hpT0JsSW1JRFQ3ZEFRazVFRjg2ZHNkd05WZ2F4ZmV4RUtCWXBNRHZzb2xEMU5JcklaZ0oyQkg1ZTRXRXZHS29zQmVYWkxIVUlfVzItUGlvTGliMi1HOUZOaGxnWWxfSlg1VldwMUJyZFhXNUE?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "Vanishing beavers may have helped spread the ancestral language of Finnish and Hungarian",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxON1NHZ1lxS3B5eG85UjlCYzBIaXlsUzBnUmFLQUZOZ193Um5LYk9hTnBHaVRFVXVSUXRtQXNSTmN0bmluYXdydWpXdWVjNWEtOTh2OWtwbTdWU2kxNEllbVFkYUd2bkFqZTVnbjlKU2lVbGpSSVRLeEFzSkc3TWhtdkdQalB0QQ?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "headline": "Brazil swelters under intense Christmas Day heat wave",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9FZDl6T1lWNlBmWF9yLUNGZ0xIaHRQVnRzWXZ5cjBuNWJYUEhSUzFGdktldTE4bFZOSFowMkx1bVE3dEdNZU42VWc4eHFDczc1NkZLM3MxaWhXdW9OLUUxQXlpSGJKVHZrZkZXQU1fbkVBV0dKZDhzemd2Y1c?oc=5",
+          "source": "phys.org",
+          "delta": 0.0
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "GLOB",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 40 reflects routine geopolitical friction and standard scientific/societal reporting. Iran's designation of the Australian navy (POL-1) introduces mild diplomatic friction (-0.05%), while US-Cuba rhetoric (POL-2) remains at the level of political posturing rather than irreversible structural rupture, failing the strict 2014 test for extraordinary structural shifts. Scientific literature updates on historical linguistics (SCI-1) provide a minor positive offset (+0.10%). Total net delta is held well within standard bounds at +0.05%.",
+      "forecast": "The index remains stable at 78.67%, safely above the 75.0% Picard Baseline. With the holiday window concluding, monitoring will pivot toward structural implementation of economic and trade policies as the new calendar year approaches.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.05,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 6,
+      "sourceItemCount": 11,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 6
     }
   ]
 }
