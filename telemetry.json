@@ -6082,6 +6082,149 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 6
+    },
+    {
+      "day": 41,
+      "date": "2026-12-28",
+      "label": "DAY 41: US STRIKES CUBA & AI CHIP EXPORT CONTROLS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": false,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 78.67,
+      "current": 79.02,
+      "delta": 0.35,
+      "rawDelta": 0.35,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "US military intervention in Cuba escalates regional tensions",
+        "AI semiconductor export controls debate reignites legislative friction"
+      ],
+      "realignment": [
+        "+0.20% [POL] US launches ‘precision strike’ against Cuba, Trump says — (Source: theguardian.com)",
+        "+0.15% [GLOB] Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says — (Source: apnews.com)",
+        "+0.10% [GLOB] Trump refuses to sign US Congress’s effort to restrict chip sales to China — (Source: aljazeera.com)"
+      ],
+      "anomalies": [
+        "-0.10% [SOC] Awoken by the sounds of explosions of U.S. attack, Cubans fear what will come next — (Source: pbs.org)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.2,
+          "headline": "US launches ‘precision strike’ against Cuba, Trump says",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3pObTVMUzJuYlZ6c0dZaVZPZ2FwTzhxQzYwdWRrOVAwcVZGeU9YTWdyR1o2YzRXVm9QUnlNbUpaTmVJQ3Z3X1FiVzJ2cEF6dUJXU1p2Z0txMWhTYjlxNUppazFGdUkyRmFNT3g0Y1VwdGphX3pkTUxlb3BhQk9LUUNnX2I?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Trump says he will not veto bill to toughen controls on AI chip exports",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNSlFhMU9LZGY1dDlXakFYaENiT1JYVzk2SHd6Y3h1ekt1ejFkVHB5R1V1NkNRRGNwTDFXbUV6M0pxRFBwWWYxeWpvbVRfM2NOX3dPWEJlMTRUMExPS2U4LU9iaUpnVlZXcms4dURKNjJ4RUpiVG40NzRGR2FvWTRIVk5ERWlidEVUcW53dGN0dmhzVTQ?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": -0.1,
+          "headline": "Awoken by the sounds of explosions of U.S. attack, Cubans fear what will come next",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdFcxSkxxb2ZiS2loY2UtNFFTQkUwcV9NWWJRZGNvUnNYbFpIYUk2azZlY0dBRXpyb2c4SXVQbVJOMGI0MWZCZzBSODAxb3UwenR4bVExcmZNMHNFOU5WZlJGSDlReWlya3c4UzdTN3NRRkxhSFFxZk9DZWRjVlFFcDlSUDFUYlZ3dElYdFdOODZIR1RObjExV1JERWN1R1c3NlIzTlYzYkNfUTNfQ0lVVVlVcVlEQQ?oc=5",
+          "source": "pbs.org"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Live updates: Trump calls Cuba ‘a direct threat’ in effort to justify US strikes",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLU9nU1BqcWRzbXgxR2h0c0hCUFA0blRGeHdlWGdPNTJ6Qk0wX1JDWExCcXZxNkMwSE1SSW92UmJyUW1BYk1Hc3FTQWYzOEM1d1M4U0Q3eWJLOU56cFZuY3MzZzlsTzVwVHdEYzNCNnd2Y3Z3WHJaRWlNVUtYSzlRc2ttVQ?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "delta": 0.15,
+          "headline": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5",
+          "source": "apnews.com"
+        },
+        {
+          "candidateId": "GLOB-3",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "US Congress reacts to Trump’s military attack on Cuba",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVnkwM0NlWmcyZzJVbnk4TnJVN213cTNtT05oRHhPQ085bVZ0X1dJZHl4YVozVWhETllzWDE4SEt1Uzg2ZUZSWlhWMXY0WVBDeUFwelphd2RZZlV5Wm1mVVZ2ZWFLbmkydXN0c3c2b192dV82MXVmdEtBdWNIc1RJdWtJLXdWZkx4Y0EteDE0eGJFMklNeDIzZlB30gGfAUFVX3lxTFBNZ2RWUjdIZVFOWGVmWEkzd0VTTG1KUkVkS3VOX3ZXUzJHM1RhYWhfWDNFSnBGZTFzX0VSZWpRajRXVTBwcDdRVm9ncW81X2xza09mOTdWcTJTbTRzbnB0cTMzOGZrakRUZUs4YlNQZzYzQml2X1QyNDZJdXJFajcySGtEZF9iOUNsOWNaWnNCRGJQTnJMVUFxakV4NHBBMA?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "GLOB-4",
+          "sector": "GLOB",
+          "delta": 0.1,
+          "headline": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPLUxMeF84NkZvWTlzSUEySFlLTDFvRXkxZUVyTHFmeC1lYUF5MmpNNjlZNlg1YkhPLWZiTVFNSFI5M3N5VW5lbFdoTXNUVzBTVVFmbDBWb0wycUFwcUV4M3ZsQkVZNXdXU0N0TnU1UE1nbjllbUJxbDRDN3lMbWZ5ZTc5MnhBdmN1YzlzTUlONVZULUIxSFl0OERmUkhEMVMzaWxhdW5rQndOanFOTlBUQmF0d0lDZ9IBuwFBVV95cUxNd09XQ2hTYnVwZS05bUw1YXdfZ2c3dEpfd0ZYQXJENXRqYVNxa081UDB5dDdTTzZMOWUyNExDZnRYMnczTUlyQ3VxSjE2N3NGUGtqVHdDMV9EQlRYQTZ6UnN4R0dPb0Nrb1JaS0hhWVJsZjlveTJ2XzZNT2RkWWJnaDE0Q3h6WHA4MVhIaUF2OUdfRDFhbldyZFhhc2l5TVM3RDlESXVybHozMmZVQ1VFNG5kbE9FY0cyTDBB?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "SCI",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "LAW",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 41 is marked by a dramatic escalation in international affairs, specifically the US military strikes against Cuba and ongoing geopolitical friction regarding AI chip exports and Middle Eastern casualties. While the kinetic strikes against Cuba represent a major sovereign shock, under Strict Scrutiny (Prong 1: 2014 Test and Prong 3: Irreversible Permanence), sudden unilateral military actions by superpowers resemble historical precedents rather than establishing permanent systemic constitutional alterations or baseline realignments that permanently lift temporal stability. Consequently, while raw market and geopolitical friction warrants negative and positive adjustments across POL, SOC, and GLOB, the day does not qualify for an unchecked TCE/TFE status and is appropriately bounded by standard daily scoring limits and capped at +0.25% net delta.",
+      "forecast": "The timeline remains anchored above the 75.0% Picard Baseline at 78.92%, reflecting high structural volatility heading into the close of 2026. Ongoing kinetic engagement in the Caribbean alongside legislative disputes over advanced technology exports will continue to test institutional resilience.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.35,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 7,
+      "sourceItemCount": 12,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 7
     }
   ]
 }
