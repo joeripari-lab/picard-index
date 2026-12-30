@@ -6544,6 +6544,156 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 14
+    },
+    {
+      "day": 43,
+      "date": "2026-12-30",
+      "label": "DAY 43: CUBA STRIKE FALLOUT & SCIENTIFIC BREAKTHROUGHS",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 79.12,
+      "current": 79.22,
+      "delta": 0.1,
+      "rawDelta": 0.1,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "US diplomatic isolation following Cuba strike",
+        "Rare earth element recovery and superconductor breakthroughs"
+      ],
+      "realignment": [
+        "+0.10% [SCI] Lens-inspired approach could prepare giant quantum states with over 10,000 photons — (Source: phys.org)",
+        "+0.10% [LAW] Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds — (Source: theguardian.com)"
+      ],
+      "anomalies": [
+        "-0.10% [POL] Divided and evasive: US allies’ response to Cuba attack fails credibility test again — (Source: theguardian.com)"
+      ],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Badenoch and Farage criticised for silence over US attack on Cuba",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZnhkQUVpcGJNX1JQeVZHcmN3ZHprYUhUNTh2LU50MTZwM00zS2FCeS12c0ZmYWdzX2R3U0RuLVQ2LVZEUGdDNElZM1RHZjlCVkZVZUoyaXJTb1cyeDdBdzUwNFZzZFFGN0FIOWhfbUVZem5pTXVFMno4M1ItNUF4OXhya2QyTGZfbk1JOHU5eVpUcW9xUENKNW5WUmVVNmpIOGlLR3VzSGk?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-2",
+          "sector": "POL",
+          "delta": -0.1,
+          "headline": "Divided and evasive: US allies’ response to Cuba attack fails credibility test again",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSFFSckF2VnAzRVUxNFBPbVh3bVRySmtEcDRET0ZJY2hYX09vNGhRckxkcWRNZTlTRzRvbEFuUENqWjZJb2MzRGhkNE42dXZwaVVnWXlobG5ZM3QyRVBWRmp0ZDMtQkZ0VEtoNDlUMjB2c3JPaGxpdHQ1cHkzUG5vM2U2UU9UVE5ReVdUV2VKNzh0Ni1Vb3pOSWJYRG5odnRKVkdNSWhoa2t2clFzdXRUNl92Vl9kV0ZD?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "POL-3",
+          "sector": "POL",
+          "headline": "US isolated as UN security council members condemn attack on Cuba",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOVhOTXozeERDd3F1UnVZamN4WEc2ZU9BUE9UYVJmRjJLRV9BYm9XN25Qa3k3by0xMnNlWjdhWFZYY0wzQkNhT0h6NDViT3YzXzZLUFRDMTBIVEdfVGF3MXQ2MlRmWlFCUVhiSnV1WTd0VDZiTFNrRmU5MjEzVkloWkxuazhFTnk2ZXNjWlZjeFFtNzhoMVZwOEJqMjFkNHRaVTV3SXpn?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "delta": 0.0,
+          "headline": "UK jobs being ‘devoured’ by AI, says boss of recruitment firm Reed",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPakNVTWFUakJZR1phaHRiYW1rZHdsWjRLQ2FyQlBEMHpndnNpR09XRVRsYWcxa0cwcGI3NjZTNjBYQmZBLVI1T3VvVTEwdnNCZ2ZNYTBNQ2xwNktXMGlxTEJlTVhOY0RibnpkVW5vTUd1bGQ2V0dlQlhkcUY5X1dwME8tVWNmalhKQXpxV2kzNWVqYW56ZzF1MlBmSEhuVkw1WmpSRC1aZkl3aWFKZEp6NFhJaTU?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "delta": 0.0,
+          "headline": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVXA5Zko4djNmajdrRUpHVWw5VU0zaXd5b1FKMzAwYnd3NG04eGdJcmlXTmhFR0lmdGtwbmZoeEtuTlpQRmZpTVFrZmlfVkVGeUZQeWhwMDVMYmQyc2pxUDhpeHg5UjZDTUUyYzMzcnE5aHQ0V3paRzY1R0FtOHhjNGtSREZORHpXNzE0UUpzb3ViSFJDQjAxcmdJQlJrV0tfUkp5aWpHaTRLcWFTSHhLTEZpeHLSAboBQVVfeXFMTndXUXJiTW1VVHFnNzVleXoxN01xbmYwbTUyTUtsLWdmUUs0SnE5Z1R4d0NrOENZVGxtZENzLXJkTHBhTkd0RG9xQ2tmaVBTM2YtRzBnSi0zWHM4YW03cm9wNW9WTVZjX3RvR2FMZ3dVTFp4TDhFMm84Z0I4YUZuX3llOTB3VVQ2ZTJwUk92Yjd1UURkanN4WGMzS0p3WUVvZTAxanBqc2JROG5KWmpYOTVJdjVDM2F6cS1n?oc=5",
+          "source": "aljazeera.com"
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "delta": 0.1,
+          "headline": "Lens-inspired approach could prepare giant quantum states with over 10,000 photons",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBBNmxRbXczeVlpTHJsRjZXUjRscHA2VU9MS3hCWWgwODVWMVMwYllydENZSWRlS2tNNHdTbHJvTjhkbUtHUmx1RXNxY2ZtcmxoOUEzUldHVnhWRzVGMFl6Um5UWkhUX2ZtQUlKMmxzYXNBWXRGTXVpRw?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-2",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "More than 70% of the rare earth elements in aluminum refinery waste may be recoverable",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFA1WjN5dmppSklYX0RWcm5ONUFOaEZlU1NsaHoxTjlGalZtTTVEcUVvZmRJd2pyakk0WDQyNW1BVXUxUVZtdnZmTEgwZFFpbU9JTHY3ZHB2Nlk5Z29pLXZZWFRYd0xOSGpTbHRhU1Npa1RJWERSazA4b05EbnA?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "SCI-3",
+          "sector": "SCI",
+          "headline": "Layered superconductor withstands extreme magnetic fields",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWGNHVU85MkE0QW1RSmtfeDBfcEtzWU81YmZEcnF1bGZLRHQ0Q1ZsUU8xYTZ2Y1ozbjktb1V4cGNFTG1iU2ZNZWtjOS1DZ1pjWDVkQTE5SjRsQlNpbFBLSFhSYWkzazBBTFNxQUpONkxwUEtIa3pqNnZKdFU1b0lodTVKTER6VDQ2?oc=5",
+          "source": "phys.org",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SCI-4",
+          "sector": "SCI",
+          "delta": 0.0,
+          "headline": "Floating plastic may be a breeding trap for some wildlife, lake experiment reveals",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE1OcWVsVG1hb0d5blhWMG1OVnkyRDRXSGRWUzRZbzdtaWdIUlVBSGNzS211a2JSV050djQzMGh4OUN2dk1pdVlCVWJNZF8xUDBpM3ZHdnlvdlJUak5JMVFUUlFNVUlxREUwSUR2WjhYSEdtUQ?oc=5",
+          "source": "phys.org"
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "delta": 0.1,
+          "headline": "Trump probably violating constitution with Truth Social posts fed to Wall Street, judge finds",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZWk4cWZiTnR1YjhuUzBmMTFOaUFxS3puRFJtY1VYUjM2OU5ZQ091ZmtzUEtsTWhkTm5YcXRwV05OUUswakZEb3JDYTlPWmhlOHE5STVuUGtQN1NFUDVjR0RJU192SWl6WnVtVGFlcFkyWUNOclRLRWdIbG83d1BjVmdkZXc2MTI1aUk1eg?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "MEME",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 43 continues monitoring the geopolitical fallout from the recent US military strike on Cuba while acknowledging important advances in quantum and material sciences. Political fallout is captured via allied evasiveness and UN Security Council condemnation (-0.10%), while legal scrutiny flags potential constitutional violations regarding executive market disclosures (+0.10%). Scientific sector items record positive advancements in quantum states and superconductivity (+0.20% net). All structural entries adhere strictly to the 2014 test and causal independence guidelines, avoiding double counting of previous strike announcements.",
+      "forecast": "The timeline parity holds comfortably above the 75.0% Picard baseline at 79.32%. Continued diplomatic friction over Caribbean interventions and technological integration challenges will dictate short-term volatility.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.1,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 10,
+      "sourceItemCount": 13,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 10
     }
   ]
 }
