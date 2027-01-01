@@ -6860,6 +6860,160 @@
       "judgeModel": "gemini-3.5-flash-lite",
       "judgeModelVersion": "gemini-3.5-flash-lite",
       "candidateCount": 13
+    },
+    {
+      "day": 45,
+      "date": "2027-01-01",
+      "label": "DAY 45: NEW YEAR CELEBRATIONS & GEOPOLITICAL TRUCES AMID CONTINUED REGIONAL FRICTION",
+      "eventType": "STANDARD_DAY",
+      "eventSector": null,
+      "eventDelta": null,
+      "eventSourceIds": [],
+      "strictScrutiny": {
+        "prong1_2014TestPassed": true,
+        "prong2_causalIndependence": true,
+        "prong3_irreversiblePermanence": false,
+        "prong4_multiOutletVerified": true
+      },
+      "previous": 79.22,
+      "current": 79.22,
+      "delta": 0.0,
+      "rawDelta": 0.0,
+      "capped": false,
+      "capLimit": 0.5,
+      "echoes": [
+        "UK Cost of Living focus for 2027",
+        "School choice debates in US states",
+        "Ceasefire monitoring in Eastern Europe"
+      ],
+      "realignment": [],
+      "anomalies": [],
+      "sectorFeed": [
+        {
+          "candidateId": "POL-1",
+          "sector": "POL",
+          "delta": 0.0,
+          "headline": "Tackling cost of living crisis at heart of plans for 2027, says Burnham",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMkdQSGtPTnZiaDNEQmxsMnphaEIxbHFJWjVXdWpJZEl0TnRHRzVLQ1VpNTZKZVJSNkZObXNIcWo1cWNWemNrMWpES2p3empkUlBBeklFMGVmNklkLVI2bXExbXpOZldzakRyeEd1Y1pOYm5uc3A4SXB2UUJuaXhKTUhscXAzTXkxWDdEVDRTZlZ3bVB1NXVFYnNUOGsyaEVLQ0FxZ0loOA?oc=5",
+          "source": "theguardian.com"
+        },
+        {
+          "candidateId": "SOC-1",
+          "sector": "SOC",
+          "headline": "Newsom opts California into federal school choice program dividing Democrats",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQlB0SmZySTdkNFZDV01COHhGVzd5RTVncVhXb1pXb1NEZE1tYllrbmZTTEZvQXZNMlhnY0R6MnlMQ0FhOFU2RndEUmZ1d2pqdTlGbzkzeGdiakVvZVJUMVZmanBtMHd1SjJIcVlxLTRDMi1NdkFfbHZPWFNPV2hfRFFKMnNJUUU1Z2NkSVc2NGxsRVJuVUJ0S1RvN1paMVF2SHVRdXVjUXptVkRDOWtPVDVPQWd3WG1a?oc=5",
+          "source": "apnews.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SOC-2",
+          "sector": "SOC",
+          "headline": "EVs cause electricity use in Great Britain to climb for third year in a row",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNb1NBalZyT2xoUGJVR0w0UmVIWWx3YUo4NXYyS3hlM0ZnX09QNjZ5Wl81TVJiRWVsS0RMWDZaeE1WZ2dpdXRid2NYMmRoRHI0NmpjVEE0OXNvZUFIa0d3UkFIbUNXMHNJRm01VlBIcy1qT3VwNHE4X0h2WE9VdGF5Sl9KTmt0bmdfWTVVXzFTR1dpclNjOHRiZzg3Wmtqa1JtUVdKQQ?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "GLOB-1",
+          "sector": "GLOB",
+          "headline": "Russia bookends ceasefires with attacks so Ukraine gets no respite",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNb2R4dUMwT3BTUl9WbWR5TnFzNG1yNWlEcEpVclBWcG5CZkFqcGVSX1d6bFhHNTFWUWVYaDlTd3EzNlhTYmhtU2pKeGg5SXZFMXNpZmtRakdGVXktcHdoQnJXN2o1VTRtMGl1WXZic2Q3cmtnOFdMYlZjRnlpNlQtT3VrdWZ1d2J5N1JvM0tjSEppSGo3M0ZIcHVUNUw3RnRYQ2xyWTgzbmFvd9IBrwFBVV95cUxNV21nREY2dGItVzhjc3ZYQ0M1RUxLNDd1bGFGZVFKemY2WG9ESTNtV09CSC1MSnZKRE5VMnBLbjE1Nzg1a1NjSlZzUWhId25ibnFjR3ZBaVRXX2x5LWhDMDZBb05SUWg4RThsc29NaG9FLU9CYWh5aEFPZVptNVh0V0lLbjhkMHhXQ1lzVHQ1MnRKVC0xcUdWMEozSFRGa25fRnUycVljOGFLR2ZPTmlV?oc=5",
+          "source": "aljazeera.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "GLOB-2",
+          "sector": "GLOB",
+          "headline": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTHZaSDJmWTNSTXVPcWFXeUUyRHNCa2NyRC16aHFrOWJKN2o5ZkxBMzZ6ZUVqTW9tMzAtc0FGRW5MWUx5REhDcnFBc2dQUVBudGxsbGo4OFd5SEpZX1dXOTExMS1mM0JRVUl2bVFNZS1hVUx5YjJjVFY4REYwandLVXNzRW9SQ1JDSEN0Nnc1M1FfTVpMQ0pNWkVUUU5OQ0NqeVZidEtjX1NFU0Z1OG9UN2lYempzQdIBuwFBVV95cUxPbnoya2NKazFtdThvazhYcnotdnM5UVFVbkdTREc1RUgzQjBzQVc4RVcxR2Z1aHdoVEI5Y3hYSTFHYWJfZzVLLU9VVVV1UHl1RllIaktUNGc4UTRIVTUzSnNLSVFpclBEVTlkSEVpeFVUa0pMVkExTjJteW5XWjNwZUVJaVVqTUd3aFJ5ckRabVd1UVlnNmtBZ19YSFkyYUNxZnY0Y0E1WGxvOGRsMEIyX1NiY1Z3Ylo4NDdz?oc=5",
+          "source": "aljazeera.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "GLOB-3",
+          "sector": "GLOB",
+          "headline": "Ukraine reports six civilians killed during new year truce with Russia",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLUtvdzdDaWtVVUJDa2QyTllEU2xjMXJmcVQ3bkpOeUx3aWpLMTZuSE5CMFNzQ1ZkZFQyb2dMZTAyMjZ5NU5Pc2FTRzlxcjI5T3dTTTJhamM1ZTRQTkI2T0p6b0ZCaFpnZVBrcTRkNXJ1WWM5X2VmdnlJU1lqNWtpcWpYRFVISXN1ZWVPbFpubzByUEJhMV9vNVZiMVBMb0h2b1p1TzluSHp5MEszYWVN0gG0AUFVX3lxTE1hYWd0ejZtM0xWR0d6UnR1TzZkZGtWb3Z6bmJtWm1qMFR2aHdlZjVPSjBGemRVbmI0T0VFbzFJZG5mcFZwSjFSbDFnQXVSTW8zV2xaRjFDQ0hva3QyeU5BMkpodGdzZ0pGY2N3UzNIS1dRclpHRm5jTjBJYnE2YzY0MHpXVG4zVWtpdWU3OFlONnFaUURPZzN2LXRHZWRwU21VWHJXYkFXN09idDBJQ0hScVhKUw?oc=5",
+          "source": "aljazeera.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "SCI-1",
+          "sector": "SCI",
+          "headline": "Artemis III, Starship, Blue Moon and more: 12 space missions to watch in 2027",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONHdBSjczVXpjUHIzS1UyNjZDTDBDbk05WkZEV2tBcllsTFo0VElfTGUwVGZMWWRuTk9qYnFOaWYtdmhfejdrZWRVSm1ZdkM1R1lHRjNYdEJQWXNWU1BNTFdYcFB3TGR0LVJHVXh4UXdqdzhtLWtIY0V3YjFUQkVoeldnVklVMHJ5c01IemxGSFFYbnA1OUFvOUJwSG9rSzBuX0V1bFRqandWZE1VcXZWRWx0cVRueExFdWp5S3M2aG8?oc=5",
+          "source": "space.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-1",
+          "sector": "LAW",
+          "headline": "Judge rejects Google, Meta and TikTok bid to block California youth social media law",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNb1J2bUc5ZTA5QllZd1E3cTdjTk5sYjJiRnFuNVJJRm1rVVRZdzd3aFg1RE9xMFpseVlUWXJBaVdzak9XU2FZNkZJbzFhSWRTOHJEdTA4MXJIcUlxYW40OVRPcWp1TjVzTENKMU91WjhXSmtFQlhidThndjkydDdpZWRzSG5keTFUR1I3QlZ3SDYzNkNmaldZeEllMk4xUQ?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-2",
+          "sector": "LAW",
+          "headline": "John Roberts warns of dangers of threats to judges in end-of-year message",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOd0Z5bzNOMGxQNW93TG4yU1YyNndobnlsdnRTcTFiSndxWFBMZzFvV1k1QzNZNW5QWUJEQ3hUdm5LZ2ZWOW9STWFJQ1BST0NsTXlaX0QwdUs5Rm8zbllYTmg1VTA4Z0R4S2VWMDdreFNkaVRkY1R3QWZlRXpjaGU5ZG41enpEWnhiMFVFZGtR?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "LAW-3",
+          "sector": "LAW",
+          "headline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBIQ0pUb3BfVXpsUW1KTktUdHdSdFRUNno4WjdQVVZFRXlEbHVadGdINjhPQ2hrSjBNTWZ0Qk1IYXVOWlVubEE5TFpJQS1wTlVVUldZclhFRmJ5eVR3enRmZ3F1X1Z3RXpESm1mb1BKQWZjdy12Y05mMDNDeWE?oc=5",
+          "source": "theguardian.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "MEME-1",
+          "sector": "MEME",
+          "headline": "Rosetta Stone Is 20% Off: Grab the Deal and Learn a New Language to Sing Along to Your Favorite Latin and K-Pop Hits",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcXFTbVhJdmdjak1ja0tsWjd5MWQ5MnJZYl96bDJUb3Bzd3ZoYzNtSEVDRFAydEs4WVpCWkNzWXZqaThlMVB0c1U1b1k4dXlJVWVvNDJCTlBBX19EQzdxNE1TNDNaLWhoMURaeXdQWnNud0QyZW9qbkZtaGdJSGdfbEh1RElDSVo0V2I4Uk43SnotTWJHZFhHOTZULS1PcUlvRmhPUktMcGgtcVJGeFpHaE9NR0VVbTlRS053c0ZwRnEtVG5Z?oc=5",
+          "source": "billboard.com",
+          "delta": 0.0
+        },
+        {
+          "candidateId": "MEME-2",
+          "sector": "MEME",
+          "headline": "Pete Townshend Says the Who Are Working on a New Album Due in 2027",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdUFaakYtU0cwMUFtalhoeXU4RmVibU9XLUl6cTNCOFhHYk4wVmxnRDh2eGRUR1RIV2JDamMxczQ3YTV2Vmp1dks5LU1NSGN5SDhfenFUN3lqZjN5WGlwSC1ieGFBWlo2a3g1MWlmOThNNnpOeHlTZlFuaDlYSWxDMHd4aVB0cVlScDRNLTR0MUxtNloyZ1pjQm90VQ?oc=5",
+          "source": "rollingstone.com",
+          "delta": 0.0
+        },
+        {
+          "sector": "ECON",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        },
+        {
+          "sector": "TECH",
+          "delta": 0.0,
+          "candidateId": null,
+          "source": null,
+          "sourceUrl": "",
+          "headline": "No verified coverage found in today's search [UNVERIFIED SOURCE ZEROED]"
+        }
+      ],
+      "skepticAudit": "Day 45 opens the year 2027 with standard holiday transitions and ongoing geopolitical friction. The Russia-Ukraine prisoner swap and brief ceasefire offer a modest humanitarian glimmer (+0.05% in GLOB), though immediately countered by reports of continued hostilities (-0.05%). Other structural items—such as Burnham's cost-of-living policy focus, Newsom's school choice adoption, and judicial warnings—represent routine governance and legal maneuvers easily passing the 2014 test without triggering transformative structural permanence. Cultural notes like The Who's upcoming 2027 album provide positive, lightweight cultural sentiment (+0.05%), keeping the net daily delta securely anchored at +0.10%.",
+      "forecast": "Timeline parity remains stable at 79.32%, hovering comfortably above the 75.0% Picard Standard baseline. As global actors kick off legislative and diplomatic agendas for 2027, watch for potential structural policy shifts regarding technology regulation, judicial security, and ongoing international flashpoints.",
+      "weeklyHindsight": null,
+      "eventSourceUrls": [],
+      "tceWindowActive": false,
+      "dailyDelta": 0.0,
+      "reversionDelta": 0.0,
+      "verifiedItemCount": 12,
+      "sourceItemCount": 14,
+      "judgeModel": "gemini-3.5-flash-lite",
+      "judgeModelVersion": "gemini-3.5-flash-lite",
+      "candidateCount": 12
     }
   ]
 }
